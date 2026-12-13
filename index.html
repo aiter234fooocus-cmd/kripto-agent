@@ -747,6 +747,59 @@ body.no-anim #appRoot{scroll-behavior:auto}
   .wrap{max-width:1340px}
   #scrRows{grid-template-columns:1fr 1fr}
 }
+
+/* ---------- v3.2: «Важное» — первый экран без простыни ---------- */
+.nav-in{grid-template-columns:repeat(5,1fr)}
+.imp-verdict{padding:18px;border-color:rgba(46,189,133,.45)}
+.imp-market{font-size:13px;color:var(--muted);line-height:1.55}
+.imp-market b{color:var(--text)}
+.imp-day{font-size:23px;font-weight:800;line-height:1.25;margin:8px 0 6px}
+.imp-why{font-size:14.5px;color:var(--text-soft);line-height:1.55;margin:0;max-width:72ch}
+.imp-cards{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:760px){.imp-cards{grid-template-columns:1fr 1fr}}
+@media(min-width:1280px){.imp-cards{grid-template-columns:repeat(3,1fr)}}
+.imp-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:15px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.imp-role{font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--faint)}
+.imp-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.imp-sym{font-size:21px;font-weight:800}
+.imp-nums{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.imp-nums b{color:var(--text);font-size:15px}
+.imp-line{font-size:13.5px;line-height:1.5;color:var(--text-soft)}
+.imp-line .k{color:var(--faint);font-weight:700}
+.imp-card .btn{margin-top:auto;align-self:flex-start}
+.badge.st-watch{background:var(--green-dim);color:var(--green-text)}
+.badge.st-caution{background:var(--amber-dim);color:var(--amber-text)}
+.badge.st-no{background:var(--red-dim);color:var(--red-text)}
+.badge.st-gone{background:var(--violet-dim);color:var(--violet)}
+.badge.st-big{font-size:11.5px;padding:4px 10px;border-radius:999px}
+.imp-recs{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:900px){.imp-recs{grid-template-columns:repeat(3,1fr)}}
+.imp-rec{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:15px}
+.imp-rec h3{margin:0 0 8px;font-size:15px}
+.imp-rec ul{margin:0;padding:0;list-style:none}
+.imp-rec li{font-size:13.5px;line-height:1.55;color:var(--text-soft);padding:4px 0 4px 16px;position:relative}
+.imp-rec li::before{content:"";position:absolute;left:1px;top:12px;width:6px;height:6px;border-radius:50%;background:var(--cyan)}
+.imp-rec.do li::before{background:var(--green)} .imp-rec.dont li::before{background:var(--red);border-radius:2px}
+details.more-market{margin-top:22px}
+details.more-market>summary{cursor:pointer;list-style:none;background:var(--panel);border:1px solid var(--border2);
+  border-radius:var(--radius);padding:16px;font-weight:750;font-size:15.5px;min-height:56px;display:flex;align-items:center;gap:10px}
+details.more-market>summary::-webkit-details-marker{display:none}
+details.more-market>summary::after{content:"▾";margin-left:auto;color:var(--muted);font-size:18px}
+details.more-market[open]>summary::after{content:"▴"}
+details.deep{margin-top:18px}
+details.deep>summary{cursor:pointer;list-style:none;background:var(--panel);border:1px solid var(--border2);
+  border-radius:var(--radius);padding:15px 16px;font-weight:750;font-size:15px;min-height:54px;display:flex;align-items:center;gap:10px}
+details.deep>summary::-webkit-details-marker{display:none}
+details.deep>summary::after{content:"▾";margin-left:auto;color:var(--muted);font-size:18px}
+details.deep[open]>summary::after{content:"▴"}
+.more-menu{display:flex;flex-direction:column;gap:9px}
+.more-item{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:var(--panel);
+  border:1px solid var(--border);border-radius:var(--radius);padding:15px;min-height:68px}
+.more-item .ic{width:40px;height:40px;border-radius:11px;background:var(--panel3);display:grid;place-items:center;font-size:19px;flex:none}
+.more-item .t{font-weight:750;font-size:15.5px}
+.more-item .d{font-size:12.5px;color:var(--muted);margin-top:1px}
+.more-item .arr{margin-left:auto;color:var(--faint);font-size:19px;flex:none}
+@media(min-width:1024px){.more-menu{max-width:760px}.imp-day{font-size:27px}}
 </style>
 </head>
 <body>
@@ -773,6 +826,19 @@ body.no-anim #appRoot{scroll-behavior:auto}
 <main class="wrap">
   <!-- ================= HOME ================= -->
   <div class="view on" id="view-home">
+    <section style="margin-top:14px">
+      <div class="card imp-verdict" id="impVerdict"></div>
+    </section>
+    <section>
+      <div class="sec-head"><h2>Самое актуальное</h2><span class="hint">пять карточек вместо простыни: статус, условие входа, инвалидация</span></div>
+      <div class="imp-cards" id="impCards"></div>
+    </section>
+    <section>
+      <div class="sec-head"><h2>Рекомендации</h2><span class="hint">статус и условия по снимку скана, не приказ покупать</span></div>
+      <div class="imp-recs" id="impRecs"></div>
+    </section>
+    <details class="more-market" id="moreMarket">
+      <summary>Ещё рынок — режим, лента, дайджест, тепловая карта, сектора</summary>
     <section>
       <div class="market-grid">
         <div class="card regime">
@@ -880,6 +946,7 @@ body.no-anim #appRoot{scroll-behavior:auto}
       <div class="sec-head"><h2>Пробуждение объёма</h2><span class="hint">объём растёт, покупатели агрессивнее</span></div>
       <div class="rows" id="topVol"></div>
     </section>
+    </details>
   </div>
 
   <!-- ================= SCREENER ================= -->
@@ -1045,6 +1112,19 @@ body.no-anim #appRoot{scroll-behavior:auto}
     </section>
   </div>
 
+  <!-- ================= MORE ================= -->
+  <div class="view" id="view-more">
+    <section>
+      <div class="sec-head"><h2>Ещё</h2><span class="hint">второстепенное — глубже, важное — на первом экране</span></div>
+      <div class="more-menu">
+        <button class="more-item" data-more="market"><span class="ic">◈</span><span><span class="t">Рынок</span><div class="d">Режим, лента роста и падения, фандинг, открытый интерес, тепловая карта, сектора</div></span><span class="arr">›</span></button>
+        <button class="more-item" data-more="digest"><span class="ic">☰</span><span><span class="t">Дайджест дня</span><div class="d">Топ ранних без вето, слабые, ближайшие разлоки, что изменилось</div></span><span class="arr">›</span></button>
+        <button class="more-item" data-more="journal"><span class="ic">▤</span><span><span class="t">Журнал и метод</span><div class="d">Как считается сигнал, проверка порогов, зафиксированные сигналы</div></span><span class="arr">›</span></button>
+        <button class="more-item" data-more="settings"><span class="ic">⚙</span><span><span class="t">Настройки</span><div class="d">Масштаб, тема, плотность, пороги будущего, версия и changelog</div></span><span class="arr">›</span></button>
+      </div>
+    </section>
+  </div>
+
   <footer id="foot"></footer>
 </main>
 
@@ -1061,23 +1141,20 @@ body.no-anim #appRoot{scroll-behavior:auto}
 <nav class="bottom" aria-label="Основная навигация">
   <div class="nav-in">
     <button class="nav-btn on" data-view="home">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 11.5 12 4l8 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 10v9h11v-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Главная</button>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="m12 3.5 2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+      Важное</button>
     <button class="nav-btn" data-view="screener">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
       Скринер</button>
-    <button class="nav-btn" data-view="my">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="m12 4 2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 9.3l5-.7z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
-      Мои монеты<span class="nav-badge" id="navBadge" style="display:none">0</span></button>
     <button class="nav-btn" data-view="cand">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>
       Кандидаты</button>
-    <button class="nav-btn" data-view="journal">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M6 3.5h12V21l-3-2.2L12 21l-3-2.2L6 21z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8h6M9 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      Журнал</button>
-    <button class="nav-btn" data-view="settings">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      Настройки</button>
+    <button class="nav-btn" data-view="my">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M6 3.5h12V21l-3-2.2L12 21l-3-2.2L6 21z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      Мои монеты<span class="nav-badge" id="navBadge" style="display:none">0</span></button>
+    <button class="nav-btn" data-view="more">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg>
+      Ещё</button>
   </div>
 </nav>
 </div>
@@ -1358,7 +1435,7 @@ function falseSignalGuard(c){
    ФИРМЕННЫЕ МЕХАНИЗМЫ: уникальные индексы поверх снимка скана.
    Каждый — одна строка объяснения и честные факторы из полей снимка.
    ================================================================ */
-const APP_VERSION="3.1.0";
+const APP_VERSION="3.2.0";
 const clamp100=v=>Math.max(0,Math.min(100,v));
 const scale100=(v,lo,hi)=>clamp100((v-lo)/(hi-lo)*100);
 /* 1. Signal DNA: отпечаток сигнала — поток, база, CVD, сила к BTC,
@@ -1625,7 +1702,8 @@ function decisionHTML(c){
   +(e.liq.thin?"<b style=\"color:var(--amber)\">Тонкий выход.</b> ":"")
   +'Полная таблица и живой стакан — в блоке «Стакан и цена выхода» ниже. Оценка, а не обещание исполнения.</p></div>'
   +'</div>'
-  +mechanismsHTML(c);
+  +'<details class="deep"><summary>Глубокий разбор — DNA, ловушки, топливо, качество данных</summary>'
+  +mechanismsHTML(c)+'</details>';
 }
 /* --- Pre-trade Checklist: 7 пунктов, состояние в CloudStorage --- */
 function preTradeItems(c){
@@ -1833,7 +1911,7 @@ let currentView = "home";
 function goto(view){
   currentView=view;
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on", v.id==="view-"+view));
-  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("on", b.dataset.view===view));
+  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("on", b.dataset.view===view||(b.dataset.view==="more"&&(view==="journal"||view==="settings"))));
   if(view==="my"){ if(typeof evaluateAlerts==="function") evaluateAlerts("open"); if(typeof renderMy==="function") renderMy(); }
   if(view==="settings"&&typeof renderSettings==="function") renderSettings();
   const root=document.getElementById("appRoot");
@@ -2644,7 +2722,7 @@ function openCompare(){
 
 /* ---------- refresh + live ---------- */
 function refreshLists(){
-  renderHomeLists(); renderScreener(); renderCandidates(); renderJournal(); renderPresetChips();
+  renderHomeLists(); if(typeof renderImportant==="function") renderImportant(); renderScreener(); renderCandidates(); renderJournal(); renderPresetChips();
   if(typeof renderHomeExtras==="function") renderHomeExtras();
   if(currentView==="my" && typeof renderMy==="function") renderMy();
   updateNavBadges();
@@ -4050,6 +4128,12 @@ function renderSettings(){
     +'<div class="kv"><span class="k">Live-цены</span><span class="v">кэш 60 секунд, защита от повторных запросов</span></div>'
     +'<div class="kv"><span class="k">Без сети / live недоступен</span><span class="v">полный офлайн-снимок скана, ошибки API — человеческим языком</span></div>'
     +'<p class="mut" style="font-size:13px;line-height:1.6;margin:11px 0 0">'
+    +'<b style="color:var(--text)">3.2.0 · раздел «Важное»:</b> первый экран — вердикт дня и максимум 5 карточек '
+    +'(лучший edge, лучший ранний, лучшая слабая, главная ловушка, ближайшее событие) со статусом '
+    +'СМОТРЕТЬ / ОСТОРОЖНО / НЕ ВХОДИТЬ / УЖЕ ПОШЛА, условием входа и инвалидацией; рекомендации блоком '
+    +'«что делать / чего не делать / что проверит агент»; лента рынка, тепловая карта, сектора и дайджест '
+    +'свёрнуты в «Ещё рынок»; навигация Важное · Скринер · Кандидаты · Мои монеты · Ещё; механизмы в карточке '
+    +'монеты — в «Глубокий разбор».<br>'
     +'<b style="color:var(--text)">3.1.0 · фирменные механизмы:</b> Signal DNA с радаром и кодом, '
     +'Liquidity Trap Detector, Unlock Pressure, Squeeze Fuel, Whale Persistence, Narrative Rotation, '
     +'Data Quality Score, кэш live-цен и панелей на 60 секунд.<br>'
@@ -4096,11 +4180,150 @@ function renderSettings(){
   });
 }
 
+
+/* ================================================================
+   v3.2 «ВАЖНОЕ»: первый экран — вердикт дня, максимум 5 карточек
+   и рекомендации. Всё считается из снимка скана существующими
+   механизмами (edge, качество, guard, вето, разлоки); формулировки —
+   статус и условия, не приказ покупать и не обещание доходности.
+   ================================================================ */
+function impStatus(c){
+  if(isGone(c)) return ["УЖЕ ПОШЛА","st-gone"];
+  const g=falseSignalGuard(c);
+  if(hasVeto(c)||g.verdict==="нельзя") return ["НЕ ВХОДИТЬ","st-no"];
+  if(g.verdict==="осторожно"||signalQuality(c).status!=="clean"||edgeScore(c).v<22)
+    return ["ОСТОРОЖНО","st-caution"];
+  return ["СМОТРЕТЬ","st-watch"];
+}
+function impWhy(c){
+  if(c.rsn&&c.rsn.length) return c.rsn[0];
+  return "ранняя оценка "+c.ea.toFixed(1).replace(".",decSep())
+    +", taker-buy 14д "+(c.tb14*100).toFixed(1).replace(".",decSep())+"%";
+}
+function impCondition(c){
+  if(isGone(c)) return "откат к базе и повторное сжатие волатильности — погоня за ценой здесь не ранний вход";
+  if(unlockVeto(c)) return "событие разлока "+KNOWN_UNLOCKS[c.b].label+" пройдёт, и поток покупок после него не развалится";
+  if(hasVeto(c)) return "вето снимется проверкой: "+vetoText(c);
+  const g=falseSignalGuard(c);
+  if(g.verdict!=="можно смотреть"){
+    const t=g.traps.find(x=>x.state!=="ok");
+    return "пункт guard «"+(t?t.name:"ловушки")+"» перестанет быть жёлтым на следующем скане";
+  }
+  if(edgeScore(c).liq.thin) return "оборот спота вырастет выше тонкого (сейчас "+fmtMoney(c.qv)+" за 24ч) — выход станет рабочим";
+  return "поток покупок удержится на следующем скане, а цена останется в базе (позиция "
+    +Math.round(c.pos*100)+"% диапазона)";
+}
+function impCardHTML(role,c,extra){
+  const st=impStatus(c), e=edgeScore(c);
+  return '<div class="imp-card"><div class="imp-role">'+esc(role)+'</div>'
+    +'<div class="imp-head"><span class="imp-sym">'+esc(c.b)+'</span>'
+    +'<span class="badge st-big '+st[1]+'">'+st[0]+'</span>'
+    +'<span class="badge tier'+c.t+'">тир '+c.t+'</span>'+qualityBadge(c)+'</div>'
+    +'<div class="imp-nums num"><span>edge <b>'+e.v.toFixed(1).replace(".",decSep())+'</b></span>'
+    +'<span>ранняя <b>'+c.ea.toFixed(1).replace(".",decSep())+'</b></span>'
+    +'<span>цена <b data-px-for="'+esc(c.b)+'">'+fmtPx(liveOf(c)?liveOf(c).px:c.px)+'</b></span>'
+    +'<span>7д <b class="'+pctCls(c.r7)+'">'+fmtPct(c.r7)+'</b></span></div>'
+    +'<div class="imp-line"><span class="k">Почему: </span>'+esc(extra||impWhy(c))+'</div>'
+    +'<div class="imp-line"><span class="k">Условие входа: </span>'+esc(impCondition(c))+'.</div>'
+    +'<div class="imp-line"><span class="k">Инвалидация: </span>дневное закрытие ниже минимума базы '
+    +fmtPx(c.lo)+' ломает идею.</div>'
+    +'<button class="btn small" data-open="'+esc(c.b)+'">Карточка '+esc(c.b)+' →</button></div>';
+}
+function renderImportant(){
+  const vEl=$("impVerdict"), cEl=$("impCards"), rEl=$("impRecs");
+  if(!vEl||!cEl||!rEl) return;
+  const r=marketRegime(), btc=byBase["BTC"], eth=byBase["ETH"];
+  const clean=COINS.filter(c=>!isGone(c)&&!hasVeto(c));
+  const byEdge=[...clean].sort((a,b)=>edgeScore(b).v-edgeScore(a).v);
+  const bestEdge=byEdge[0];
+  const bestEarly=[...clean].sort((a,b)=>b.ea-a.ea)[0];
+  const bestWeak=[...clean].filter(c=>c.t==="C").sort((a,b)=>b.wk-a.wk)[0]
+    ||[...clean].sort((a,b)=>b.wk-a.wk)[0];
+  const trap=[...COINS].filter(c=>c.ea>=55&&(hasVeto(c)||isGone(c)))
+    .sort((a,b)=>b.ea-a.ea)[0];
+  const nextUnlock=Object.keys(KNOWN_UNLOCKS).map(s=>byBase[s]).filter(Boolean)
+    .filter(c=>unlockDays(c)!=null&&unlockDays(c)>=0)
+    .sort((a,b)=>unlockDays(a)-unlockDays(b))[0];
+  const strong=byEdge.filter(c=>edgeScore(c).v>=30).length;
+  const watchable=byEdge.filter(c=>impStatus(c)[0]==="СМОТРЕТЬ").length;
+  let day,dayWhy;
+  if(bestEdge&&edgeScore(bestEdge).v>=40&&impStatus(bestEdge)[0]==="СМОТРЕТЬ"){
+    day="Есть кандидат — смотреть условия, не гнаться";
+    dayWhy=bestEdge.b+": edge "+edgeScore(bestEdge).v.toFixed(1).replace(".",decSep())
+      +" без вето, статус СМОТРЕТЬ. Это ранжирование внимания по снимку, а не обещание роста: "
+      +"условие входа и инвалидация — в карточке ниже.";
+  } else if(strong>0||watchable>0){
+    day="Смотреть watchlist — сильного кандидата пока нет";
+    dayWhy="Заметный edge (30+) без вето у "+strong+" монет из "+COINS.length
+      +", статус СМОТРЕТЬ у "+watchable+". Лучший edge — "
+      +(bestEdge?bestEdge.b+" "+edgeScore(bestEdge).v.toFixed(1).replace(".",decSep()):"—")
+      +": условия входа ещё не сложились полностью, поэтому статус — наблюдение.";
+  } else {
+    day="Входить рано — чистого edge в снимке нет";
+    dayWhy="Ни одна монета без вето не набирает заметный edge: оценки режутся тонким выходом, "
+      +"ловушками guard или уже случившимся движением. Честный статус дня — ждать следующий скан.";
+  }
+  vEl.innerHTML='<div class="imp-market">Рынок: <b>'+esc(r.label)+'</b> · BTC <b class="num">'
+    +fmtPx(btc.px)+'</b> <span class="num '+pctCls(btc.r7)+'">'+fmtPct(btc.r7)+' за 7д</span>'
+    +' · ETH <span class="num '+pctCls(eth.r7)+'">'+fmtPct(eth.r7)+' за 7д</span>'
+    +' · Fear &amp; Greed <b class="num">'+r.fg+'</b> · ширина рынка <b class="num">'+r.breadth
+    +'%</b> монет в плюсе за 7д · снимок '+scanDateStr()+'</div>'
+    +'<div class="imp-day">'+esc(day)+'</div>'
+    +'<p class="imp-why">'+esc(dayWhy)+'</p>';
+  const cards=[];
+  if(bestEdge) cards.push(impCardHTML("Лучший edge без вето",bestEdge));
+  if(bestEarly&&(!bestEdge||bestEarly.b!==bestEdge.b))
+    cards.push(impCardHTML("Лучший ранний",bestEarly));
+  if(bestWeak&&(!bestEdge||bestWeak.b!==bestEdge.b)&&(!bestEarly||bestWeak.b!==bestEarly.b))
+    cards.push(impCardHTML("Лучшая слабая · тир C",bestWeak,
+      "оценка слабых "+bestWeak.wk.toFixed(1).replace(".",decSep())+"; "+impWhy(bestWeak)));
+  if(trap) cards.push(impCardHTML("Главная ловушка",trap,
+    isGone(trap)?"ранняя "+trap.ea.toFixed(1).replace(".",decSep())+", но цена уже ушла "
+        +fmtPct(trap.r7)+" за 7д — красивая оценка после движения"
+      :"ранняя "+trap.ea.toFixed(1).replace(".",decSep())+", но вето: "+vetoText(trap)));
+  if(nextUnlock&&(!trap||nextUnlock.b!==trap.b))
+    cards.push(impCardHTML("Ближайшее событие · разлок",nextUnlock,
+      "разлок "+KNOWN_UNLOCKS[nextUnlock.b].label+" ("+KNOWN_UNLOCKS[nextUnlock.b].detail
+      +"), через "+unlockDays(nextUnlock)+" дн. — вето раннего сигнала до события"));
+  cEl.innerHTML=cards.slice(0,5).join("")
+    ||'<div class="card empty"><div class="big">Актуальных карточек в снимке нет</div>Следующий скан пересчитает оценки.</div>';
+  bindRows(cEl);
+  const f=futureLines();
+  const goneN=COINS.filter(c=>c.ea>=58&&isGone(c)).length;
+  rEl.innerHTML=
+    '<div class="imp-rec do"><h3>Что делать сейчас</h3><ul>'
+    +(bestEdge?'<li>Держать в поле зрения <b>'+esc(bestEdge.b)+'</b> (edge '
+      +edgeScore(bestEdge).v.toFixed(1).replace(".",decSep())+', статус '+impStatus(bestEdge)[0]
+      +'): вход — только при условии из его карточки выше.</li>':"")
+    +'<li>Смотреть watchlist из карточек выше и «Мои монеты»: статус важнее голой оценки.</li>'
+    +'<li>Перед любым входом — pre-trade checklist и цена выхода в карточке монеты.</li></ul></div>'
+    +'<div class="imp-rec dont"><h3>Чего не делать</h3><ul>'
+    +(trap?'<li>Не входить в <b>'+esc(trap.b)+'</b> по красивой ранней оценке '
+      +trap.ea.toFixed(1).replace(".",decSep())+': '+(isGone(trap)?"цена уже пошла "+fmtPct(trap.r7)+" за 7д"
+        :"вето — "+esc(vetoText(trap)))+'.</li>':"")
+    +'<li>Не гнаться за уже выросшими: монет с ранней 58+ и движением 20%+ за 7д в снимке '+goneN+'.</li>'
+    +'<li>Не брать размер больше, чем позволяет выход: тонкий оборот съедает edge при продаже.</li></ul></div>'
+    +'<div class="imp-rec"><h3>Что агент проверит следующим</h3><ul><li>'+esc(f.nextLine)+'</li>'
+    +'<li>Главная ловушка рынка по снимку: '+esc(f.trapLine)+'</li></ul></div>';
+}
+/* «Ещё»: рынок и дайджест живут в свёрнутом блоке первого экрана */
+document.querySelectorAll("[data-more]").forEach(b=>b.addEventListener("click",()=>{
+  const k=b.dataset.more;
+  if(k==="journal"||k==="settings"){ goto(k); return; }
+  goto("home");
+  const det=$("moreMarket"); if(det) det.open=true;
+  setTimeout(()=>{
+    const target=k==="digest"?$("digestRegime"):det;
+    if(target) target.scrollIntoView({behavior:"smooth",block:"start"});
+  },60);
+}));
+
 /* ---------- init ---------- */
 applyDensity();
 applyAppearance();
 renderSettings();
 renderHome();
+renderImportant();
 renderPresetChips();
 renderScreener();
 renderCandidates();
