@@ -485,6 +485,53 @@ input[type="time"]{color-scheme:dark}
   .cmp-table{font-size:12px}
   .cmp-table th,.cmp-table td{padding:8px 5px}
 }
+
+/* ---------- digest / live / quality / plan ---------- */
+.tape-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:640px){.tape-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1020px){.tape-grid{grid-template-columns:repeat(4,1fr)}}
+.tape{min-width:0;overflow:hidden}
+.tape h3{margin:0 0 7px;font-size:13.5px}
+.tape-row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:7px 8px;border-radius:9px;min-height:40px}
+.tape-row:active{background:var(--panel2)}
+.tape-row .sym{font-weight:800;font-size:13.5px}
+.tape-row .val{margin-left:auto;font-weight:700;font-size:13px;white-space:nowrap}
+.tape-row .sub{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tape-row .badge{flex:none}
+@media(max-width:520px){.tape-row{gap:6px;padding:7px 4px}.tape-row .sub{display:none}
+  .tape-row .badge{font-size:9.5px;padding:2px 5px}}
+.live-btn{min-height:40px;padding:8px 13px;border-radius:11px;font-size:13px;white-space:nowrap}
+.live-btn[disabled]{opacity:.55}
+.live-bar{background:var(--panel);border-bottom:1px solid var(--border);color:var(--muted);font-size:12.5px;padding:8px 0}
+.live-bar b{color:var(--text)} .live-bar .ok{color:var(--green);font-weight:700} .live-bar .warn{color:var(--amber);font-weight:700}
+.badge.qA{background:var(--green-dim);color:#4ade9e}
+.badge.qB{background:var(--amber-dim);color:#f5c542}
+.badge.qC{background:var(--red-dim);color:#f3b8c1}
+.digest-card{padding:16px}
+.digest-regime{font-size:15px;line-height:1.5;margin:0 0 4px}
+.digest-regime b{color:var(--amber)}
+.digest-cols{display:grid;grid-template-columns:1fr;gap:14px;margin-top:12px}
+@media(min-width:760px){.digest-cols{grid-template-columns:1fr 1fr 1fr}}
+.digest-cols h3{margin:0 0 8px;font-size:13.5px}
+.digest-action{margin-top:14px;background:var(--panel2);border:1px solid var(--border2);border-radius:11px;padding:11px 13px;font-size:13.5px;line-height:1.55}
+.digest-action b{color:var(--green)} .digest-action .no{color:var(--red);font-weight:700}
+.digest-changed{margin-top:12px;font-size:13px;color:var(--muted);line-height:1.6}
+.digest-changed b{color:var(--text)}
+.live-delta{font-weight:700}
+.status-strip{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:11px;padding:9px 11px;border-radius:11px;border:1px solid var(--border);background:var(--panel2);font-size:12.5px}
+.status-strip.hit{border-color:rgba(46,189,133,.55)} .status-strip.near{border-color:rgba(240,185,11,.55)}
+.status-pill{font-weight:800;font-size:11px;letter-spacing:.5px;text-transform:uppercase;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.status-pill.hit{background:var(--green-dim);color:#4ade9e}
+.status-pill.near{background:var(--amber-dim);color:#f5c542}
+.status-pill.quiet{background:var(--panel3);color:var(--muted)}
+.thr-lines{margin-top:8px;display:flex;flex-direction:column;gap:3px}
+.thr-line{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted)}
+.thr-line .st{font-weight:700;white-space:nowrap}
+.thr-line .st.hit{color:var(--green)} .thr-line .st.near{color:var(--amber)} .thr-line .st.quiet{color:var(--faint)}
+.plan-warn{background:var(--red-dim);border:1px solid rgba(246,70,93,.45);color:#f3b8c1;border-radius:11px;padding:10px 12px;font-size:13px;margin-bottom:11px;line-height:1.5}
+.quality-why{font-size:13px;color:var(--muted);margin-top:9px;line-height:1.55}
+.quality-why b{color:var(--text)}
+@media(max-width:700px){.scan-chip{display:none}.live-btn{padding:8px 10px;font-size:12.5px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -501,13 +548,14 @@ input[type="time"]{color-scheme:dark}
     </div>
     <div class="head-actions">
       <span class="scan-chip"><span class="dot" id="liveDot"></span><span id="scanChip">Скан …</span></span>
-      <button class="head-btn" id="refreshBtn" aria-label="Обновить живые цены" title="Обновить живые цены">↻</button>
+      <button class="btn live-btn" id="refreshBtn" aria-label="Обновить live-цены с Binance" title="Тянет текущие цены и изменение за 24ч с Binance для монет на экране и «Моих монет»">↻ Обновить live</button>
       <button class="head-btn" id="bellBtn" aria-label="Центр уведомлений" title="Уведомления по моим монетам">🔔<span class="count-badge" id="bellBadge" style="display:none">0</span></button>
     </div>
   </div>
 </header>
 
 <div class="offline-bar" id="offlineBar">Нет сети: показываю снимок скана, живые цены и стакан недоступны</div>
+<div class="live-bar"><div class="wrap" id="liveBar">Снимок скана · live-цены ещё не обновлялись</div></div>
 <main class="wrap">
   <!-- ================= HOME ================= -->
   <div class="view on" id="view-home">
@@ -536,10 +584,32 @@ input[type="time"]{color-scheme:dark}
     </section>
 
     <section>
-      <div class="sec-head"><h2>Важно сейчас</h2><span class="hint">анти-спам: только чистое и только вето по верху</span></div>
-      <div class="digest-grid">
-        <div class="card digest"><h3 class="pos">Чистые ранние кандидаты</h3><div class="rows" id="digestClean"></div></div>
-        <div class="card digest"><h3 class="neg">Высокая оценка, но есть вето</h3><div class="rows" id="digestVeto"></div></div>
+      <div class="sec-head"><h2>Лента рынка</h2><span class="hint" id="tapeHint">экстремумы снимка скана</span></div>
+      <div class="tape-grid">
+        <div class="card tape"><h3 class="pos">Рост за 24ч</h3><div id="tapeGainers"></div></div>
+        <div class="card tape"><h3 class="neg">Падение за 24ч</h3><div id="tapeLosers"></div></div>
+        <div class="card tape"><h3>Экстремумы фандинга</h3><div id="tapeFunding"></div></div>
+        <div class="card tape"><h3>Движения открытого интереса</h3><div id="tapeOI"></div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>Дайджест дня</h2><span class="hint" id="digestHint">снимок скана · анти-спам: только верх и только по делу</span></div>
+      <div class="card digest-card">
+        <p class="digest-regime" id="digestRegime">—</p>
+        <div class="digest-cols">
+          <div><h3 class="pos">Топ-3 ранних без вето</h3><div class="rows" id="digestClean"></div></div>
+          <div><h3>Топ слабых · тир C</h3><div class="rows" id="digestWeak"></div></div>
+          <div><h3 class="neg">Ближайшие разлоки · вето</h3><div class="rows" id="digestUnlock"></div>
+          <p class="mut" style="font-size:12px;margin:8px 0 0" id="digestUnlockNote"></p></div>
+        </div>
+        <div class="digest-changed" id="digestChanged"></div>
+        <div class="digest-action" id="digestAction"></div>
+        <div style="display:flex;gap:9px;margin-top:13px;flex-wrap:wrap">
+          <button class="btn primary" id="digestLiveBtn">↻ Обновить live</button>
+          <button class="btn" id="digestCopyBtn">Скопировать дайджест</button>
+          <button class="btn" id="digestWatchBtn">Экспорт моих монет CSV</button>
+        </div>
       </div>
       <div class="card my-strip" style="margin-top:10px" id="myStrip"></div>
     </section>
@@ -547,12 +617,8 @@ input[type="time"]{color-scheme:dark}
     <section>
       <div class="sec-head"><h2>Сектора и сила к BTC</h2><span class="hint" id="sectorHint">медианная относительная сила за 14 дней</span></div>
       <div class="sector-grid" id="sectors"></div>
-    </section>
-
-    <section>
-      <div class="sec-head"><h2>Разлоки и риск предложения</h2><span class="hint">известные события + высокий FDV</span></div>
-      <div class="rows" id="unlockRows"></div>
-      <p class="mut" style="font-size:12.5px;margin-top:9px" id="unlockNote"></p>
+      <p class="mut" style="font-size:12.5px;margin:11px 0 8px">Группы по тирам ликвидности — прямо из снимка скана, без классификации:</p>
+      <div class="sector-grid" id="tierGroups"></div>
     </section>
 
     <section>
@@ -610,8 +676,12 @@ input[type="time"]{color-scheme:dark}
             <option value="r7">По росту за 7д</option><option value="fund">По фандингу (шорты платят)</option>
             <option value="cvd">По CVD-потоку</option><option value="ex14">По силе к BTC 14д</option>
             <option value="oi">По открытому интересу</option><option value="qv">По обороту спота</option>
-            <option value="fdvLow">По низкому FDV / капа</option><option value="sprLow">По узкому спреду</option>
+            <option value="fdvLow">По низкому FDV / капа</option><option value="sprLow">По узкому спреду</option><option value="qvLow">По тонкому обороту (риск)</option>
           </select></div>
+        <div class="field"><label for="fVol">Оборот спота 24ч от</label>
+          <select id="fVol"><option value="0">Любой</option><option value="100000">$100 тыс+</option><option value="500000">$500 тыс+</option><option value="2000000">$2 млн+</option><option value="10000000">$10 млн+</option></select></div>
+        <div class="field"><label for="fFdv">FDV / капитализация до</label>
+          <select id="fFdv"><option value="0">Любой</option><option value="1.3">×1,3</option><option value="1.8">×1,8</option><option value="2.5">×2,5</option><option value="4">×4</option></select></div>
         <div class="field"><label for="fHide">Дополнительно</label>
           <select id="fHide"><option value="">Без скрытия</option><option value="gone">Скрыть «уже пошла»</option><option value="veto">Скрыть с вето</option><option value="both">Скрыть и то, и другое</option></select></div>
       </div>
@@ -643,6 +713,11 @@ input[type="time"]{color-scheme:dark}
       <div class="sec-head"><h2>Мои монеты</h2><span class="hint" id="myCount"></span></div>
       <p class="mut" style="margin:0 0 12px;font-size:13.5px">Выбирай монеты кнопкой ★ в любой строке или карточке. Приложение проверяет твои пороги при открытии, обновлении цен и пока оно открыто. <b style="color:var(--text)">Push в Telegram приходит только по действительно важным сигналам агента</b> — слабые события живут здесь и в журнале, без спама в чат.</p>
       <div class="breadth" id="myStats" style="margin-top:0"></div>
+      <div style="display:flex;gap:9px;margin-top:11px;flex-wrap:wrap">
+        <button class="btn primary" id="myLiveBtn">↻ Обновить live и проверить пороги</button>
+        <button class="btn" id="myCopyDigestBtn">Скопировать дайджест</button>
+        <button class="btn" id="myExportBtn">Экспорт моих монет CSV</button>
+      </div>
       <div class="searchbox" style="margin-top:11px">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#8d99ad" stroke-width="2.2" stroke-linecap="round"/></svg>
         <input id="addCoin" type="search" placeholder="Добавить монету: тикер и Enter, например KNC" autocomplete="off" list="coinList">
@@ -658,7 +733,7 @@ input[type="time"]{color-scheme:dark}
       <div class="chips" id="notifChips"></div>
       <div id="notifList" style="display:flex;flex-direction:column;gap:8px;margin-top:12px"></div>
       <div style="display:flex;gap:9px;margin-top:11px;flex-wrap:wrap">
-        <button class="btn small" id="checkNowBtn">Проверить пороги сейчас</button>
+        <button class="btn small" id="checkNowBtn">Обновить live и проверить пороги</button>
         <button class="btn small danger" id="clearNotifBtn">Очистить ленту</button>
       </div>
     </section>
@@ -687,8 +762,9 @@ input[type="time"]{color-scheme:dark}
         <div class="chips" id="simChips"></div>
         <div class="breadth" id="simStats" style="margin-top:12px"></div>
         <p class="mut" style="font-size:12.5px;margin:11px 0 0">Настоящий бэктест считается по журналу, когда сигналы созреют: цена входа против BTC через 7/14/30 дней. Пока истории мало, процент попаданий не выдумывается.</p>
+        <div id="backtestStatus" style="margin-top:11px"></div>
         <div style="display:flex;gap:9px;margin-top:12px;flex-wrap:wrap">
-          <button class="btn small" id="copyDigestBtn">Копировать дайджест</button>
+          <button class="btn small" id="copyDigestBtn">Скопировать дайджест</button>
           <button class="btn small" id="exportWatchBtn">Экспорт моих монет CSV</button>
         </div>
       </div>
@@ -699,6 +775,7 @@ input[type="time"]{color-scheme:dark}
         <p><b>Ранняя (до движения).</b> Цена ещё не выросла (25 баллов), база сжата и минимумы повышаются (20), поток покупок уже есть (25), объём просыпается без взрыва (15), капитализация мала и монета сильнее BTC (15). Уже выросшая монета жёстко ограничена сверху: +15% за неделю — потолок 50, +25% — потолок 40.</p>
         <p><b>Накопление.</b> Скрытый поток покупок (30), абсорбция предложения и база (20), относительная сила к BTC (15), ликвидность и токеномика (15), тайминг (20). Событийный взрыв объёма, памп/дамп и расхождение потока с ценой штрафуются.</p>
         <p><b>Слабые монеты (тир C).</b> Та же база, но ликвидность заменена «сладкой зоной» капитализации 5–80 млн $ и оборотом, а тонкий спред штрафуется. Тир C ранжируется отдельно: такие монеты сдвигаются первыми, но там же больше всего манипуляций.</p>
+        <p><b>Качество сигнала A / B / C.</b> A — ранняя 65+, чистый сигнал: нет вето и предупреждений, монета не «уже пошла», поток не прокси. B — ранняя 55+ без вето, но с оговорками (предупреждения, прокси-поток, FDV выше ×1,8, широкий спред) либо чистый, но ещё не 65+. C — всё остальное и любой сигнал под вето. Статус рядом с буквой: «чистый / с оговорками / вето». Фильтр «Только чистые» в скринере и кандидатах оставляет только чистые.</p>
         <p><b>Вето второго слоя.</b> FDV заметно выше капитализации, экстремальный taker-buy при падающей цене, падающий нож, микро-капитализация, пустой стакан, перегретый фандинг и огромный открытый интерес помечаются красным и понижают доверие к любой оценке.</p>
       </div>
     </section>
@@ -816,6 +893,58 @@ function vetoText(c){
     return "разлок "+u.label+" ("+u.detail+") — вето раннего сигнала до события"; }
   const w=c.wrn.find(w=>VETO_RE.test(w)); return w||"";
 }
+/* Качество сигнала: буква A/B/C + статус чистый/с оговорками/вето.
+   Чистый = нет вето и предупреждений, не «уже пошла», поток не прокси,
+   FDV не выше x1,8 и спред не шире 0,5%. */
+function signalQuality(c){
+  const veto=hasVeto(c);
+  const caveats=[];
+  if(isGone(c)) caveats.push("уже пошла");
+  if(c.proxy) caveats.push("поток оценён прокси");
+  if(c.fdvr!=null&&c.fdvr>1.8) caveats.push("FDV/капа ×"+c.fdvr.toFixed(2).replace(".",","));
+  if(c.spr!=null&&c.spr>0.5) caveats.push("спред "+c.spr.toFixed(2).replace(".",",")+"%");
+  c.wrn.forEach(w=>{ if(!VETO_RE.test(w)) caveats.push(w); });
+  const status=veto?"veto":(caveats.length?"caveat":"clean");
+  let grade="C";
+  if(!veto&&c.ea>=65&&status==="clean") grade="A";
+  else if(!veto&&c.ea>=55) grade="B";
+  return {grade,status,caveats,
+    statusLabel:status==="veto"?"вето":status==="caveat"?"с оговорками":"чистый"};
+}
+function qualityBadge(c){
+  const q=signalQuality(c);
+  return '<span class="badge q'+q.grade+'" title="Качество сигнала '+q.grade+' · '+q.statusLabel+'">'
+    +q.grade+" · "+q.statusLabel+"</span>";
+}
+function qualityWhy(c){
+  const q=signalQuality(c);
+  if(q.status==="veto") return "<b>Качество "+q.grade+" · вето:</b> "+esc(vetoText(c))
+    +". Пока вето не снято проверкой, высокая оценка не делает сигнал чистым.";
+  if(q.status==="caveat") return "<b>Качество "+q.grade+" · с оговорками:</b> "
+    +esc(q.caveats.slice(0,3).join("; "))+". Вето нет, но эти пункты проверяются до входа.";
+  return "<b>Качество "+q.grade+" · чистый:</b> нет вето и предупреждений, монета не ушла, поток измерен напрямую"
+    +(q.grade==="A"?", ранняя оценка 65+.":", но ранняя оценка ниже 65 — это наблюдение, а не сильный кандидат.");
+}
+/* live-цена с поправкой на деноминацию пары (1000PEPE против PEPE и т.п.) */
+function normalizeLivePx(c,px){
+  if(!c||!px||!c.px) return px;
+  const ratio=c.px/px;
+  if(ratio>20||ratio<0.05){
+    const factor=Math.pow(10,Math.round(Math.log10(ratio)));
+    const adj=px*factor;
+    if(Math.abs(adj/c.px-1)<0.6) return adj;
+    return null; /* другая деноминация/пара — честно не показываем */
+  }
+  return px;
+}
+function liveOf(c){ return (typeof livePx!=="undefined"&&livePx[c.b])||null; }
+function deltaVsScan(c){
+  const l=liveOf(c); if(!l||!c.px) return null;
+  return (l.px/c.px-1)*100;
+}
+function liveTimeStr(ts){
+  return new Date(ts).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+}
 function scanDateStr(){
   const d=new Date(META.scan_utc);
   return d.toLocaleString("ru-RU",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Moscow"})+" МСК";
@@ -854,8 +983,11 @@ function goto(view){
   currentView=view;
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on", v.id==="view-"+view));
   document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("on", b.dataset.view===view));
-  const root=document.getElementById("appRoot"); if(root) root.scrollTo({top:0}); window.scrollTo({top:0});
-  if(view==="my" && typeof renderMy==="function") renderMy();
+  if(view==="my"){ if(typeof evaluateAlerts==="function") evaluateAlerts("open"); if(typeof renderMy==="function") renderMy(); }
+  const root=document.getElementById("appRoot");
+  if(root) root.scrollTo({top:0});
+  window.scrollTo({top:0});
+  requestAnimationFrame(()=>{ if(root) root.scrollTop=0; });
   haptic();
 }
 document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>goto(b.dataset.view)));
@@ -868,15 +1000,18 @@ function rowHTML(c, rank, scoreKey, scoreLabel){
   return '<div class="row" role="button" tabindex="0" data-open="'+esc(c.b)+'">'
     +(rank!=null?'<div class="rank num">'+rank+'</div>':'')
     +'<div class="main"><div class="line1"><span class="sym">'+esc(c.b)+'</span>'
-    +'<span class="badge tier'+c.t+'">тир '+c.t+'</span>'+classBadge(c)
-    +(hasVeto(c)?'<span class="badge veto">вето</span>':'')
+    +'<span class="badge tier'+c.t+'">тир '+c.t+'</span>'+qualityBadge(c)+classBadge(c)
     +'<span class="name">'+esc(c.n)+'</span></div>'
     +'<div class="line2 num"><span>7д <b class="'+pctCls(c.r7)+'">'+fmtPct(c.r7)+'</b></span>'
     +'<span>taker-buy <b>'+(c.tb14*100).toFixed(1).replace(".",",")+'%</b></span>'
     +'<span>объём <b>×'+c.vol.toFixed(2).replace(".",",")+'</b></span>'
-    +'<span>капа <b>'+fmtMoney(c.mc)+'</b></span></div></div>'
-    +'<div class="pxbox"><div class="px num">'+fmtPx(c.px)+'</div>'
-    +'<div class="chg num '+pctCls(c.c24)+'">'+fmtPct(c.c24,2)+' · 24ч</div></div>'
+    +'<span>капа <b>'+fmtMoney(c.mc)+'</b></span>'
+    +'<span class="live-delta num" data-live-delta="'+esc(c.b)+'"'
+    +(liveOf(c)?'>live <b class="'+pctCls(deltaVsScan(c))+'">'+fmtPct(deltaVsScan(c),2)+'</b> к снимку</span>':' style="display:none"></span>')
+    +'</div></div>'
+    +'<div class="pxbox"><div class="px num" data-px-for="'+esc(c.b)+'">'+fmtPx(liveOf(c)?liveOf(c).px:c.px)+'</div>'
+    +'<div class="chg num '+pctCls(liveOf(c)?liveOf(c).c24:c.c24)+'" data-chg-for="'+esc(c.b)+'">'
+    +fmtPct(liveOf(c)?liveOf(c).c24:c.c24,2)+' · 24ч'+(liveOf(c)?' · live':'')+'</div></div>'
     +'<button class="icon-btn'+(inWatch?" on":"")+'" data-watch="'+esc(c.b)+'" aria-label="'+(inWatch?"Не следить за ":"Следить за ")+esc(c.b)+'" title="'+(inWatch?"Отслеживается — нажать, чтобы убрать":"Следить и получать события")+'">'+(inWatch?"★":"☆")+'</button>'
     +'<button class="icon-btn'+(inCmp?" cmp-on":"")+'" data-cmp="'+esc(c.b)+'" aria-label="Сравнить" title="Сравнить">⊕</button>'
     +'<div class="score-pill '+scoreCls(v)+'"><div class="v num">'+v.toFixed(1).replace(".",",")+'</div><div class="l">'+scoreLabel+'</div></div>'
@@ -932,23 +1067,25 @@ function updateCmpBar(){
 $("cmpClear").addEventListener("click",()=>{ compare.length=0; updateCmpBar(); refreshLists(); });
 $("cmpOpen").addEventListener("click",()=>{ if(compare.length>=2) openCompare(); });
 
+function regimeInfo(){
+  const btc=byBase["BTC"];
+  if (btc.r30<=-20 && btc.r7>=5) return {
+    title:"Отскок после обвала, страх на максимуме",
+    text:"BTC "+fmtPct(btc.r30)+" за 30 дней и "+fmtPct(btc.r7)+" за неделю: рынок отскакивает от дна паники. Именно в такие фазы крупный покупатель нарезает тихо, пока толпа ещё боится, — но падающие ножи тоже выглядят похоже, поэтому вето важнее оценки."};
+  if (btc.r30>=15) return {
+    title:"Рост уже идёт, ранние входы дороже",
+    text:"BTC "+fmtPct(btc.r30)+" за 30 дней. Скрытое накопление искать труднее: часть монет уже пошла, ранняя оценка таких жёстко режет."};
+  return {
+    title:"Боковик: база важнее новостей",
+    text:"BTC "+fmtPct(btc.r30)+" за 30 дней, "+fmtPct(btc.r7)+" за неделю. В боковике решают сжатие волатильности и устойчивый поток покупок внутри базы."};
+}
+
 /* ---------- HOME ---------- */
 function renderHome(){
   $("scanChip").textContent="Скан "+scanDateStr().replace(" МСК","");
   const btc=byBase["BTC"], eth=byBase["ETH"];
   const fg=parseInt(META.fg.value,10);
-  /* regime */
-  let title, text;
-  if (btc.r30<=-20 && btc.r7>=5){
-    title="Отскок после обвала, страх на максимуме";
-    text="BTC "+fmtPct(btc.r30)+" за 30 дней и "+fmtPct(btc.r7)+" за неделю: рынок отскакивает от дна паники. Именно в такие фазы крупный покупатель нарезает тихо, пока толпа ещё боится, — но падающие ножи тоже выглядят похоже, поэтому вето важнее оценки.";
-  } else if (btc.r30>=15){
-    title="Рост уже идёт, ранние входы дороже";
-    text="BTC "+fmtPct(btc.r30)+" за 30 дней. Скрытое накопление искать труднее: часть монет уже пошла, ранняя оценка таких жёстко режет.";
-  } else {
-    title="Боковик: база важнее новостей";
-    text="BTC "+fmtPct(btc.r30)+" за 30 дней, "+fmtPct(btc.r7)+" за неделю. В боковике решают сжатие волатильности и устойчивый поток покупок внутри базы.";
-  }
+  const {title,text}=regimeInfo();
   $("regimeTitle").textContent=title;
   $("regimeText").textContent=text;
   $("majors").innerHTML=[btc,eth].map(c=>
@@ -993,10 +1130,11 @@ function renderHome(){
   }).join("");
   bindRows($("heat"));
   renderHomeLists();
+  renderTape();
   if(typeof renderHomeExtras==="function") renderHomeExtras();
   $("foot").innerHTML="Снимок скана: "+scanDateStr()+" (UTC "+META.scan_utc.slice(0,16).replace("T"," ")+"). "
     +"Вселенная — крипто-перпетуалы Bybit, поток сделок по споту Binance / Gate / Bitget / MEXC / OKX, фандинг и открытый интерес — Bybit. "
-    +"Цены BTC и ETH на главной подтягиваются вживую с Binance, оценки и остальные метрики — снимок скана. "
+    +"Кнопка «Обновить live» тянет текущие цены и изменение за 24ч с Binance (data-api.binance.vision) для монет на экране и «Моих монет» и показывает дельту к снимку; оценки и остальные метрики остаются снимком скана. Если live недоступен, приложение честно пишет, что показан снимок. "
     +"Это инструмент ранжирования внимания, а не финансовая рекомендация: оценка не обещает рост, проверяй разлоки, новости и ликвидность перед любым решением.";
 }
 function stat(v,l){ return '<div class="stat"><div class="v num">'+v+'</div><div class="l">'+l+'</div></div>'; }
@@ -1011,16 +1149,48 @@ function renderHomeLists(){
   ["topEarly","topWeak","topVol"].forEach(id=>bindRows($(id)));
 }
 
+function tapeRow(c,valHTML,sub){
+  return '<button class="tape-row" data-open="'+esc(c.b)+'"><span class="sym">'+esc(c.b)+'</span>'
+    +qualityBadge(c)+(isGone(c)?'<span class="badge gone">уже пошла</span>':'')
+    +'<span class="sub num">'+sub+'</span><span class="val num">'+valHTML+'</span></button>';
+}
+function renderTape(){
+  const up7=COINS.filter(c=>c.r7>0).length;
+  $("tapeHint").textContent="снимок "+scanDateStr()+" · ширина рынка: "
+    +Math.round(up7/COINS.length*100)+"% монет в плюсе за 7д · Fear & Greed "+META.fg.value
+    +" · рост без базы помечен «уже пошла»";
+  const gainers=[...COINS].sort((a,b)=>b.c24-a.c24).slice(0,5);
+  const losers=[...COINS].sort((a,b)=>a.c24-b.c24).slice(0,5);
+  $("tapeGainers").innerHTML=gainers.map(c=>tapeRow(c,
+    '<span class="pos">'+fmtPct(c.c24,1)+'</span>',"7д "+fmtPct(c.r7))).join("");
+  $("tapeLosers").innerHTML=losers.map(c=>tapeRow(c,
+    '<span class="neg">'+fmtPct(c.c24,1)+'</span>',"7д "+fmtPct(c.r7))).join("");
+  const withFund=COINS.filter(c=>c.fund!=null);
+  const shortsPay=[...withFund].sort((a,b)=>a.fund-b.fund).slice(0,3);
+  const longsHot=[...withFund].sort((a,b)=>b.fund-a.fund).slice(0,3);
+  $("tapeFunding").innerHTML='<div class="mut" style="font-size:11.5px;margin-bottom:2px">Шорты платят — топливо squeeze</div>'
+    +shortsPay.map(c=>tapeRow(c,'<span class="pos">'+fmtFund(c.fund)+'</span>',"ранняя "+c.ea.toFixed(0))).join("")
+    +'<div class="mut" style="font-size:11.5px;margin:6px 0 2px">Лонги перегреты — риск каскада вниз</div>'
+    +longsHot.map(c=>tapeRow(c,'<span class="neg">'+fmtFund(c.fund)+'</span>',"ранняя "+c.ea.toFixed(0))).join("");
+  const oiMovers=COINS.filter(c=>c.oi>0).sort((a,b)=>Math.abs(b.oic||0)-Math.abs(a.oic||0)).slice(0,5);
+  $("tapeOI").innerHTML=oiMovers.map(c=>tapeRow(c,
+    '<span class="'+pctCls(c.oic)+'">'+fmtPct(c.oic,1)+'</span>',"OI "+fmtMoney(c.oi))).join("")
+    +'<p class="mut" style="font-size:11.5px;margin:7px 2px 0">Изменение OI к прошлому скану, Bybit. Рост OI при плоской цене и отрицательном фандинге — часто набор шортов против покупателя.</p>';
+  ["tapeGainers","tapeLosers","tapeFunding","tapeOI"].forEach(id=>bindRows($(id)));
+}
+
 /* ---------- SCREENER ---------- */
 const PRESETS=[
   {id:"early", label:"Ранние до движения"},
-  {id:"clean", label:"Чистые, без вето"},
+  {id:"clean", label:"Только чистые"},
+  {id:"cleanAB", label:"Чистые A/B"},
   {id:"cvd", label:"CVD-дивергенция"},
   {id:"rs", label:"Сильнее BTC"},
   {id:"fund", label:"Шорты платят"},
   {id:"lowfdv", label:"Низкий FDV"},
   {id:"weak", label:"Слабые монеты"},
   {id:"vol", label:"Пробуждение объёма"},
+  {id:"thin", label:"Тонкий объём · риск"},
   {id:"watch", label:"★ Мои монеты"},
   {id:"all", label:"Все монеты"}
 ];
@@ -1034,6 +1204,8 @@ function renderPresetChips(){
     if(preset==="weak"){ $("fTier").value="C"; $("fSort").value="wk"; }
     if(preset==="early"||preset==="clean"){ $("fSort").value="ea"; }
     if(preset==="vol"){ $("fSort").value="vol"; }
+    if(preset==="thin"){ $("fSort").value="qvLow"; }
+    if(preset==="cleanAB"){ $("fSort").value="ea"; }
     if(preset==="cvd"){ $("fSort").value="cvd"; }
     if(preset==="rs"){ $("fSort").value="ex14"; }
     if(preset==="fund"){ $("fSort").value="fund"; }
@@ -1045,16 +1217,21 @@ function renderPresetChips(){
 function screenerList(){
   const q=$("search").value.trim().toLowerCase();
   const tier=$("fTier").value, minEa=parseFloat($("fEarly").value), hide=$("fHide").value;
+  const minQv=parseFloat(($("fVol")||{}).value||0), maxFdv=parseFloat(($("fFdv")||{}).value||0);
   let list=COINS.filter(c=>{
     if(q && !(c.b.toLowerCase().includes(q)||c.n.toLowerCase().includes(q))) return false;
     if(tier && c.t!==tier) return false;
     if(c.ea<minEa) return false;
+    if(minQv&&((c.qv||0)<minQv)) return false;
+    if(maxFdv&&(c.fdvr==null||c.fdvr>maxFdv)) return false;
     if((hide==="gone"||hide==="both")&&isGone(c)) return false;
     if((hide==="veto"||hide==="both")&&hasVeto(c)) return false;
     if(preset==="early" && isGone(c)) return false;
     if(preset==="weak" && c.t!=="C") return false;
     if(preset==="vol" && !(c.vol>=1.3&&c.vol<=5&&c.tb14>0.505)) return false;
-    if(preset==="clean" && (hasVeto(c)||isGone(c)||c.ea<55)) return false;
+    if(preset==="clean" && signalQuality(c).status!=="clean") return false;
+    if(preset==="cleanAB" && !["A","B"].includes(signalQuality(c).grade)) return false;
+    if(preset==="thin" && !((c.qv||0)<150000&&c.ea>=50)) return false;
     if(preset==="cvd" && !(c.cvd>0.03&&c.r14<2&&!isGone(c))) return false;
     if(preset==="rs" && !(c.ex14>=5&&!isGone(c))) return false;
     if(preset==="fund" && !(c.fund!=null&&c.fund<-0.0001&&!isGone(c))) return false;
@@ -1068,6 +1245,7 @@ function screenerList(){
     if(key==="mc") return (b.mc||0)-(a.mc||0);
     if(key==="fdvLow") return (a.fdvr==null?99:a.fdvr)-(b.fdvr==null?99:b.fdvr);
     if(key==="sprLow") return (a.spr==null?99:a.spr)-(b.spr==null?99:b.spr);
+    if(key==="qvLow") return (a.qv||0)-(b.qv||0);
     return (b[key]||0)-(a[key]||0);
   });
   return list;
@@ -1090,12 +1268,13 @@ function renderScreener(){
   const mb=$("moreBtn");
   if(mb) mb.addEventListener("click",()=>{ scrLimit+=80; renderScreener(); });
 }
-["search","fTier","fEarly","fSort","fHide"].forEach(id=>{
+["search","fTier","fEarly","fSort","fHide","fVol","fFdv"].forEach(id=>{
   $(id).addEventListener("input",()=>{ scrLimit=60; renderScreener(); });
   $(id).addEventListener("change",()=>{
     scrLimit=60;
     prefs.tier=$("fTier").value; prefs.early=$("fEarly").value;
-    prefs.sort=$("fSort").value; prefs.hide=$("fHide").value; saveState();
+    prefs.sort=$("fSort").value; prefs.hide=$("fHide").value;
+    prefs.vol=$("fVol").value; prefs.fdv=$("fFdv").value; saveState();
     renderScreener();
   });
 });
@@ -1112,16 +1291,19 @@ $("densityBtn").addEventListener("click",()=>{
 });
 $("resetBtn").addEventListener("click",()=>{
   $("search").value=""; $("fTier").value=""; $("fEarly").value="0"; $("fSort").value="ea"; $("fHide").value="";
-  preset="all"; scrLimit=60; prefs.preset="all"; prefs.tier=""; prefs.early="0"; prefs.sort="ea"; prefs.hide=""; saveState();
+  $("fVol").value="0"; $("fFdv").value="0";
+  preset="all"; scrLimit=60; prefs.preset="all"; prefs.tier=""; prefs.early="0"; prefs.sort="ea"; prefs.hide="";
+  prefs.vol="0"; prefs.fdv="0"; saveState();
   renderPresetChips(); renderScreener();
 });
 $("csvBtn").addEventListener("click",()=>{
   const list=screenerList();
-  const head=["ticker","name","tier","price_usd","change_24h_pct","ret_7d_pct","ret_14d_pct","ret_30d_pct","early_score","accumulation_score","weak_score","taker_buy_14d_pct","vol_ratio_14d","compression","market_cap_usd","fdv_mcap","funding_bybit_pct_8h","open_interest_usd","venue","class","warnings"];
+  const head=["ticker","name","tier","price_usd","change_24h_pct","ret_7d_pct","ret_14d_pct","ret_30d_pct","early_score","accumulation_score","weak_score","taker_buy_14d_pct","vol_ratio_14d","compression","market_cap_usd","fdv_mcap","funding_bybit_pct_8h","open_interest_usd","venue","class","quality_grade","quality_status","warnings"];
   const lines=[head.join(";")].concat(list.map(c=>[
     c.b,'"'+String(c.n).replace(/"/g,'""')+'"',c.t,c.px,c.c24,c.r7,c.r14,c.r30,c.ea,c.sc,c.wk,
     (c.tb14*100).toFixed(2),c.vol,c.comp,c.mc||"",c.fdvr||"",
     c.fund==null?"":(c.fund*100).toFixed(4),c.oi||"",c.ven,'"'+c.cls+'"',
+    signalQuality(c).grade,'"'+signalQuality(c).statusLabel+'"',
     '"'+c.wrn.join(" | ").replace(/"/g,'""')+'"'
   ].join(";")));
   const blob=new Blob(["\ufeff"+lines.join("\n")],{type:"text/csv;charset=utf-8"});
@@ -1136,13 +1318,22 @@ $("csvBtn").addEventListener("click",()=>{
 /* ---------- CANDIDATES ---------- */
 const CAND_FILTERS=[
   {id:"all",label:"Все 58+"},
+  {id:"clean",label:"Только чистые"},
   {id:"noveto",label:"Без вето"},
   {id:"tierc",label:"Только тир C"},
-  {id:"strong",label:"Только 65+"}
+  {id:"strong",label:"Только 65+"},
+  {id:"weak",label:"Слабые · тир C"},
+  {id:"vol",label:"Пробуждение объёма"}
 ];
 let candFilter="all";
 function candList(){
+  if(candFilter==="weak")
+    return COINS.filter(c=>c.t==="C"&&c.wk>=50&&!isGone(c)).sort((a,b)=>b.wk-a.wk).slice(0,30);
+  if(candFilter==="vol")
+    return COINS.filter(c=>c.vol>=1.4&&c.vol<=4&&c.tb14>0.51&&!isGone(c))
+      .sort((a,b)=>b.vol-a.vol).slice(0,30);
   let list=COINS.filter(c=>c.ea>=58&&!isGone(c)).sort((a,b)=>b.ea-a.ea);
+  if(candFilter==="clean") list=list.filter(c=>signalQuality(c).status==="clean");
   if(candFilter==="noveto") list=list.filter(c=>!hasVeto(c));
   if(candFilter==="tierc") list=list.filter(c=>c.t==="C");
   if(candFilter==="strong") list=list.filter(c=>c.ea>=65);
@@ -1159,7 +1350,10 @@ function renderCandidates(){
     candFilter=b.dataset.cf; renderCandidates(); haptic();
   }));
   const list=candList();
-  $("candCount").textContent=list.length+" монет · ранняя оценка 58+";
+  $("candCount").textContent=list.length+" монет · "
+    +(candFilter==="weak"?"тир C, оценка слабых 50+, без «уже пошла»"
+      :candFilter==="vol"?"объём ×1,4–4 и taker-buy выше 51%"
+      :"ранняя оценка 58+");
   if(!list.length){
     $("candList").innerHTML='<div class="card empty"><div class="big">Кандидатов по фильтру нет</div>Это честный результат скана, а не ошибка: ослабь фильтр.</div>';
     return;
@@ -1168,11 +1362,12 @@ function renderCandidates(){
     '<div class="cand"><button class="cand-head" data-open="'+esc(c.b)+'">'
     +'<div style="flex:1;min-width:0"><div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">'
     +'<span class="mut num" style="font-size:12px">#'+(i+1)+'</span><span class="sym">'+esc(c.b)+'</span>'
-    +'<span class="badge tier'+c.t+'">тир '+c.t+'</span>'+classBadge(c)
-    +(hasVeto(c)?'<span class="badge veto">вето</span>':'<span class="badge ok">без вето</span>')
-    +'</div><div class="mut" style="font-size:12.5px;margin-top:2px">'+esc(c.n)+' · '+fmtPx(c.px)
+    +'<span class="badge tier'+c.t+'">тир '+c.t+'</span>'+qualityBadge(c)+classBadge(c)
+    +'</div><div class="mut num" style="font-size:12.5px;margin-top:2px">'+esc(c.n)+' · <span data-px-for="'+esc(c.b)+'">'+fmtPx(liveOf(c)?liveOf(c).px:c.px)+'</span>'
     +' · <span class="'+pctCls(c.r7)+' num">'+fmtPct(c.r7)+' за 7д</span> · капа '+fmtMoney(c.mc)+'</div></div>'
-    +'<div class="score-pill '+scoreCls(c.ea)+'"><div class="v num">'+c.ea.toFixed(1).replace(".",",")+'</div><div class="l">ранняя</div></div>'
+    +'<div class="score-pill '+scoreCls(candFilter==="weak"?c.wk:c.ea)+'"><div class="v num">'
+    +(candFilter==="weak"?c.wk:candFilter==="vol"?c.vol:c.ea).toFixed(1).replace(".",",")
+    +'</div><div class="l">'+(candFilter==="weak"?"слабые":candFilter==="vol"?"объём ×":"ранняя")+'</div></div>'
     +'</button>'
     +'<div class="mini-bars">'+mbar("Ранняя",c.ea)+mbar("Накопление",c.sc)+mbar("Слабые",c.wk)+'</div>'
     +(c.rsn.length?'<ul class="reasons">'+c.rsn.slice(0,3).map(r=>'<li>'+esc(r)+'</li>').join("")+'</ul>':'')
@@ -1212,6 +1407,20 @@ function renderJournal(){
   $("journalRows").innerHTML=top.map((c,i)=>rowHTML(c,i+1,"ea","ранняя")).join("");
   bindRows($("journalRows"));
   if(typeof renderSim==="function") renderSim();
+  const firstScan=new Date(j.scans[0]), scanDt=new Date(META.scan_utc);
+  const ageDays=Math.max(0,(scanDt-firstScan)/86400000);
+  const matured=[7,14,30].filter(h=>ageDays>=h);
+  $("backtestStatus").innerHTML='<div class="kv"><span class="k">Статус бэктеста</span>'
+    +'<span class="v">'+(matured.length?"созрели горизонты: "+matured.join("/")+" д":"ещё не созрел ни один горизонт")+'</span></div>'
+    +'<div class="kv"><span class="k">Журнал</span><span class="v num">'+j.total+' записей · '
+    +j.scans.length+' сканов · первый '+firstScan.toLocaleString("ru-RU",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Moscow"})
+    +' МСК</span></div>'
+    +'<div class="kv"><span class="k">Возраст истории на момент скана</span><span class="v num">'
+    +(ageDays<1?Math.round(ageDays*24)+" ч":ageDays.toFixed(1).replace(".",",")+" д")+'</span></div>'
+    +'<p class="mut" style="font-size:12.5px;margin:9px 0 0">Честно: в этом снимке нет цен созревания сигналов, '
+    +'поэтому процент попаданий, доходность и Sharpe не показываются — это была бы выдумка. '
+    +'Проверка выше — только как фильтр выглядел бы на снимке. Точность посчитается по журналу, '
+    +'когда пройдёт 7/14/30 дней от зафиксированных сигналов и появятся следующие сканы.</p>';
   $("journalNote").textContent="Журнал фиксирует каждый скан с ценой и оценками, чтобы позже честно сравнить: что случилось с кандидатами против BTC, а не вспоминать только удачные. "
     +"Точность считается по накопленной истории; пока сканов мало, процент попаданий не показывается — это была бы выдумка.";
 }
@@ -1265,18 +1474,19 @@ function openCoin(sym){
   '<div class="sheet-top"><button class="back-btn" id="sheetBack" aria-label="Назад">'
   +'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
   +'<div style="min-width:0"><div class="detail-sym">'+esc(c.b)
-  +'<span class="badge tier'+c.t+'">тир '+c.t+'</span>'+classBadge(c)
-  +(hasVeto(c)?'<span class="badge veto">вето</span>':'')
+  +'<span class="badge tier'+c.t+'">тир '+c.t+'</span>'+qualityBadge(c)+classBadge(c)
   +'</div><div class="detail-name">'+esc(c.n)+(c.rank?' · #'+c.rank+' по капитализации':'')+' · поток: '+esc(c.ven)+(c.proxy?' (прокси)':'')+'</div></div>'
-  +'<div class="detail-px"><div class="v num" id="dPx">'+fmtPx(c.px)+'</div>'
-  +'<div class="c num '+pctCls(c.c24)+'" id="dChg">'+fmtPct(c.c24,2)+' · 24ч</div></div></div>'
+  +'<div class="detail-px"><div class="v num" id="dPx">'+fmtPx(liveOf(c)?liveOf(c).px:c.px)+'</div>'
+  +'<div class="c num '+pctCls(liveOf(c)?liveOf(c).c24:c.c24)+'" id="dChg">'+fmtPct(liveOf(c)?liveOf(c).c24:c.c24,2)+' · 24ч'
+  +(liveOf(c)?' · live '+fmtPct(deltaVsScan(c),2)+' к снимку':' · снимок скана')+'</div></div></div>'
 
   +'<div class="score-trio">'
   +bigScore("Ранняя",c.ea,"до движения цены")
   +bigScore("Накопление",c.sc,"скрытый поток и база")
   +bigScore("Слабые",c.wk,c.t==="C"?"оценка для тира C":"тир "+c.t+", не C")
   +'</div>'
-  +'<div class="verdict" style="margin-top:12px">'+verdict(c)+'</div>'
+  +'<div class="verdict" style="margin-top:12px">'+verdict(c)
+  +'<div class="quality-why">'+qualityWhy(c)+'</div></div>'
   +'<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">'
   +'<button class="btn follow-btn'+(inWatch?" on":"")+'" id="dWatch">'+(inWatch?"★ Отслеживается":"☆ Следить")+'</button>'
   +'<button class="btn" id="dCmp">'+(inCmp?"⊕ В сравнении":"⊕ Сравнить")+'</button>'
@@ -1339,7 +1549,7 @@ function openCoin(sym){
   +metric("Спред",c.spr==null?"—":c.spr.toFixed(2).replace(".",",")+"%",c.spr>0.5?"тонкий стакан — осторожно с размером":"стакан рабочий")
   +'</div>'
   +'<div id="proPanels"></div>'
-  +'<h3 class="block">Калькулятор риска и входа частями</h3><div id="riskCalc"></div>'
+  +'<h3 class="block">План входа частями и размер позиции</h3><div id="riskCalc"></div>'
   +'<details class="gloss"><summary>Что значат метрики</summary>'
   +'<p><b>Taker-buy</b> — доля агрессивных покупок по рынку. Устойчиво выше 52–53% при плоской цене похоже на тихую нарезку.</p>'
   +'<p><b>CVD</b> — кумулятивная дельта агрессивных покупок минус продажи. Цена вниз, а CVD вверх: продажи поглощает скрытый покупатель.</p>'
@@ -1363,22 +1573,27 @@ function openCoin(sym){
   renderRiskCalc(c);
   loadChart(c);
   loadLivePanels(c);
+  if(typeof loadTVL==="function") loadTVL(c);
 }
 
 /* ---------- chart (Binance public klines) ---------- */
 function loadChart(c){
   const note=$("chartNote"), canvas=$("chart");
   const symbol=(c.sb||c.b)+"USDT";
-  fetch("https://api.binance.com/api/v3/klines?symbol="+encodeURIComponent(symbol)+"&interval=1d&limit=90")
+  fetch("https://data-api.binance.vision/api/v3/klines?symbol="+encodeURIComponent(symbol)+"&interval=1d&limit=90")
     .then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
     .then(k=>{
       if(!document.body.contains(canvas)) return;
-      drawChart(canvas,k);
+      const ind=drawChart(canvas,k);
       renderCVD(c,k);
-      const last=parseFloat(k[k.length-1][4]);
-      livePx[c.b]={px:last,c24:c.c24,ts:Date.now(),src:"Binance"};
-      const pxEl=$("dPx"); if(pxEl) pxEl.textContent=fmtPx(last);
-      note.textContent="Binance "+symbol+" · дневные свечи: цена, объём, доля taker-buy (бирюзовая линия, пунктир — 50%). Последняя цена в шапке — живая с Binance.";
+      const last=normalizeLivePx(c,parseFloat(k[k.length-1][4]));
+      if(last){ livePx[c.b]={px:last,c24:(livePx[c.b]&&livePx[c.b].c24!=null)?livePx[c.b].c24:c.c24,ts:Date.now(),src:"Binance"};
+        const pxEl=$("dPx"); if(pxEl) pxEl.textContent=fmtPx(last); }
+      note.textContent="Binance "+symbol+" · дневные свечи 90д: цена, EMA20 (янтарная), EMA50 (фиолетовая), объём, "
+        +"taker-buy (бирюзовая, пунктир — 50%) и RSI14 внизу. Сейчас: RSI "+ind.rsi.toFixed(0)
+        +(ind.rsi>=70?" — перекупленность":ind.rsi<=30?" — перепроданность":"")
+        +", цена "+(ind.close>=ind.ema20?"выше":"ниже")+" EMA20 и "+(ind.close>=ind.ema50?"выше":"ниже")
+        +" EMA50. Последняя цена в шапке — живая с Binance.";
     })
     .catch(()=>{
       if(!document.body.contains(canvas)) return;
@@ -1389,13 +1604,13 @@ function loadChart(c){
 }
 function drawChart(canvas,k){
   const dpr=window.devicePixelRatio||1;
-  const W=canvas.clientWidth||340, H=260;
+  const W=canvas.clientWidth||340, H=302;
   canvas.width=W*dpr; canvas.height=H*dpr;
   canvas.style.height=H+"px";
   const ctx=canvas.getContext("2d"); ctx.scale(dpr,dpr);
   const closes=k.map(x=>parseFloat(x[4])), vols=k.map(x=>parseFloat(x[5])),
         tb=k.map(x=>{const v=parseFloat(x[5]);return v>0?parseFloat(x[9])/v:0.5;});
-  const padL=6,padR=52,priceH=150,volY=168,volH=42,tbY=222,tbH=30;
+  const padL=6,padR=52,priceH=138,volY=152,volH=36,tbY=200,tbH=28,rsiY=240,rsiH=38;
   const min=Math.min(...closes),max=Math.max(...closes),rng=(max-min)||1;
   const X=i=>padL+(W-padL-padR)*i/(k.length-1);
   const Y=v=>10+(priceH-16)*(1-(v-min)/rng);
@@ -1411,6 +1626,24 @@ function drawChart(canvas,k){
   ctx.strokeStyle=closes[closes.length-1]>=closes[0]?"#2ebd85":"#f6465d";ctx.lineWidth=2;ctx.stroke();
   ctx.lineTo(X(k.length-1),priceH);ctx.lineTo(X(0),priceH);ctx.closePath();
   ctx.fillStyle=closes[closes.length-1]>=closes[0]?"rgba(46,189,133,.13)":"rgba(246,70,93,.13)";ctx.fill();
+  /* EMA20 / EMA50 */
+  const ema=(period)=>{
+    const k2=2/(period+1); let e=closes.slice(0,period).reduce((a,b)=>a+b,0)/period;
+    const out=closes.map((v,i)=>{
+      if(i<period-1) return null;
+      if(i===period-1) return e;
+      e=v*k2+e*(1-k2); return e;
+    }); return out;
+  };
+  const ema20=ema(20), ema50=ema(50);
+  [[ema20,"#f0b90b"],[ema50,"#a78bfa"]].forEach(([series,color])=>{
+    ctx.beginPath(); let started=false;
+    series.forEach((v,i)=>{ if(v==null) return;
+      if(!started){ ctx.moveTo(X(i),Y(v)); started=true; } else ctx.lineTo(X(i),Y(v)); });
+    ctx.strokeStyle=color; ctx.lineWidth=1.4; ctx.stroke();
+  });
+  ctx.fillStyle="#f0b90b"; ctx.fillText("EMA20",W-padR+5,26);
+  ctx.fillStyle="#a78bfa"; ctx.fillText("EMA50",W-padR+5,38);
   /* volume */
   const vmax=Math.max(...vols)||1, bw=Math.max(1,(W-padL-padR)/k.length-1);
   vols.forEach((v,i)=>{
@@ -1426,10 +1659,37 @@ function drawChart(canvas,k){
   tb.forEach((v,i)=>{ const y=tbY+tbH*(1-Math.max(0.3,Math.min(0.7,v))-0.3)/0.4; i?ctx.lineTo(X(i),y):ctx.moveTo(X(i),y); });
   ctx.strokeStyle="#38bdf8";ctx.lineWidth=1.6;ctx.stroke();
   ctx.fillStyle="#5d6a7f";ctx.fillText("taker-buy",W-padR+5,tbY+12);
+  /* RSI14 (Wilder) */
+  const rsiSeries=(()=>{ const period=14; const out=new Array(closes.length).fill(null);
+    let gain=0,loss=0;
+    for(let i=1;i<closes.length;i++){
+      const diff=closes[i]-closes[i-1];
+      if(i<=period){ gain+=Math.max(diff,0)/period; loss+=Math.max(-diff,0)/period;
+        if(i===period) out[i]=loss===0?100:100-100/(1+gain/loss);
+      } else {
+        gain=(gain*(period-1)+Math.max(diff,0))/period;
+        loss=(loss*(period-1)+Math.max(-diff,0))/period;
+        out[i]=loss===0?100:100-100/(1+gain/loss);
+      }
+    } return out; })();
+  ctx.strokeStyle="#3a4a63"; ctx.setLineDash([4,4]);
+  [30,70].forEach(level=>{ const y=rsiY+rsiH*(1-level/100);
+    ctx.beginPath(); ctx.moveTo(padL,y); ctx.lineTo(W-padR,y); ctx.stroke(); });
+  ctx.setLineDash([]);
+  ctx.beginPath(); let rsiStarted=false;
+  rsiSeries.forEach((v,i)=>{ if(v==null) return;
+    const y=rsiY+rsiH*(1-v/100);
+    if(!rsiStarted){ ctx.moveTo(X(i),y); rsiStarted=true; } else ctx.lineTo(X(i),y); });
+  ctx.strokeStyle="#f0b90b"; ctx.lineWidth=1.6; ctx.stroke();
+  const rsiNow=rsiSeries[rsiSeries.length-1]||50;
+  ctx.fillStyle="#5d6a7f"; ctx.fillText("RSI "+rsiNow.toFixed(0),W-padR+5,rsiY+14);
+  ctx.fillText("70/30",W-padR+5,rsiY+26);
   const d0=new Date(k[0][0]),d1=new Date(k[k.length-1][0]);
   ctx.fillText(d0.toLocaleDateString("ru-RU",{day:"numeric",month:"short"}),padL,H-4);
   const s=d1.toLocaleDateString("ru-RU",{day:"numeric",month:"short"});
   ctx.fillText(s,W-padR-ctx.measureText(s).width,H-4);
+  return {rsi:rsiNow,ema20:ema20[ema20.length-1],ema50:ema50[ema50.length-1],
+    close:closes[closes.length-1]};
 }
 
 /* ---------- COMPARE ---------- */
@@ -1453,7 +1713,7 @@ function openCompare(){
     ["Сила к BTC 14д",c=>fmtPct(c.ex14)+" п.п.",c=>c.ex14],
     ["Спред",c=>c.spr==null?"—":c.spr.toFixed(2).replace(".",",")+"%",c=>-(c.spr||9)],
     ["Разлок",c=>KNOWN_UNLOCKS[c.b]?KNOWN_UNLOCKS[c.b].label:"нет известного",c=>unlockVeto(c)?0:1],
-    ["Вето",c=>hasVeto(c)?"есть":"нет",c=>hasVeto(c)?0:1],
+    ["Качество сигнала",c=>signalQuality(c).grade+" · "+signalQuality(c).statusLabel,c=>signalQuality(c).status==="clean"?2:signalQuality(c).status==="caveat"?1:0],
     ["Статус",c=>isGone(c)?"уже пошла":c.cls,null]
   ];
   const html='<div class="sheet-top"><button class="back-btn" id="sheetBack" aria-label="Назад">'
@@ -1461,7 +1721,7 @@ function openCompare(){
     +'<div><div class="detail-sym">Сравнение</div><div class="detail-name">зелёным — лучшее значение в строке · скан '+scanDateStr()+'</div></div></div>'
     +'<div style="margin-top:8px"><table class="cmp-table"><thead><tr><th></th>'
     +cs.map(c=>'<th><button data-open="'+esc(c.b)+'" style="font-weight:800;font-size:16px">'+esc(c.b)+'</button>'
-      +'<div style="font-size:11px;color:var(--muted);font-weight:600">тир '+c.t+'</div></th>').join("")
+      +'<div style="font-size:11px;color:var(--muted);font-weight:600">тир '+c.t+' · качество '+signalQuality(c).grade+'</div></th>').join("")
     +'</tr></thead><tbody>'
     +rowsDef.map(([label,fmt,best])=>{
         let bestIdx=-1;
@@ -1483,35 +1743,7 @@ function refreshLists(){
   if(currentView==="my" && typeof renderMy==="function") renderMy();
   updateNavBadges();
 }
-function liveMajors(){
-  fetch('https://api.binance.com/api/v3/ticker/24hr?symbols=["BTCUSDT","ETHUSDT"]')
-    .then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
-    .then(arr=>{
-      arr.forEach(t=>{
-        const sym=t.symbol.replace("USDT","");
-        const px=$("live-"+sym), chg=$("livechg-"+sym);
-        if(px) px.textContent=fmtPx(parseFloat(t.lastPrice));
-        if(chg){
-          const v=parseFloat(t.priceChangePercent);
-          chg.textContent=fmtPct(v,2)+" · 24ч · live Binance";
-          chg.className="num "+pctCls(v);
-        }
-      });
-      $("liveDot").classList.add("live");
-      $("scanChip").textContent="Цены live · "+scanDateStr().replace(" МСК","");
-    })
-    .catch(()=>{ /* снимок остаётся, точка серая */ });
-  fetch("https://api.alternative.me/fng/?limit=1")
-    .then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
-    .then(j=>{
-      const v=parseInt(j.data[0].value,10);
-      if(!isFinite(v)) return;
-      $("fgVal").textContent=v;
-      $("fgMarker").style.left=v+"%";
-      $("fgSrc").textContent="индекс страха и жадности · live";
-    })
-    .catch(()=>{});
-}
+function liveMajors(){ if(typeof refreshLivePrices==="function") refreshLivePrices(false); }
 
 
 /* ================================================================
@@ -1523,7 +1755,7 @@ let watchSettings = {};
 let notifEvents = [];
 let recentViewed = [];
 let searchHistory = [];
-let prefs = {density:"normal", preset:"early", tier:"", early:"0", sort:"ea", hide:""};
+let prefs = {density:"normal", preset:"early", tier:"", early:"0", sort:"ea", hide:"", vol:"0", fdv:"0"};
 let globalNotif = {onlyImportant:true, quietStart:"23:00", quietEnd:"08:00", quietEnabled:true};
 let notifFilter = "all";
 let simThreshold = 60;
@@ -1568,6 +1800,8 @@ function applyState(raw){
     preset=prefs.preset||"early";
     $("fTier").value=prefs.tier||""; $("fEarly").value=prefs.early||"0";
     $("fSort").value=prefs.sort||"ea"; $("fHide").value=prefs.hide||"";
+    if($("fVol")) $("fVol").value=prefs.vol||"0";
+    if($("fFdv")) $("fFdv").value=prefs.fdv||"0";
     applyDensity();
   }catch(e){}
 }
@@ -1654,7 +1888,7 @@ function evaluateAlerts(source){
 
 /* ---------- home extras: digest, sectors, unlocks ---------- */
 const SECTORS=[
-  ["Layer-1",["BTC","ETH","SOL","AVAX","NEAR","APT","SUI","SEI","TIA","INJ","ATOM","DOT","ADA","ALGO","HBAR","TRX","XLM","NEO","TON","KAS","TAO"]],
+  ["Layer-1",["BTC","ETH","SOL","AVAX","NEAR","APT","SUI","SEI","TIA","INJ","ATOM","DOT","ADA","ALGO","HBAR","TRX","XLM","NEO","TON","KAS"]],
   ["Layer-2",["ARB","OP","STRK","ZK","MANTA","METIS","IMX","MATIC","POL","BLAST","LINEA","SCROLL"]],
   ["DeFi",["AAVE","UNI","GMX","KNC","DYDX","CRV","LDO","ENA","PENDLE","JUP","RAY","CAKE","1INCH","SUSHI","COMP","MKR","SKY","RUNE","JST"]],
   ["AI и данные",["FET","RENDER","TAO","VIRTUAL","WLD","ARKM","GRT","OCEAN","AGIX","AI","AIOZ","NMR"]],
@@ -1664,55 +1898,150 @@ const SECTORS=[
   ["Биржевые и платежи",["BNB","OKB","CRO","KCS","XRP","LTC","BCH","DASH","ZEC","XMR"]]
 ];
 function median(arr){ if(!arr.length) return 0; const a=[...arr].sort((x,y)=>x-y); return a[Math.floor(a.length/2)]; }
+function digestData(){
+  const cleanTop=COINS.filter(c=>!hasVeto(c)&&!isGone(c)).sort((a,b)=>b.ea-a.ea).slice(0,3);
+  const weakTop=COINS.filter(c=>c.t==="C"&&!isGone(c)&&!hasVeto(c)).sort((a,b)=>b.wk-a.wk).slice(0,3);
+  const unlocks=Object.keys(KNOWN_UNLOCKS).map(t=>byBase[t]).filter(Boolean)
+    .sort((a,b)=>unlockDays(a)-unlockDays(b));
+  const highFdv=COINS.filter(c=>c.fdvr>=3&&c.ea>=48&&!KNOWN_UNLOCKS[c.b]).sort((a,b)=>b.ea-a.ea).slice(0,2);
+  const eaUp=COINS.filter(c=>c.ead>0).sort((a,b)=>b.ead-a.ead).slice(0,3);
+  const eaDown=COINS.filter(c=>c.ead<0).sort((a,b)=>a.ead-b.ead).slice(0,3);
+  const liveMovers=Object.keys(livePx).map(sym=>byBase[sym]).filter(Boolean)
+    .map(c=>({c,d:deltaVsScan(c)})).filter(x=>x.d!=null)
+    .sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).slice(0,3);
+  return {cleanTop,weakTop,unlocks,highFdv,eaUp,eaDown,liveMovers};
+}
+function digestActionText(d){
+  const top=d.cleanTop[0];
+  const vetoNames=d.unlocks.map(c=>c.b).join(" и ");
+  const doPart=top
+    ? "Делать: смотреть "+top.b+" (ранняя "+top.ea.toFixed(1).replace(".",",")+", качество "
+      +signalQuality(top).grade+" · "+signalQuality(top).statusLabel+") частями у базы "
+      +fmtPx(top.lo)+"–"+fmtPx(top.hi)+", размер — от риска в карточке монеты, а не от желания."
+    : "Делать: ждать — чистых ранних кандидатов в этом скане нет, тишина тоже сигнал.";
+  const dontPart="Не делать: не гнаться за уже выросшими"
+    +(vetoNames?" и не брать "+vetoNames+" до разлока, несмотря на оценку":"")
+    +"; оценка не обещает рост.";
+  return {doPart,dontPart};
+}
 function renderHomeExtras(){
-  const clean=COINS.filter(c=>c.ea>=62&&!hasVeto(c)&&!isGone(c)).sort((a,b)=>b.ea-a.ea).slice(0,3);
-  const vetoed=COINS.filter(c=>c.ea>=62&&hasVeto(c)&&!isGone(c)).sort((a,b)=>b.ea-a.ea).slice(0,3);
-  $("digestClean").innerHTML=clean.length?clean.map((c,i)=>rowHTML(c,i+1,"ea","ранняя")).join("")
-    :'<div class="mut" style="font-size:13px;padding:6px 2px">Чистых кандидатов 62+ в этом скане нет. Тишина — тоже сигнал.</div>';
-  $("digestVeto").innerHTML=vetoed.length?vetoed.map((c,i)=>rowHTML(c,i+1,"ea","ранняя")).join("")
-    :'<div class="mut" style="font-size:13px;padding:6px 2px">По верху рейтинга вето нет.</div>';
-  bindRows($("digestClean")); bindRows($("digestVeto"));
+  const d=digestData(), regime=regimeInfo(), btc=byBase["BTC"];
+  const fg=parseInt(META.fg.value,10);
+  $("digestHint").textContent="снимок скана "+scanDateStr()
+    +(lastLiveTs?" · live обновлено "+liveTimeStr(lastLiveTs):" · live ещё не обновлялся");
+  $("digestRegime").innerHTML="<b>Режим рынка:</b> "+esc(regime.title)+". BTC "
+    +fmtPct(btc.r7)+" за 7д, "+fmtPct(btc.r30)+" за 30д · Fear &amp; Greed "+fg
+    +" · ранняя 70+ у "+COINS.filter(c=>c.ea>=70).length+" монет из "+COINS.length
+    +", чистых качества A — "+COINS.filter(c=>signalQuality(c).grade==="A").length+".";
+  $("digestClean").innerHTML=d.cleanTop.length?d.cleanTop.map((c,i)=>rowHTML(c,i+1,"ea","ранняя")).join("")
+    :'<div class="mut" style="font-size:13px;padding:6px 2px">Ранних без вето в этом скане нет.</div>';
+  $("digestWeak").innerHTML=d.weakTop.length?d.weakTop.map((c,i)=>rowHTML(c,i+1,"wk","слабые")).join("")
+    :'<div class="mut" style="font-size:13px;padding:6px 2px">Слабых кандидатов нет.</div>';
+  const unlockList=d.unlocks.concat(d.highFdv);
+  $("digestUnlock").innerHTML=unlockList.length?unlockList.map((c,i)=>rowHTML(c,i+1,"ea","ранняя")).join("")
+    :'<div class="mut" style="font-size:13px;padding:6px 2px">Известных разлоков с вето нет.</div>';
+  $("digestUnlockNote").textContent=d.unlocks.map(c=>c.b+" — "+KNOWN_UNLOCKS[c.b].label
+      +" ("+KNOWN_UNLOCKS[c.b].detail+"), вето до события").join("; ")
+    +(d.highFdv.length?". Ниже — риск по FDV/капитализации ≥×3: полного календаря всех монет в снимке нет, проверяй разлок отдельно.":"");
+  const changed=[];
+  if(d.eaUp.length) changed.push("ранняя оценка выросла к прошлому скану: "
+    +d.eaUp.map(c=>"<b>"+esc(c.b)+"</b> +"+c.ead.toFixed(1).replace(".",",")).join(", "));
+  if(d.eaDown.length) changed.push("упала: "
+    +d.eaDown.map(c=>"<b>"+esc(c.b)+"</b> "+c.ead.toFixed(1).replace(".",",")).join(", "));
+  changed.push("в журнале "+META.journal.total+" записей по "+META.journal.scans.length
+    +" сканам, статусов «раннее накопление» за все сканы — "
+    +(META.journal.classes["раннее накопление / watchlist"]||0));
+  if(d.liveMovers.length&&lastLiveTs) changed.push("live против снимка сильнее всех ушли: "
+    +d.liveMovers.map(x=>"<b>"+esc(x.c.b)+"</b> "+fmtPct(x.d,2)).join(", ")
+    +" (обновлено "+liveTimeStr(lastLiveTs)+")");
+  else changed.push("live-дельты к снимку появятся после «Обновить live»");
+  $("digestChanged").innerHTML="<b>Что изменилось:</b> "+changed.join(" · ")+".";
+  const act=digestActionText(d);
+  $("digestAction").innerHTML="<b>"+esc(act.doPart)+"</b> <span class=\"no\">"+esc(act.dontPart.split(":")[0])+":</span>"
+    +esc(act.dontPart.slice(act.dontPart.indexOf(":")+1));
+  ["digestClean","digestWeak","digestUnlock"].forEach(id=>bindRows($(id)));
   /* my strip */
   const unread=unreadCount();
+  const statuses=[...watch].map(sym=>byBase[sym]).filter(Boolean).map(c=>thresholdStatus(c).state);
+  const hitN=statuses.filter(x=>x==="hit").length, nearN=statuses.filter(x=>x==="near").length;
   $("myStrip").innerHTML='<div class="grow"><div style="font-weight:800">Мои монеты · '+watch.size+'</div>'
     +'<div class="mut" style="font-size:12.5px">'+(watch.size
-      ? [...watch].slice(0,8).join(" · ")+(unread?" · непрочитанных событий: "+unread:" · новых событий нет")
+      ? [...watch].slice(0,8).join(" · ")
+        +" · пороги: сработали "+hitN+", близко "+nearN+", тихо "+(statuses.length-hitN-nearN)
+        +(unread?" · непрочитанных событий: "+unread:" · новых событий нет")
       : "Отметь ★ монеты, за которыми следить: пороги оценки, цены и объёма, лента событий без спама в чат.")
     +'</div></div>'
     +(watch.size?'<button class="btn primary" id="myStripBtn">Открыть мои монеты</button>'
-      : COINS.filter(c=>c.ea>=65&&!hasVeto(c)&&!isGone(c)).slice(0,3)
+      : d.cleanTop.slice(0,3)
           .map(c=>'<button class="btn small" data-follow="'+esc(c.b)+'">☆ Следить '+esc(c.b)+'</button>').join(""));
   const mb=$("myStripBtn"); if(mb) mb.addEventListener("click",()=>goto("my"));
   bindRows($("myStrip"));
-  /* sectors */
+  /* sectors: heat tint by median strength vs BTC; classification is ours,
+     metrics are from the snapshot — labelled as such */
   let covered=0;
   $("sectors").innerHTML=SECTORS.map(([name,tickers])=>{
     const cs=tickers.map(t=>byBase[t]).filter(Boolean); covered+=cs.length;
     if(cs.length<3) return "";
     const med=median(cs.map(c=>c.ex14));
     const best=[...cs].sort((a,b)=>b.ex14-a.ex14)[0];
+    const earlyBest=[...cs].sort((a,b)=>b.ea-a.ea)[0];
+    const cleanN=cs.filter(c=>signalQuality(c).status==="clean"&&c.ea>=55).length;
     const breadth=Math.round(cs.filter(c=>c.r7>0).length/cs.length*100);
     const w=Math.max(4,Math.min(100,50+med*2.2));
-    return '<button class="sector" data-sector="'+esc(name)+'"><div class="nm">'+esc(name)+'</div>'
-      +'<div class="big num '+(med>=0?"pos":"neg")+'">'+fmtPct(med)+' <span style="font-size:11px;color:var(--muted)">к BTC</span></div>'
-      +'<div class="sm">'+cs.length+' монет · в плюсе за 7д '+breadth+'%<br>сильнее всех: <b style="color:var(--text)">'+esc(best.b)+'</b> '+fmtPct(best.ex14)+' п.п.</div>'
+    const tint=Math.min(.30,Math.abs(med)/60);
+    const bg=med>=0?"rgba(46,189,133,"+tint.toFixed(2)+")":"rgba(246,70,93,"+tint.toFixed(2)+")";
+    return '<button class="sector" data-sector="'+esc(name)+'" style="background:linear-gradient(160deg,'+bg+',var(--panel) 72%)">'
+      +'<div class="nm">'+esc(name)+'</div>'
+      +'<div class="big num '+(med>=0?"pos":"neg")+'">'+fmtPct(med)+' <span style="font-size:11px;color:var(--muted)">к BTC 14д</span></div>'
+      +'<div class="sm">'+cs.length+' монет · в плюсе за 7д '+breadth+'% · чистых 55+: '+cleanN
+      +'<br>сильнее всех: <b style="color:var(--text)">'+esc(best.b)+'</b> '+fmtPct(best.ex14)+' п.п.'
+      +'<br>ранняя выше всех: <b style="color:var(--text)">'+esc(earlyBest.b)+'</b> '+earlyBest.ea.toFixed(1).replace(".",",")+'</div>'
       +'<div class="rs-bar"><i style="width:'+w+'%;background:'+(med>=0?"var(--green)":"var(--red)")+'"></i></div></button>';
   }).join("");
-  $("sectorHint").textContent="медианная сила к BTC за 14д · классификация "+covered+" крупных тикеров";
+  $("sectorHint").textContent="тепловая карта: медианная сила к BTC за 14д · классификация "+covered
+    +" крупных тикеров, метрики — снимок скана · тап открывает состав сектора";
   $("sectors").querySelectorAll("[data-sector]").forEach(b=>b.addEventListener("click",()=>{
-    const sec=SECTORS.find(x=>x[0]===b.dataset.sector); if(!sec) return;
-    const cs=sec[1].map(t=>byBase[t]).filter(Boolean).sort((a,b2)=>b2.ea-a.ea);
-    if(cs[0]){ toast(b.dataset.sector+": самая ранняя — "+cs[0].b+" ("+cs[0].ea.toFixed(1).replace(".",",")+")"); openCoin(cs[0].b); }
+    openSector(b.dataset.sector);
   }));
-  /* unlocks */
-  const known=Object.keys(KNOWN_UNLOCKS).map(t=>byBase[t]).filter(Boolean);
-  const highFdv=COINS.filter(c=>c.fdvr>=3&&c.ea>=48&&!KNOWN_UNLOCKS[c.b]).sort((a,b)=>b.ea-a.ea).slice(0,3);
-  const list=known.concat(highFdv);
-  $("unlockRows").innerHTML=list.map((c,i)=>rowHTML(c,i+1,"ea","ранняя")).join("");
-  bindRows($("unlockRows"));
-  $("unlockNote").textContent="Известные события: ID — 22 декабря (69,87 млн, 4,49% обращения), WAL — 26–27 декабря; по ним ранний сигнал под вето до даты. "
-    +"Для остальных монет полного календаря в снимке нет: показан риск по FDV/капитализации ≥×3 при заметной оценке. Перед входом проверяй разлок отдельно.";
+  /* tier / liquidity groups straight from the snapshot */
+  $("tierGroups").innerHTML=["A","B","C"].map(t=>{
+    const cs=COINS.filter(c=>c.t===t);
+    const med=median(cs.map(c=>c.ex14));
+    const early60=cs.filter(c=>c.ea>=60).length;
+    const cleanN=cs.filter(c=>signalQuality(c).status==="clean"&&c.ea>=55).length;
+    const medQv=median(cs.map(c=>c.qv||0));
+    const tint=Math.min(.30,Math.abs(med)/60);
+    const bg=med>=0?"rgba(46,189,133,"+tint.toFixed(2)+")":"rgba(246,70,93,"+tint.toFixed(2)+")";
+    return '<button class="sector" data-tier-group="'+t+'" style="background:linear-gradient(160deg,'+bg+',var(--panel) 72%)">'
+      +'<div class="nm">Тир '+t+(t==="A"?" · крупные":t==="B"?" · средние":" · слабые")+'</div>'
+      +'<div class="big num '+(med>=0?"pos":"neg")+'">'+fmtPct(med)+' <span style="font-size:11px;color:var(--muted)">к BTC 14д</span></div>'
+      +'<div class="sm">'+cs.length+' монет · медианный оборот спота '+fmtMoney(medQv)
+      +'<br>ранняя 60+: '+early60+' · чистых 55+: '+cleanN+'</div></button>';
+  }).join("");
+  $("tierGroups").querySelectorAll("[data-tier-group]").forEach(b=>b.addEventListener("click",()=>{
+    preset="all"; $("fTier").value=b.dataset.tierGroup; $("fSort").value="ea"; scrLimit=60;
+    prefs.preset="all"; prefs.tier=b.dataset.tierGroup; prefs.sort="ea"; saveState();
+    renderPresetChips(); renderScreener(); goto("screener");
+    toast("Скринер: тир "+b.dataset.tierGroup+" по ранней оценке");
+  }));
 }
+function openSector(name){
+  const sec=SECTORS.find(x=>x[0]===name); if(!sec) return;
+  const cs=sec[1].map(t=>byBase[t]).filter(Boolean).sort((a,b)=>b.ea-a.ea);
+  const med=median(cs.map(c=>c.ex14));
+  const html='<div class="sheet-top"><button class="back-btn" id="sheetBack" aria-label="Назад">'
+    +'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
+    +'<div><div class="detail-sym">'+esc(name)+'</div>'
+    +'<div class="detail-name">'+cs.length+' монет · медианная сила к BTC за 14д '+fmtPct(med)
+    +' п.п. · классификация крупных тикеров, метрики снимка '+scanDateStr()+'</div></div></div>'
+    +'<div class="rows" style="margin-top:14px">'
+    +cs.map((c,i)=>rowHTML(c,i+1,"ea","ранняя")).join("")+'</div>'
+    +'<p class="mut" style="font-size:12.5px;margin-top:12px">Состав сектора — ручная классификация крупных тикеров, а не поле снимка; '
+    +'оценки, сила к BTC и качество каждой монеты — из скана. Монеты вне классификации смотри в скринере и группах по тирам.</p>';
+  showSheet(html);
+  bindRows($("sheetIn"));
+}
+
 function renderRecent(){
   const el=$("recentRow"); if(!el) return;
   let html="";
@@ -1727,6 +2056,49 @@ function renderRecent(){
   }));
 }
 
+/* Live-статус порогов одной монеты: сработал / близко / тихо.
+   Цена и 24ч — live, если обновлялись; оценка и объём — снимок скана. */
+function thresholdStatus(c){
+  const st=watchSettings[c.b]||defaultSettings(c);
+  const live=liveOf(c);
+  const px=live?live.px:c.px, c24=live&&live.c24!=null?live.c24:c.c24;
+  const lines=[];
+  const add=(label,cur,state)=>lines.push({label,cur,state});
+  add("Ранняя оценка ≥ "+st.ea+" (снимок)",
+      c.ea.toFixed(1).replace(".",",")+(hasVeto(c)?" · но вето":""),
+      c.ea>=st.ea?"hit":c.ea>=st.ea-5?"near":"quiet");
+  add("Движение 24ч ≥ ±"+st.move+"%"+(live?" (live)":" (снимок)"),
+      fmtPct(c24,2),
+      Math.abs(c24)>=st.move?"hit":Math.abs(c24)>=st.move*0.8?"near":"quiet");
+  add("Объём ≥ ×"+String(st.vol).replace(".",",")+" (снимок)",
+      "×"+c.vol.toFixed(2).replace(".",","),
+      c.vol>=st.vol?"hit":c.vol>=st.vol*0.85?"near":"quiet");
+  if(st.above!==""&&st.above!=null&&+st.above>0)
+    add("Цена выше "+fmtPx(+st.above),fmtPx(px),
+        px>=+st.above?"hit":px>=+st.above*0.98?"near":"quiet");
+  if(st.below!==""&&st.below!=null&&+st.below>0)
+    add("Цена ниже "+fmtPx(+st.below),fmtPx(px),
+        px<=+st.below?"hit":px<=+st.below*1.02?"near":"quiet");
+  if(unlockVeto(c))
+    add("Разлок "+KNOWN_UNLOCKS[c.b].label,"вето до события","hit");
+  if(isGone(c))
+    add("Уже пошла за 7д",fmtPct(c.r7),"hit");
+  const state=lines.some(l=>l.state==="hit")?"hit"
+    :lines.some(l=>l.state==="near")?"near":"quiet";
+  return {state,lines,
+    label:state==="hit"?"● сработал":state==="near"?"◐ близко":"○ тихо"};
+}
+function thresholdStripHTML(c){
+  const ts=thresholdStatus(c);
+  const word={hit:"сработал",near:"близко",quiet:"тихо"};
+  return '<div class="status-strip '+ts.state+'"><span class="status-pill '+ts.state+'">'+ts.label+'</span>'
+    +'<span class="mut">пороги проверяются при открытии, по «Обновить live» и пока приложение открыто; '
+    +'события — в ленте ниже, без push-спама</span></div>'
+    +'<div class="thr-lines">'+ts.lines.map(l=>
+      '<div class="thr-line"><span>'+esc(l.label)+'</span><span class="num">'+esc(l.cur)
+      +' · <span class="st '+l.state+'">'+word[l.state]+'</span></span></div>').join("")+'</div>';
+}
+
 /* ---------- MY COINS view ---------- */
 function renderMy(){
   $("coinList").innerHTML=COINS.map(c=>'<option value="'+esc(c.b)+'">'+esc(c.n)+'</option>').join("");
@@ -1738,10 +2110,12 @@ function renderMy(){
   const watched=[...watch].map(s=>byBase[s]).filter(Boolean);
   const important=watched.filter(c=>c.ea>=65&&!hasVeto(c)&&!isGone(c)).length;
   const vetoed=watched.filter(c=>hasVeto(c)).length;
+  const states=watched.map(c=>thresholdStatus(c).state);
   $("myStats").innerHTML=
     stat(watch.size,"монет под наблюдением")
-    +stat(important,"чистых кандидатов 65+ среди моих")
-    +stat(vetoed,"с вето — сначала проверка, не вход")
+    +stat(states.filter(x=>x==="hit").length,"порог сработал · близко: "
+      +states.filter(x=>x==="near").length+" · тихо: "+states.filter(x=>x==="quiet").length)
+    +stat(important,"чистых кандидатов 65+ · с вето: "+vetoed)
     +stat(unreadCount(),"непрочитанных событий в ленте");
   if(!watched.length){
     $("myList").innerHTML='<div class="card empty"><div class="big">Пока никого не отслеживаем</div>'
@@ -1756,13 +2130,13 @@ function renderMy(){
       return '<div class="watch-card" id="watch-'+esc(c.b)+'">'
       +'<div class="watch-head"><div style="flex:1;min-width:0">'
       +'<div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap"><button class="sym" data-open="'+esc(c.b)+'">'+esc(c.b)+'</button>'
-      +'<span class="badge tier'+c.t+'">тир '+c.t+'</span>'+classBadge(c)
-      +(hasVeto(c)?'<span class="badge veto">вето</span>':'<span class="badge ok">без вето</span>')+'</div>'
+      +'<span class="badge tier'+c.t+'">тир '+c.t+'</span>'+qualityBadge(c)+classBadge(c)+'</div>'
       +'<div class="mut num" style="font-size:12.5px;margin-top:3px" data-live-px="'+esc(c.b)+'">'+fmtPx(px)+' · <span class="'+pctCls(c24)+'">'+fmtPct(c24,2)+' 24ч</span>'
-      +(live?" · live":" · снимок скана")
+      +(live?" · live "+liveTimeStr(live.ts)+" · "+fmtPct(deltaVsScan(c),2)+" к снимку":" · снимок скана")
       +(fromBase!=null?' · от добавления <span class="'+pctCls(fromBase)+'">'+fmtPct(fromBase,2)+'</span>':"")
       +'</div><div class="mut" style="font-size:12.5px;margin-top:2px">'+esc(verdict(c).replace(/<[^>]+>/g,""))+'</div></div>'
       +'<div class="score-pill '+scoreCls(c.ea)+'"><div class="v num">'+c.ea.toFixed(1).replace(".",",")+'</div><div class="l">ранняя</div></div></div>'
+      +thresholdStripHTML(c)
       +'<div class="settings">'
       +fieldNum(c.b,"ea","Порог ранней оценки",st.ea,"1","50","90")
       +fieldNum(c.b,"move","Движение цены, %",st.move,"0.5","1","50")
@@ -1876,8 +2250,8 @@ $("clearNotifBtn").addEventListener("click",()=>{
   notifEvents=[]; saveState(); updateNavBadges(); renderMy(); toast("Лента очищена");
 });
 $("checkNowBtn").addEventListener("click",()=>{
-  const n=evaluateAlerts("manual"); renderMy();
-  toast(n?"Новых событий: "+n:"Новых событий по порогам нет");
+  evaluateAlerts("manual");
+  refreshLivePrices(true);
 });
 $("bellBtn").addEventListener("click",()=>goto("my"));
 $("refreshBtn").addEventListener("click",()=>refreshLivePrices(true));
@@ -1887,12 +2261,13 @@ function cardText(c){
   if(!c) return "";
   return c.b+" ("+c.n+") · "+fmtPx((livePx[c.b]&&livePx[c.b].px)||c.px)+"\n"
     +"Ранняя "+c.ea.toFixed(1).replace(".",",")+" · накопление "+c.sc.toFixed(1).replace(".",",")
-    +" · слабые "+c.wk.toFixed(1).replace(".",",")+" · тир "+c.t+"\n"
+    +" · слабые "+c.wk.toFixed(1).replace(".",",")+" · тир "+c.t
+    +" · качество "+signalQuality(c).grade+" ("+signalQuality(c).statusLabel+")\n"
     +"7д "+fmtPct(c.r7)+" · 14д "+fmtPct(c.r14)+" · к BTC "+fmtPct(c.ex14)+" п.п. · taker-buy "
     +(c.tb14*100).toFixed(1).replace(".",",")+"% · объём ×"+c.vol.toFixed(2).replace(".",",")+"\n"
     +verdict(c).replace(/<[^>]+>/g,"")+"\n"
     +(hasVeto(c)?"Вето: "+vetoText(c)+"\n":"")
-    +"Инвалидация базы: ниже "+fmtPx(c.lo)+"\nСкан "+scanDateStr()+" · Bybit: https://www.bybit.com/trade/usdt/"+c.b+"USDT";
+    +"База "+fmtPx(c.lo)+"–"+fmtPx(c.hi)+" · инвалидация: дневное закрытие ниже "+fmtPx(c.lo)+"\nСкан "+scanDateStr()+" · Bybit: https://www.bybit.com/trade/usdt/"+c.b+"USDT";
 }
 function copyText(text,msg){
   const done=()=>toast(msg||"Скопировано");
@@ -1930,7 +2305,56 @@ function renderProPanels(c){
     +(unlockVeto(c)?"Разлок в ближайшие 30 дней — вето раннего сигнала до события, даже при высокой оценке. "
       :c.fdvr>2.2?"FDV заметно выше капитализации: будущее предложение — главный риск, проверяй календарь разлоков перед входом. "
       :"Предложение в основном в обращении. Полного календаря всех монет в снимке нет — это не гарантия отсутствия разлока.")
-    +'</p></div>';
+    +'</p></div>'
+    +'<h3 class="block">Фундамент · TVL DefiLlama</h3><div id="tvlPanel"><div class="skel"></div></div>';
+}
+/* Однозначные соответствия монета -> протокол DefiLlama (slug проверены
+   по каталогу DefiLlama). Для остальных TVL не выдумывается. */
+const LLAMA_SLUGS={AAVE:"aave-v3",UNI:"uniswap-v3",GMX:"gmx-evm",KNC:"kyberswap-classic",
+  CRV:"curve-dex",LDO:"lido-liquid-staking",ENA:"ethena-usde",PENDLE:"pendle-v2",
+  RAYDIUM:"raydium-amm",CAKE:"pancakeswap-amm",DYDX:"dydx-v4",RUNE:"thorchain-dex",
+  COMP:"compound-v3",SUSHI:"sushiswap",BAL:"balancer-v2",YFI:"yearn-finance",
+  SKY:"sky-lending",CVX:"convex-finance",LQTY:"liquity-v2",GNS:"gains-network",
+  JST:"justlend-strx",SUN:"sunswap-v2","1INCH":"1inch-swap",SNX:"synthetix-v4",
+  OSMO:"osmosis-dex"};
+function loadTVL(c){
+  const el=$("tvlPanel"); if(!el) return;
+  const slug=LLAMA_SLUGS[c.b];
+  if(!slug){
+    el.innerHTML='<div class="card mut" style="font-size:13.5px">Для '+esc(c.b)
+      +' однозначного протокола в DefiLlama не сопоставлено: TVL здесь не выдумывается. '
+      +'Фундамент такой монеты смотри по обороту, FDV и разлокам выше.</div>';
+    return;
+  }
+  fetch("https://api.llama.fi/protocol/"+encodeURIComponent(slug))
+    .then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(j=>{
+      const el2=$("tvlPanel"); if(!el2) return;
+      const hist=(j.tvl||[]).filter(x=>x&&x.totalLiquidityUSD>0);
+      if(!hist.length) throw new Error("empty");
+      const now=hist[hist.length-1].totalLiquidityUSD;
+      const ago=days=>{ const t=hist[hist.length-1].date-days*86400;
+        let best=hist[0]; hist.forEach(x=>{ if(Math.abs(x.date-t)<Math.abs(best.date-t)) best=x; });
+        return best.totalLiquidityUSD; };
+      const ch7=(now/ago(7)-1)*100, ch30=(now/ago(30)-1)*100;
+      el2.innerHTML='<div class="card">'
+        +'<div class="kv"><span class="k">Протокол</span><span class="v">'+esc(j.name||slug)
+        +(j.category?' · '+esc(j.category):"")+'</span></div>'
+        +'<div class="kv"><span class="k">TVL сейчас</span><span class="v num">'+fmtMoney(now)+'</span></div>'
+        +'<div class="kv"><span class="k">TVL за 7 / 30 дней</span><span class="v num">'
+        +'<span class="'+pctCls(ch7)+'">'+fmtPct(ch7)+'</span> / <span class="'+pctCls(ch30)+'">'+fmtPct(ch30)+'</span></span></div>'
+        +(c.mc?'<div class="kv"><span class="k">Капитализация / TVL</span><span class="v num">×'
+          +(c.mc/now).toFixed(2).replace(".",",")+'</span></div>':"")
+        +'<div class="kv"><span class="k">Сети</span><span class="v">'+((j.chains||[]).length||"—")+'</span></div>'
+        +'<p class="mut" style="font-size:12.5px;margin:10px 0 0">DefiLlama, живой запрос при открытии карточки. '
+        +'Растущий TVL при плоской цене — фундамент подтверждает интерес к протоколу; падающий TVL спорит с картиной накопления. '
+        +'TVL одного протокола из семейства (например, только V3) не равен TVL всего проекта.</p></div>';
+    })
+    .catch(()=>{
+      const el2=$("tvlPanel"); if(!el2) return;
+      el2.innerHTML='<div class="card mut" style="font-size:13.5px">DefiLlama сейчас недоступна для '
+        +esc(slug)+': TVL не показан, чтобы не выдумывать цифру. Остальные метрики карточки — снимок скана.</div>';
+    });
 }
 function liqHTML(c){
   if(!c.oi) return '<p class="mut" style="margin:0;font-size:13.5px">Открытый интерес в снимке отсутствует — модель построить нельзя.</p>';
@@ -1996,11 +2420,11 @@ function drawCVD(canvas,closes,cvd){
 }
 function loadLivePanels(c){
   const symbol=(c.sb||c.b)+"USDT";
-  fetch("https://api.binance.com/api/v3/depth?symbol="+encodeURIComponent(symbol)+"&limit=1000")
+  fetch("https://data-api.binance.vision/api/v3/depth?symbol="+encodeURIComponent(symbol)+"&limit=1000")
     .then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
     .then(d=>{ const el=$("depthPanel"); if(el) el.innerHTML=depthHTML(c,d); })
     .catch(()=>{ const el=$("depthPanel"); if(el) el.innerHTML=depthFallback(c); });
-  fetch("https://api.binance.com/api/v3/aggTrades?symbol="+encodeURIComponent(symbol)+"&limit=1000")
+  fetch("https://data-api.binance.vision/api/v3/aggTrades?symbol="+encodeURIComponent(symbol)+"&limit=1000")
     .then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
     .then(t=>{ const el=$("whalePanel"); if(el) el.innerHTML=whaleHTML(c,t); })
     .catch(()=>{ const el=$("whalePanel"); if(el) el.innerHTML=whaleFallback(c); });
@@ -2067,41 +2491,90 @@ function whaleFallback(c){
 function renderRiskCalc(c){
   const el=$("riskCalc"); if(!el) return;
   const inv=c.lo*0.99;
-  el.innerHTML='<div class="card"><div class="settings" style="margin-top:0">'
+  const entry0=liveOf(c)?liveOf(c).px:c.px;
+  const q=signalQuality(c);
+  el.innerHTML='<div class="card">'
+    +(q.status==="veto"?'<div class="plan-warn"><b>План справочный:</b> сигнал под вето — '+esc(vetoText(c))
+        +'. Сначала снять вето проверкой, потом думать о входе.</div>'
+      :isGone(c)?'<div class="plan-warn"><b>Монета уже пошла</b> ('+fmtPct(c.r7)+' за 7д): это не ранний вход у базы, '
+        +'план ниже — только арифметика риска, а не идея погони.</div>'
+      :q.status==="caveat"?'<div class="plan-warn" style="background:var(--amber-dim);border-color:rgba(240,185,11,.45);color:#f5c542">'
+        +'<b>С оговорками:</b> '+esc(q.caveats.slice(0,2).join("; "))+' — проверь до входа.</div>':"")
+    +'<div class="settings" style="margin-top:0">'
     +'<div class="field"><label>Депозит, $</label><input type="number" id="rcDep" value="1000" min="0"></div>'
     +'<div class="field"><label>Риск на сделку, %</label><input type="number" id="rcRisk" value="1" step="0.1" min="0"></div>'
-    +'<div class="field"><label>Вход, $</label><input type="number" id="rcEntry" value="'+c.px+'" step="any"></div>'
+    +'<div class="field"><label>Вход, транш 1, $'+(liveOf(c)?" (live)":" (снимок)")+'</label><input type="number" id="rcEntry" value="'+entry0+'" step="any"></div>'
     +'<div class="field"><label>Инвалидация, $</label><input type="number" id="rcInv" value="'+inv+'" step="any"></div>'
     +'<div class="field"><label>Плечо, x</label><input type="number" id="rcLev" value="3" step="1" min="1" max="50"></div>'
-    +'<div class="field"><label>Цель (макс. базы), $</label><input type="number" id="rcTarget" value="'+c.hi+'" step="any"></div>'
-    +'</div><div id="rcOut" style="margin-top:11px"></div></div>';
+    +'<div class="field"><label>Цель, макс. базы, $</label><input type="number" id="rcTarget" value="'+c.hi+'" step="any"></div>'
+    +'</div><div id="rcOut" style="margin-top:11px"></div>'
+    +'<div style="display:flex;gap:9px;margin-top:12px;flex-wrap:wrap">'
+    +'<button class="btn small" id="rcCopy">Скопировать план входа</button></div></div>';
+  let planText="";
   const calc=()=>{
     const dep=parseFloat($("rcDep").value)||0,risk=parseFloat($("rcRisk").value)||0,
       entry=parseFloat($("rcEntry").value)||0,invV=parseFloat($("rcInv").value)||0,
       lev=Math.max(1,parseFloat($("rcLev").value)||1),target=parseFloat($("rcTarget").value)||0;
     const out=$("rcOut");
     if(entry<=0||invV<=0||invV>=entry){
-      out.innerHTML='<p class="neg" style="margin:0;font-size:13.5px">Для лонга инвалидация должна быть ниже входа. Сейчас база: мин '+fmtPx(c.lo)+', макс '+fmtPx(c.hi)+'.</p>'; return;
+      out.innerHTML='<p class="neg" style="margin:0;font-size:13.5px">Для лонга инвалидация должна быть ниже входа. Сейчас база: мин '+fmtPx(c.lo)+', макс '+fmtPx(c.hi)+'.</p>';
+      planText=""; return;
     }
-    const riskUsd=dep*risk/100, dist=(entry-invV)/entry;
-    const posUsd=dist>0?riskUsd/dist:0, qty=posUsd/entry, margin=posUsd/lev;
-    const liq=entry*(1-1/lev+0.005);
-    const rr=target>entry?(target-entry)/(entry-invV):0;
-    const tranches=[[40,entry],[35,entry-(entry-invV)*0.45],[25,entry-(entry-invV)*0.8]];
+    /* зона входа частями внутри базы: сейчас / середина к минимуму / у минимума */
+    const t2=Math.max(invV*1.005, c.lo+(entry-c.lo)*0.45);
+    const t3=Math.max(invV*1.002, Math.min(t2*0.995, c.lo*1.01));
+    const tranches=[[40,entry],[35,t2],[25,t3]];
+    const avg=tranches.reduce((a,[pct,px])=>a+pct/100*px,0);
+    const riskUsd=dep*risk/100;
+    const distAvg=(avg-invV)/avg;
+    const posUsd=distAvg>0?riskUsd/distAvg:0;
+    const qty=posUsd/avg, margin=posUsd/lev;
+    const liq=avg*(1-1/lev+0.005);
+    const midBase=(c.lo+c.hi)/2;
+    const targets=[
+      ["Цель 1 · середина базы",midBase],
+      ["Цель 2 · максимум базы",target],
+      ["Цель 3 · измеренный ход за максимум",c.hi+(c.hi-c.lo)*0.5]
+    ].filter(([,px],i)=>px>avg&&(i===0||px>midBase));
+    const rOf=px=>(px-avg)/(avg-invV);
     out.innerHTML=
-      '<div class="kv"><span class="k">Риск в деньгах</span><span class="v num">'+fmtMoney(riskUsd)+' ('+risk+'% депозита)</span></div>'
-      +'<div class="kv"><span class="k">Размер позиции</span><span class="v num">'+fmtMoney(posUsd)+' · '+qty.toLocaleString("ru-RU",{maximumFractionDigits:4})+' '+esc(c.b)+'</span></div>'
+      '<div class="kv"><span class="k">Зона входа частями</span><span class="v num">'+fmtPx(t3)+' – '+fmtPx(entry)+'</span></div>'
+      +tranches.map(([pct,px],i)=>{
+        const amt=posUsd*pct/100, q2=amt/px;
+        return '<div class="kv"><span class="k">Транш '+(i+1)+' · '+pct+'%'
+          +(i===0?" · сейчас":i===1?" · откат к базе":" · у минимума базы")+'</span>'
+          +'<span class="v num">'+fmtMoney(amt)+' @ '+fmtPx(px)+' · '
+          +q2.toLocaleString("ru-RU",{maximumFractionDigits:4})+' '+esc(c.b)+'</span></div>';
+      }).join("")
+      +'<div class="kv"><span class="k">Итоговая средняя входа</span><span class="v num">'+fmtPx(avg)+'</span></div>'
+      +'<div class="kv"><span class="k">Размер позиции от риска</span><span class="v num">'+fmtMoney(posUsd)
+      +' · '+qty.toLocaleString("ru-RU",{maximumFractionDigits:4})+' '+esc(c.b)+'</span></div>'
+      +'<div class="kv"><span class="k">Риск в деньгах</span><span class="v num">'+fmtMoney(riskUsd)
+      +' ('+String(risk).replace(".",",")+'% депозита, если исполнятся все транши)</span></div>'
       +'<div class="kv"><span class="k">Маржа при плече '+lev+'x</span><span class="v num">'+fmtMoney(margin)+'</span></div>'
-      +'<div class="kv"><span class="k">Дистанция до инвалидации</span><span class="v num">'+fmtPct(-dist*100,2)+'</span></div>'
+      +'<div class="kv"><span class="k">Инвалидация</span><span class="v num">'+fmtPx(invV)
+      +' · '+fmtPct(-distAvg*100,2)+' от средней</span></div>'
       +'<div class="kv"><span class="k">Ликвидация, оценка</span><span class="v num '+(liq>=invV?"neg":"pos")+'">'+fmtPx(liq)
       +(liq>=invV?" — раньше инвалидации, плечо велико":" — дальше инвалидации")+'</span></div>'
-      +(rr?'<div class="kv"><span class="k">Цель / риск до макс. базы</span><span class="v num">'+rr.toFixed(2).replace(".",",")+'R</span></div>':"")
-      +'<div style="font-size:12.5px;color:var(--muted);margin:10px 0 4px">Вход частями внутри базы:</div>'
-      +tranches.map(([pct,px],i)=>'<div class="kv"><span class="k">Транш '+(i+1)+' · '+pct+'%</span><span class="v num">'
-        +fmtMoney(posUsd*pct/100)+' @ '+fmtPx(px)+'</span></div>').join("")
-      +'<p class="mut" style="font-size:12.5px;margin:10px 0 0">Размер считается от риска, а не от желания. Дневное закрытие ниже '+fmtPx(invV)+' ломает идею накопления — дальше не усреднять вслепую.</p>';
+      +targets.map(([label,px])=>'<div class="kv"><span class="k">'+label+'</span><span class="v num">'
+        +fmtPx(px)+' · '+rOf(px).toFixed(2).replace(".",",")+'R · +'
+        +fmtMoney(qty*(px-avg))+' до комиссий</span></div>').join("")
+      +'<p class="mut" style="font-size:12.5px;margin:10px 0 0">Размер считается от риска и средней входа, а не от желания. '
+      +'Дневное закрытие ниже '+fmtPx(invV)+' (минимум базы '+fmtPx(c.lo)+') ломает идею накопления — дальше не усреднять вслепую. '
+      +'Цели — уровни диапазона базы, а не обещание, что цена туда дойдёт.</p>';
+    planText=c.b+" · план входа частями (качество "+q.grade+" · "+q.statusLabel+")\n"
+      +tranches.map(([pct,px],i)=>"Транш "+(i+1)+" "+pct+"%: "+fmtMoney(posUsd*pct/100)+" @ "+fmtPx(px)).join("\n")
+      +"\nСредняя "+fmtPx(avg)+" · позиция "+fmtMoney(posUsd)+" · риск "+fmtMoney(riskUsd)
+      +" ("+String(risk).replace(".",",")+"% депозита)\nИнвалидация: дневное закрытие ниже "+fmtPx(invV)
+      +"\nЦели по базе: "+targets.map(([l,px])=>l.split("·")[1].trim()+" "+fmtPx(px)
+        +" ("+rOf(px).toFixed(2).replace(".",",")+"R)").join("; ")
+      +"\nСкан "+scanDateStr()+" · оценка не обещает рост";
   };
   el.querySelectorAll("input").forEach(i=>i.addEventListener("input",calc));
+  $("rcCopy").addEventListener("click",()=>{
+    if(planText) copyText(planText,"План входа "+c.b+" скопирован");
+    else toast("Сначала поправь вход и инвалидацию");
+  });
   calc();
 }
 
@@ -2121,73 +2594,210 @@ function renderSim(){
     +stat(fmtPct(median(list.map(c=>c.ex14))),"медианная сила к BTC за 14д, п.п.")
     +stat(list.length?Math.round(list.filter(c=>c.ex14>0).length/list.length*100)+"%":"—","сильнее BTC за 14д");
 }
-$("copyDigestBtn").addEventListener("click",()=>{
-  const clean=COINS.filter(c=>c.ea>=62&&!hasVeto(c)&&!isGone(c)).sort((a,b)=>b.ea-a.ea).slice(0,5);
-  const vetoed=COINS.filter(c=>c.ea>=62&&hasVeto(c)&&!isGone(c)).sort((a,b)=>b.ea-a.ea).slice(0,5);
-  const btc=byBase["BTC"];
-  const text="Крипто-агент · скан "+scanDateStr()+"\nBTC "+fmtPct(btc.r7)+" за 7д, "+fmtPct(btc.r30)+" за 30д · Fear & Greed "+META.fg.value+"\n\n"
-    +"Чистые ранние:\n"+(clean.map(c=>"• "+c.b+" "+c.ea.toFixed(1).replace(".",",")+" · 7д "+fmtPct(c.r7)+" · taker-buy "+(c.tb14*100).toFixed(1).replace(".",",")+"%").join("\n")||"• нет")
-    +"\n\nВысокая оценка, но вето:\n"+(vetoed.map(c=>"• "+c.b+" "+c.ea.toFixed(1).replace(".",",")+" — "+vetoText(c)).join("\n")||"• нет")
-    +(watch.size?"\n\nМои монеты: "+[...watch].join(", "):"");
-  copyText(text,"Дайджест скопирован");
-});
-$("exportWatchBtn").addEventListener("click",()=>{
-  const rows=[...watch].map(s=>byBase[s]).filter(Boolean);
+function buildDigestText(){
+  const d=digestData(), regime=regimeInfo(), btc=byBase["BTC"];
+  const act=digestActionText(d);
+  const line=c=>c.b+" "+c.ea.toFixed(1).replace(".",",")+" · качество "
+    +signalQuality(c).grade+" ("+signalQuality(c).statusLabel+") · 7д "+fmtPct(c.r7)
+    +" · taker-buy "+(c.tb14*100).toFixed(1).replace(".",",")+"% · "
+    +fmtPx(liveOf(c)?liveOf(c).px:c.px)+(liveOf(c)?" live "+fmtPct(deltaVsScan(c),2)+" к снимку":"");
+  const changed=[];
+  if(d.eaUp.length) changed.push("ранняя выросла: "+d.eaUp.map(c=>c.b+" +"+c.ead.toFixed(1).replace(".",",")).join(", "));
+  if(d.eaDown.length) changed.push("ранняя упала: "+d.eaDown.map(c=>c.b+" "+c.ead.toFixed(1).replace(".",",")).join(", "));
+  if(d.liveMovers.length&&lastLiveTs) changed.push("live против снимка: "
+    +d.liveMovers.map(x=>x.c.b+" "+fmtPct(x.d,2)).join(", "));
+  return "Крипто-агент · дайджест дня · скан "+scanDateStr()
+    +(lastLiveTs?" · live обновлено "+liveTimeStr(lastLiveTs):" · live не обновлялся, цены — снимок")
+    +"\nРежим рынка: "+regime.title+". BTC "+fmtPct(btc.r7)+" за 7д, "+fmtPct(btc.r30)
+    +" за 30д · Fear & Greed "+META.fg.value
+    +"\n\nТоп-3 ранних без вето:\n"+(d.cleanTop.map(c=>"• "+line(c)).join("\n")||"• нет")
+    +"\n\nТоп слабых (тир C):\n"+(d.weakTop.map(c=>"• "+c.b+" слабые "
+      +c.wk.toFixed(1).replace(".",",")+" · ранняя "+c.ea.toFixed(1).replace(".",",")
+      +" · качество "+signalQuality(c).grade+" ("+signalQuality(c).statusLabel+")").join("\n")||"• нет")
+    +"\n\nБлижайшие разлоки с вето:\n"+(d.unlocks.map(c=>"• "+c.b+" — "
+      +KNOWN_UNLOCKS[c.b].label+" ("+KNOWN_UNLOCKS[c.b].detail+")").join("\n")||"• нет известных")
+    +(changed.length?"\n\nЧто изменилось: "+changed.join(" · "):"")
+    +"\n\n"+act.doPart+" "+act.dontPart
+    +(watch.size?"\n\nМои монеты: "+[...watch].map(sym=>{
+        const c=byBase[sym]; if(!c) return sym;
+        return sym+" ("+thresholdStatus(c).label.replace(/^[●◐○] /,"")+")";
+      }).join(", "):"");
+}
+function exportWatchCSV(){
+  const rows=[...watch].map(sym=>byBase[sym]).filter(Boolean);
   if(!rows.length){ toast("Мои монеты пусты — нечего экспортировать"); return; }
-  const head=["ticker","early","accumulation","price_usd","ret_7d_pct","taker_buy_14d_pct","vol_ratio","veto","threshold_ea","threshold_move_pct","threshold_vol","above","below","mode"];
+  const head=["ticker","early","accumulation","weak","quality_grade","quality_status","tier",
+    "price_snapshot_usd","price_live_usd","delta_vs_snapshot_pct","ret_7d_pct","taker_buy_14d_pct",
+    "vol_ratio","veto","threshold_status","threshold_ea","threshold_move_pct","threshold_vol",
+    "above","below","mode"];
   const lines=[head.join(";")].concat(rows.map(c=>{ const st=watchSettings[c.b]||{};
-    return [c.b,c.ea,c.sc,c.px,c.r7,(c.tb14*100).toFixed(2),c.vol,hasVeto(c)?'"'+vetoText(c).replace(/"/g,'""')+'"':"",
+    const q=signalQuality(c), live=liveOf(c);
+    return [c.b,c.ea,c.sc,c.wk,q.grade,'"'+q.statusLabel+'"',c.t,c.px,
+      live?live.px:"",live?deltaVsScan(c).toFixed(2):"",c.r7,(c.tb14*100).toFixed(2),c.vol,
+      hasVeto(c)?'"'+vetoText(c).replace(/"/g,'""')+'"':"",
+      '"'+thresholdStatus(c).label.replace(/^[●◐○] /,"")+'"',
       st.ea,st.move,st.vol,st.above||"",st.below||"",st.mode||""].join(";"); }));
   const blob=new Blob(["\ufeff"+lines.join("\n")],{type:"text/csv;charset=utf-8"});
   const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
   a.download="crypto-agent-my-coins.csv"; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-  toast("CSV: "+rows.length+" моих монет с порогами");
+  toast("CSV: "+rows.length+" моих монет с порогами и статусом");
+}
+["copyDigestBtn","digestCopyBtn","myCopyDigestBtn"].forEach(id=>{
+  const b=$(id); if(b) b.addEventListener("click",()=>copyText(buildDigestText(),"Дайджест скопирован"));
+});
+["exportWatchBtn","digestWatchBtn","myExportBtn"].forEach(id=>{
+  const b=$(id); if(b) b.addEventListener("click",exportWatchCSV);
+});
+["digestLiveBtn","myLiveBtn"].forEach(id=>{
+  const b=$(id); if(b) b.addEventListener("click",()=>refreshLivePrices(true));
 });
 
-/* ---------- live prices ---------- */
+/* ---------- live prices: Binance public data API ---------- */
+let liveBusy=false, liveFailNote="";
+function updateLiveBar(state,detail){
+  const bar=$("liveBar"); if(!bar) return;
+  if(state==="loading"){
+    bar.innerHTML='<span class="warn">Live:</span> запрашиваю текущие цены Binance для монет на экране и «Моих монет»…';
+  } else if(state==="ok"){
+    bar.innerHTML='<span class="ok">Live Binance</span> обновлено <b>'+liveTimeStr(lastLiveTs)+'</b> · '
+      +esc(detail||"")+' · оценки и метрики — снимок скана '+scanDateStr()
+      +', дельта цены к снимку показана в строках';
+  } else if(state==="fail"){
+    bar.innerHTML='<span class="warn">Live недоступен</span> — показан <b>снимок скана '+scanDateStr()
+      +'</b>'+(detail?" · "+esc(detail):"")+'. Оценки и цены ниже — на момент скана.';
+  } else {
+    bar.innerHTML='Показан <b>снимок скана '+scanDateStr()+'</b> · нажми «Обновить live», '
+      +'чтобы подтянуть текущие цены Binance и дельту к снимку';
+  }
+}
+function visibleSymbols(){
+  const set=new Set(["BTC","ETH"]);
+  document.querySelectorAll(".view.on [data-open], #sheet.open [data-open]").forEach(el=>{
+    if(el.dataset.open&&byBase[el.dataset.open]) set.add(el.dataset.open);
+  });
+  watch.forEach(sym=>set.add(sym));
+  digestData().cleanTop.concat(digestData().weakTop,digestData().unlocks)
+    .forEach(c=>set.add(c.b));
+  return [...set].slice(0,160);
+}
+function fetchTickerChunk(symbols,wanted,acc){
+  /* symbols: Binance symbols; on a bad symbol the whole batch 400s,
+     so split recursively until singles — successes still land */
+  const ctrl=("AbortController" in window)?new AbortController():null;
+  const timer=ctrl?setTimeout(()=>ctrl.abort(),9000):null;
+  return fetch("https://data-api.binance.vision/api/v3/ticker/24hr?symbols="
+      +encodeURIComponent(JSON.stringify(symbols)),
+      ctrl?{signal:ctrl.signal}:undefined)
+    .then(r=>{ if(timer) clearTimeout(timer);
+      if(!r.ok){ const e=new Error("http "+r.status); e.httpStatus=r.status; throw e; }
+      return r.json(); })
+    .then(arr=>{ arr.forEach(t=>acc.push(t)); })
+    .catch(err=>{
+      if(timer) clearTimeout(timer);
+      if(!err||err.httpStatus!==400||symbols.length<=1) return;
+      const mid=Math.ceil(symbols.length/2);
+      return fetchTickerChunk(symbols.slice(0,mid),wanted,acc)
+        .then(()=>fetchTickerChunk(symbols.slice(mid),wanted,acc));
+    });
+}
+function applyLiveToDOM(sym){
+  const c=byBase[sym], live=livePx[sym]; if(!c||!live) return;
+  const d=deltaVsScan(c);
+  document.querySelectorAll('[data-px-for="'+sym+'"]').forEach(el=>{ el.textContent=fmtPx(live.px); });
+  document.querySelectorAll('[data-chg-for="'+sym+'"]').forEach(el=>{
+    el.textContent=fmtPct(live.c24,2)+" · 24ч · live";
+    el.className="chg num "+pctCls(live.c24);
+  });
+  document.querySelectorAll('[data-live-delta="'+sym+'"]').forEach(el=>{
+    el.style.display="";
+    el.innerHTML='live <b class="'+pctCls(d)+'">'+fmtPct(d,2)+'</b> к снимку';
+  });
+  const pxEl=$("live-"+sym),chgEl=$("livechg-"+sym);
+  if(pxEl) pxEl.textContent=fmtPx(live.px);
+  if(chgEl){ chgEl.textContent=fmtPct(live.c24,2)+" · 24ч · live Binance";
+    chgEl.className="num "+pctCls(live.c24); }
+  document.querySelectorAll('[data-live-px="'+sym+'"]').forEach(el=>{
+    const st=watchSettings[sym]||{};
+    const fromBase=st.basePx?((live.px/st.basePx-1)*100):null;
+    el.innerHTML=fmtPx(live.px)+' · <span class="'+pctCls(live.c24)+'">'
+      +fmtPct(live.c24,2)+' 24ч</span> · live '+liveTimeStr(live.ts)
+      +' · '+fmtPct(d,2)+' к снимку'
+      +(fromBase!=null?' · от добавления <span class="'+pctCls(fromBase)+'">'+fmtPct(fromBase,2)+'</span>':"");
+  });
+}
 function refreshLivePrices(manual){
+  if(liveBusy) return Promise.resolve(0);
   const wanted=new Map();
-  ["BTC","ETH"].concat([...watch]).forEach(sym=>{
-    const c=byBase[sym]; if(c) wanted.set((c.sb||c.b)+"USDT",sym);
+  visibleSymbols().forEach(sym=>{
+    const c=byBase[sym]; if(!c) return;
+    const pair=(c.sb||c.b)+"USDT";
+    if(!wanted.has(pair)) wanted.set(pair,sym);
   });
   const symbols=[...wanted.keys()];
-  if(!symbols.length) return;
-  fetch('https://api.binance.com/api/v3/ticker/24hr?symbols='+encodeURIComponent(JSON.stringify(symbols)))
-    .then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
-    .then(arr=>{
-      arr.forEach(t=>{
-        const sym=wanted.get(t.symbol); if(!sym) return;
-        livePx[sym]={px:parseFloat(t.lastPrice),c24:parseFloat(t.priceChangePercent),ts:Date.now(),src:"Binance"};
-        const pxEl=$("live-"+sym),chgEl=$("livechg-"+sym);
-        if(pxEl) pxEl.textContent=fmtPx(livePx[sym].px);
-        if(chgEl){ chgEl.textContent=fmtPct(livePx[sym].c24,2)+" · 24ч · live Binance";
-          chgEl.className="num "+pctCls(livePx[sym].c24); }
-        document.querySelectorAll('[data-live-px="'+sym+'"]').forEach(el=>{
-          const c=byBase[sym],st=watchSettings[sym]||{};
-          const fromBase=st.basePx?((livePx[sym].px/st.basePx-1)*100):null;
-          el.innerHTML=fmtPx(livePx[sym].px)+' · <span class="'+pctCls(livePx[sym].c24)+'">'
-            +fmtPct(livePx[sym].c24,2)+' 24ч</span> · live'
-            +(fromBase!=null?' · от добавления <span class="'+pctCls(fromBase)+'">'+fmtPct(fromBase,2)+'</span>':"");
-        });
-      });
-      lastLiveTs=Date.now();
-      $("liveDot").classList.add("live");
-      $("scanChip").textContent="Цены live · "+scanDateStr().replace(" МСК","");
-      const added=evaluateAlerts("live");
-      if(manual) toast("Цены обновлены"+(added?" · новых событий: "+added:""));
-    })
-    .catch(()=>{
-      $("liveDot").classList.remove("live");
-      if(manual) toast("Живые цены недоступны — остаётся снимок скана "+scanDateStr());
+  if(!symbols.length) return Promise.resolve(0);
+  liveBusy=true;
+  const btn=$("refreshBtn");
+  if(btn){ btn.disabled=true; btn.textContent="↻ Обновляю…"; }
+  if(manual) updateLiveBar("loading");
+  const acc=[];
+  const chunks=[];
+  for(let i=0;i<symbols.length;i+=40) chunks.push(symbols.slice(i,i+40));
+  let chain=Promise.resolve();
+  chunks.forEach(ch=>{ chain=chain.then(()=>fetchTickerChunk(ch,wanted,acc)); });
+  return chain.then(()=>{
+    let updated=0;
+    acc.forEach(t=>{
+      const sym=wanted.get(t.symbol); if(!sym) return;
+      const c=byBase[sym];
+      const px=normalizeLivePx(c,parseFloat(t.lastPrice));
+      if(!px) return;
+      livePx[sym]={px,c24:parseFloat(t.priceChangePercent),ts:Date.now(),src:"Binance"};
+      updated++;
     });
-  fetch("https://api.alternative.me/fng/?limit=1")
-    .then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
-    .then(j=>{
-      const v=parseInt(j.data[0].value,10); if(!isFinite(v)) return;
-      $("fgVal").textContent=v; $("fgMarker").style.left=v+"%";
-      $("fgSrc").textContent="индекс страха и жадности · live";
-    }).catch(()=>{});
+    liveBusy=false;
+    if(btn){ btn.disabled=false; btn.textContent="↻ Обновить live"; }
+    if(updated>0){
+      lastLiveTs=Date.now();
+      Object.keys(livePx).forEach(applyLiveToDOM);
+      $("liveDot").classList.add("live");
+      $("scanChip").textContent="Live "+liveTimeStr(lastLiveTs)+" · скан "+scanDateStr().replace(" МСК","");
+      const missed=symbols.length-updated;
+      updateLiveBar("ok","обновлено монет: "+updated+" из "+symbols.length
+        +(missed>0?", для остальных пары Binance нет или она недоступна — там снимок":""));
+      const added=evaluateAlerts("live");
+      if(typeof renderHomeExtras==="function") renderHomeExtras();
+      if(currentView==="my"){
+        const ae=document.activeElement;
+        if(!ae||ae.tagName!=="INPUT") renderMy();
+      }
+      if(manual) toast("Live обновлено "+liveTimeStr(lastLiveTs)+" · монет: "+updated
+        +(added?" · новых событий: "+added:""));
+    } else {
+      $("liveDot").classList.remove("live");
+      $("scanChip").textContent="Скан "+scanDateStr().replace(" МСК","");
+      updateLiveBar("fail","Binance data-api не ответил");
+      if(manual) toast("Live недоступен — показан снимок скана "+scanDateStr());
+    }
+    return updated;
+  }).catch(()=>{
+    liveBusy=false;
+    if(btn){ btn.disabled=false; btn.textContent="↻ Обновить live"; }
+    $("liveDot").classList.remove("live");
+    updateLiveBar("fail","сеть или Binance data-api недоступны");
+    if(manual) toast("Live недоступен — показан снимок скана "+scanDateStr());
+    return 0;
+  }).then(updated=>{
+    fetch("https://api.alternative.me/fng/?limit=1")
+      .then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(j=>{
+        const v=parseInt(j.data[0].value,10); if(!isFinite(v)) return;
+        $("fgVal").textContent=v; $("fgMarker").style.left=v+"%";
+        $("fgLabel").textContent=v<=24?"Крайний страх":v<=44?"Страх":v<=55?"Нейтрально":v<=74?"Жадность":"Крайняя жадность";
+        $("fgSrc").textContent="индекс страха и жадности · live";
+      }).catch(()=>{});
+    return updated;
+  });
 }
 function updateOnline(){
   const off=!navigator.onLine;
@@ -2220,6 +2830,7 @@ renderRecent();
 updateCmpBar();
 updateNavBadges();
 updateOnline();
+updateLiveBar("snapshot");
 loadState();
 refreshLivePrices(false);
 evaluateAlerts("init");
