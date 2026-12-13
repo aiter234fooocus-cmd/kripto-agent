@@ -1290,6 +1290,23 @@ header.top .top-in{flex-wrap:wrap;min-height:0;gap:8px 10px;
   padding:5px 9px;background:var(--panel);white-space:nowrap}
 .dev-chip b{color:var(--text);font-weight:750;margin-left:4px}
 .pa-banner{top:calc(var(--top-inset) + var(--top-strip) + 10px)}
+
+/* ---------- v4.3.2: шапка детали монеты — обычный блок ----------
+   Раньше .sheet-top была липкой (sticky) с большим top-отступом
+   (host-strip + safe-area + полоса 1 см), поэтому при прокрутке
+   зависала полосой с монетой и ценой поверх текста и перекрывала
+   информацию — и из «Монет» (NOT), и из «Событий», и из «Решений»
+   и поиска (все открывают одну деталь). Теперь это обычный блок
+   в начале страницы детали: название, цена и кнопка «назад» видны
+   в начале, при прокрутке блок уезжает вверх вместе с контентом
+   и ничего не перекрывает. То же для сравнения и сектора — у них
+   та же шапка. Внизу детали — кнопка «Назад» (добавляет showSheet),
+   чтобы возврат был доступен и после прокрутки до конца; в Telegram
+   дополнительно работает системная кнопка «назад». Верхняя пустая
+   полоса ≈1 см (.sheet-in padding-top) сохранена. */
+.sheet-top{position:static;top:auto;z-index:auto;
+  background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.sheet-back-bottom{display:flex;width:100%;margin-top:20px;min-height:50px}
 </style>
 </head>
 <body>
@@ -1307,7 +1324,7 @@ header.top .top-in{flex-wrap:wrap;min-height:0;gap:8px 10px;
     </div>
     <div class="head-actions">
       <span class="scan-chip"><span class="dot" id="liveDot"></span><span id="scanChip">Скан …</span></span>
-      <span class="ver-chip" title="Версия">v4.3.1</span>
+      <span class="ver-chip" title="Версия">v4.3.2</span>
       <span class="dev-chip">Разработчик:<b>Parliament1303</b></span>
       <button class="head-btn" id="bellBtn" aria-label="Центр уведомлений" title="Уведомления по моим монетам">🔔<span class="count-badge" id="bellBadge" style="display:none">0</span></button>
     </div>
@@ -2284,7 +2301,7 @@ function falseSignalGuard(c){
    ФИРМЕННЫЕ МЕХАНИЗМЫ: уникальные индексы поверх снимка скана.
    Каждый — одна строка объяснения и честные факторы из полей снимка.
    ================================================================ */
-const APP_VERSION="4.3.1";
+const APP_VERSION="4.3.2";
 const clamp100=v=>Math.max(0,Math.min(100,v));
 const scale100=(v,lo,hi)=>clamp100((v-lo)/(hi-lo)*100);
 /* 1. Signal DNA: отпечаток сигнала — поток, база, CVD, сила к BTC,
@@ -3624,7 +3641,11 @@ let sheetOpen=false;
 let sheetCoin=null;       /* монета открытой карточки, если открыта именно она */
 let horizonPaint=null;    /* перерисовка панели горизонтов открытой карточки */
 function showSheet(html){
-  $("sheetIn").innerHTML=html;
+  /* v4.3.2: шапка детали не липкая и уезжает при прокрутке, поэтому
+     в конец каждой детали добавляется кнопка «Назад» — возврат
+     доступен и после прокрутки до самого низа, без полос поверх текста */
+  $("sheetIn").innerHTML=html
+    +'<button class="btn sheet-back-bottom" data-sheet-back aria-label="Назад">← Назад</button>';
   $("sheet").classList.add("open");
   $("sheet").scrollTop=0;
   sheetOpen=true;
@@ -3633,6 +3654,8 @@ function showSheet(html){
   if(tg && tg.BackButton) try{ tg.BackButton.show(); }catch(e){}
   const back=$("sheetBack");
   if(back) back.addEventListener("click",closeSheet);
+  $("sheetIn").querySelectorAll("[data-sheet-back]").forEach(b=>
+    b.addEventListener("click",closeSheet));
 }
 function closeSheet(){
   $("sheet").classList.remove("open");
@@ -5898,6 +5921,7 @@ function renderSettings(){
     +(liveState==="live"&&lastLiveTs?"● live "+liveTimeStr(lastLiveTs)
       :"◷ снимок "+snapshotTimeStr()+" · live ✕")+'</span></div>'
     +'<div class="kv"><span class="k">✕ live</span><span class="v">◷ снимок · ⟳10с</span></div>'
+    +'<div class="kv"><span class="k">4.3.2</span><span class="v">шапка детали монеты не перекрывает текст при прокрутке</span></div>'
     +'<div class="kv"><span class="k">4.3.1</span><span class="v">пустая полоса сверху ≈1 см · всё ниже</span></div>'
     +'<div class="kv"><span class="k">4.3.0</span><span class="v">safe-area · статус коротко · 🔔 алерты</span></div>'
     +'<div class="kv"><span class="k">4.2.0</span><span class="v">главная: вердикт · ⓘ · live ⟳</span></div>'
@@ -5948,6 +5972,13 @@ function renderSettings(){
 
 
 /* ================================================================
+   v4.3.2: шапка детали монеты (.sheet-top) — обычный блок сверху
+   страницы детали, не липкий: при прокрутке уезжает вместе с
+   контентом и не перекрывает информацию (Монеты/NOT, События,
+   Решения, поиск — одна деталь; сравнение и сектор — та же шапка).
+   Название, цена и «назад» видны в начале, внизу детали кнопка
+   «← Назад» от showSheet. Полоса ≈1 см, разработчик Parliament1303
+   рядом с версией, live-цены, алерты, наблюдение и настройки целы.
    v4.3.1: сверху пустая полоса без текста 38px (≈1 см) поверх
    существующего отступа во всех вкладках и в деталях монеты:
    колокольчик, ⟳, статус live, «оценки» и весь контент ниже неё.
