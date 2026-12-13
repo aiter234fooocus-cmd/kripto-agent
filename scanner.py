@@ -526,10 +526,12 @@ def metrics(row, klines, btc_ret):
         e = min(e, 55)
     if pos30 > 0.92:
         e = min(e, 55)
-    if r90 > 30:
-        e -= 5; warnings.append(f"длинный рост 90д {r90:+.0f}% — монета уже выросла, ранний потенциал ниже")
-    if r60 > 20:
-        e -= 3; warnings.append(f"рост 60д {r60:+.0f}% — тренд уже идёт")
+    if r90 > 30 and tr14 < 0.52:
+        e -= 5; warnings.append(f"длинный рост 90д {r90:+.0f}% без подтверждения потока — истощение, а не ранний этап")
+    elif r90 > 30:
+        reasons.append(f"длинный рост 90д {r90:+.0f}% с потоком покупок — тренд может продолжаться, вход только на откате")
+    if r60 > 20 and tr14 < 0.52:
+        e -= 3; warnings.append(f"рост 60д {r60:+.0f}% без потока — риск отката")
     score_early = clamp(e, 0, 100)
     total = clamp(total, 0, 100)
     score_weak = clamp(score_weak, 0, 100)
