@@ -1450,7 +1450,7 @@ header.top .top-in{flex-wrap:wrap;min-height:0;gap:8px 10px;
     </div>
     <div class="head-actions">
       <span class="scan-chip"><span class="dot" id="liveDot"></span><span id="scanChip">Скан …</span></span>
-      <span class="ver-chip" title="Версия">v5.0.0</span>
+      <span class="ver-chip" title="Версия">v5.1.0</span>
       <span class="dev-chip">Разработчик:<b>Parliament1303</b></span>
       <button class="head-btn" id="bellBtn" aria-label="Центр уведомлений" title="Уведомления по моим монетам">🔔<span class="count-badge" id="bellBadge" style="display:none">0</span></button>
     </div>
@@ -1484,6 +1484,7 @@ header.top .top-in{flex-wrap:wrap;min-height:0;gap:8px 10px;
       <details class="fold" data-fold="why"><summary><span class="fold-ic" aria-hidden="true">◉</span><span class="fold-t">Почему</span><span class="fold-chev" aria-hidden="true">›</span></summary><div class="fold-body"><div class="dec-horizon" id="decHorizon"></div><div id="decWhyBody"></div></div></details>
       <details class="fold" data-fold="funnel"><summary><span class="fold-ic" aria-hidden="true">▽</span><span class="fold-t">Воронка</span><span class="fold-chev" aria-hidden="true">›</span></summary><div class="fold-body"><div id="decFunnel"></div></div></details>
       <details class="fold" data-fold="combo"><summary><span class="fold-ic" aria-hidden="true">⚭</span><span class="fold-t">Комбо</span><span class="fold-chev" aria-hidden="true">›</span></summary><div class="fold-body"><div id="decCombo"></div></div></details>
+      <details class="fold" data-fold="preplive"><summary><span class="fold-ic" aria-hidden="true">🌊</span><span class="fold-t">Поток 1ч/4ч · стакан · готовиться</span><span class="fold-chev" aria-hidden="true">›</span></summary><div class="fold-body"><div id="decPrepLive"></div></div></details>
       <details class="fold" data-fold="costs"><summary><span class="fold-ic" aria-hidden="true">%</span><span class="fold-t">Издержки</span><span class="fold-chev" aria-hidden="true">›</span></summary><div class="fold-body"><div id="decCosts"></div></div></details>
       <details class="fold" data-fold="corr"><summary><span class="fold-ic" aria-hidden="true">⧉</span><span class="fold-t">Корреляция</span><span class="fold-chev" aria-hidden="true">›</span></summary><div class="fold-body"><div id="decCorr"></div></div></details>
       <details class="fold" data-fold="events"><summary><span class="fold-ic" aria-hidden="true">⚡</span><span class="fold-t">События</span><span class="fold-chev" aria-hidden="true">›</span></summary><div class="fold-body"><div id="eventFoldBody"></div></div></details>
@@ -1990,11 +1991,20 @@ const VETO_RE = /микро-кап|накрутка|пустой/i;
 const KNOWN_VETOES = {
   "NOT": "второй слой не подтвердил лонг китами фьючерсов, риск раздачи в покупки — вето аудита снимка"
 };
-/* Известные события календаря агента на дату скана. Полный календарь всех
-   монет в снимок не входит, поэтому для остальных риск оценивается по FDV. */
+/* Известные события календаря агента. Полный календарь всех монет в
+   снимок не входит, поэтому для остальных риск оценивается по FDV.
+   v5.1.0 полная градация штрафа за разлок — пропорционально сроку и
+   размеру к обороту (сутки объёма = стоимость разлока / оборот спота
+   24ч снимка/скана): до 14 дней И больше 5 суток объёма — вето;
+   15–45 дней — понижение состояния на ступень (сюда же до 14 дней
+   при 1–5 сутках объёма: вето по правилу нет, но и не пометка);
+   дальше 45 дней ИЛИ меньше суток объёма — только пометка;
+   после разлока штраф снимается и монета пересматривается заново. */
 const KNOWN_UNLOCKS = {
-  "ID":  {date:"2026-12-22", label:"22 декабря", detail:"69,87 млн токенов · 4,49% обращения"},
-  "WAL": {date:"2026-12-26", label:"26–27 декабря", detail:"крупный разлок по календарю агента"}
+  "ID":  {date:"2026-12-22", label:"22 декабря", tokens:69870000,
+          detail:"69,87 млн токенов · 4,49% обращения"},
+  "WAL": {date:"2026-12-26", label:"26–27 декабря", tokens:53500000,
+          detail:"около 53,5 млн токенов по календарю агента"}
 };
 function unlockDays(c){
   const u=KNOWN_UNLOCKS[c.b]; if(!u) return null;
@@ -2005,7 +2015,33 @@ function unlockDays(c){
   const todayUtc=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate());
   return Math.round((new Date(u.date+"T00:00:00Z")-todayUtc)/86400000);
 }
-function unlockVeto(c){ const d=unlockDays(c); return d!=null && d>=-1 && d<=30; }
+function unlockGrade(c){
+  const u=KNOWN_UNLOCKS[c.b]; if(!u) return null;
+  const d=unlockDays(c);
+  const usd=(u.tokens&&c.px>0)?u.tokens*c.px:null;
+  const volDays=(usd!=null&&c.qv>0)?usd/c.qv:null;
+  let grade;
+  if(d<0) grade="passed";
+  else if(volDays!=null&&volDays<1) grade="note";
+  else if(d<=14&&volDays!=null&&volDays>5) grade="veto";
+  else if(d<=45) grade="downgrade";
+  else grade="note";
+  const volTxt=volDays==null?"сутки объёма не посчитать (нет оборота)"
+    :volDays.toFixed(1).replace(".",decSep())+" сут. объёма";
+  const label=grade==="veto"?"✕ вето · разлок"
+    :grade==="downgrade"?"⚠ понижение состояния · разлок"
+    :grade==="passed"?"разлок прошёл · пересмотр заново"
+    :"пометка · разлок";
+  const text="разлок "+u.label+" ("+u.detail+")"
+    +(d<0?": событие прошло, штраф снят, монета пересматривается заново"
+      :": через "+d+" дн., ≈"+(usd==null?"—":fmtMoney(usd))+" = "+volTxt
+        +(grade==="veto"?" — до 14 дней и больше 5 суток объёма: вето раннего сигнала до события"
+          :grade==="downgrade"?" — состояние понижено на ступень (15–45 дней или 1–5 суток объёма), вето по правилу нет"
+          :" — дальше 45 дней или меньше суток объёма: только пометка, состояние не понижается"));
+  return {grade,days:d,usd,volDays,label,text,u};
+}
+function unlockVeto(c){ const g=unlockGrade(c); return !!g&&g.grade==="veto"; }
+function unlockDowngrade(c){ const g=unlockGrade(c); return !!g&&g.grade==="downgrade"; }
 function hasVeto(c){
   return unlockVeto(c) || !!KNOWN_VETOES[c.b] || c.wrn.some(w=>VETO_RE.test(w));
 }
@@ -2014,6 +2050,7 @@ function vetoShort(c){
     const d=u.label.match(/^(\d+(?:–\d+)?)/);
     const mm=u.date.slice(5,7);
     return "✕ вето · разлок "+(d?d[1]+"."+mm:u.label); }
+  if(unlockDowngrade(c)) return "⚠ разлок понижает состояние";
   if(KNOWN_VETOES[c.b]) return "✕ вето · аудит снимка · риск раздачи";
   const full=vetoText(c);
   const head=full.split(" — ")[0].split(",")[0].trim();
@@ -2024,8 +2061,7 @@ function vetoInfoHTML(c){
     +'<span class="veto-full">'+esc(vetoText(c))+'</span></details>';
 }
 function vetoText(c){
-  if(unlockVeto(c)){ const u=KNOWN_UNLOCKS[c.b];
-    return "разлок "+u.label+" ("+u.detail+") — вето раннего сигнала до события"; }
+  if(unlockVeto(c)) return unlockGrade(c).text;
   if(KNOWN_VETOES[c.b]) return KNOWN_VETOES[c.b];
   const w=c.wrn.find(w=>VETO_RE.test(w)); return w||"";
 }
@@ -2040,6 +2076,9 @@ function signalQuality(c){
   const caveats=[];
   if(c.r7>=15) caveats.push("уже пошла "+fmtPct(c.r7)+" за 7д");
   if(c.proxy) caveats.push("поток оценён прокси");
+  const ug=unlockGrade(c);
+  if(ug&&ug.grade==="downgrade") caveats.push(ug.label+" "+ug.u.label);
+  else if(ug&&ug.grade==="note") caveats.push("разлок "+ug.u.label+" — пометка");
   const fdvCaveat=c.fdvr!=null&&c.fdvr>1.8;
   if(fdvCaveat) caveats.push("FDV/капа ×"+c.fdvr.toFixed(2).replace(".",decSep()));
   if(c.spr!=null&&c.spr>0.5) caveats.push("спред "+c.spr.toFixed(2).replace(".",decSep())+"%");
@@ -2268,8 +2307,8 @@ function eventCause(c){
         :"поток нейтральный ("+tb+"%): накопление или раздача — снимок ответа не даёт");
   }
   const mods=[];
-  if(unlockVeto(c)) mods.push("известный разлок "+KNOWN_UNLOCKS[c.b].label
-    +" ("+KNOWN_UNLOCKS[c.b].detail+") — давление предложения");
+  const ugEv=unlockGrade(c);
+  if(ugEv&&ugEv.grade!=="passed") mods.push(ugEv.text+" — давление предложения");
   else if(c.fdvr!=null&&c.fdvr>=3) mods.push("FDV/капитализация ×"
     +c.fdvr.toFixed(2).replace(".",decSep())
     +" — риск разлоков и будущего предложения (полного календаря в снимке нет)");
@@ -2448,6 +2487,44 @@ function eventScenarioHTML(c,kind){
     +'<li><b>Инвалидация:</b> '+esc(s.invalidation)+'.</li>'
     +'</ul></div>';
 }
+/* --- v5.1.0 новостной слой вторым слоем при смене состояния и в
+   событиях: ленты новостей в приложении нет, заголовок не
+   выдумывается. Причина — только по рыночным данным (объём, поток,
+   цена, фандинг, OI, разлок, FDV, тонкий стакан) + честный список
+   ручной проверки перед входом. --- */
+function newsLayerText(c){
+  const c24=c24NowOf(c), ug=unlockGrade(c), facts=[];
+  facts.push("объём ×"+c.vol.toFixed(2).replace(".",decSep())
+    +", 7д "+fmtPct(c.r7)+", 24ч "+fmtPct(c24,2)
+    +", taker-buy 14д "+(c.tb14*100).toFixed(1).replace(".",decSep())
+    +"% / 7д "+(c.tb7*100).toFixed(1).replace(".",decSep())+"%");
+  if(c.fund!=null&&Math.abs(c.fund)>=0.00025)
+    facts.push("фандинг "+fmtFund(c.fund)+" — позиционирование перегрето");
+  if(c.oic!=null&&Math.abs(c.oic)>=0.8)
+    facts.push("OI "+fmtPct(c.oic,2)+" к прошлому скану ("+fmtMoney(c.oi)+")");
+  if(ug&&ug.grade!=="passed") facts.push(ug.text);
+  else if(c.fdvr!=null&&c.fdvr>=3)
+    facts.push("FDV/капа ×"+c.fdvr.toFixed(2).replace(".",decSep())
+      +" — риск будущего предложения, полного календаря в снимке нет");
+  if((c.qv||0)<150000)
+    facts.push("тонкий стакан: оборот спота "+fmtMoney(c.qv)
+      +" за 24ч — движение дешевле сделать");
+  let kind;
+  if(c.vol>=2.5&&Math.abs(c.r7)>=15)
+    kind="движение похоже на реакцию на событие/новость или каскад ликвидаций";
+  else if(c.vol>=2.5)
+    kind="взрыв объёма без цены — похоже на крупный участник или событие, цена ещё не ответила";
+  else if(c.tb14>=0.52&&Math.abs(c.r7)<12)
+    kind="тихое накопление без публичного повода в рыночных данных";
+  else if(c.tb14<0.48&&c.r7<0)
+    kind="давление продаж без подтверждения накопления";
+  else kind="явного событийного повода в рыночных данных не видно";
+  return "Второй слой (события/новости): ленты новостей в приложении нет "
+    +"и заголовок не выдумывается. По рыночным данным "+kind+": "
+    +facts.join("; ")+". Перед входом проверить вручную: листинг/делистинг, "
+    +"разлок, отчёт или обновление протокола — это список проверки, "
+    +"а не утверждение, что новость была.";
+}
 const eventInfoOpen=new Set(); /* раскрытые ⓘ событий, переживают live-перерисовку */
 function eventRowHTML(c){
   const ev=eventCause(c), kind=ev.kind, c24now=c24NowOf(c), ph=eventPhase(c,kind);
@@ -2479,6 +2556,7 @@ function eventRowHTML(c){
     +eventScenarioHTML(c,kind)
     +'<div class="event-cause"><b>Вероятная причина (рыночные данные, не новость):</b> '
     +esc(ev.cause)+'</div>'
+    +'<div class="event-cause">'+esc(newsLayerText(c))+'</div>'
     +'<div class="event-note">'
     +(liveRecalcBy[c.b]
       ?'Уровни и оценки — ● полный скан '
@@ -2681,8 +2759,11 @@ function falseSignalGuard(c){
   add("Уже выросла",c.r7>=15?"bad":(c.r7>=12||c.r14>=25)?"warn":"ok",
     fmtPct(c.r7)+" за 7д, "+fmtPct(c.r14)+" за 14д"
     +(c.r7>=15?" — уже пошла, ранний вход упущен":c.r7>=12?" — часть движения уже случилась":" — цена ещё в базе"));
-  add("Разлок",unlockVeto(c)?"bad":(c.fdvr!=null&&c.fdvr>=3)?"warn":"ok",
-    unlockVeto(c)?"разлок "+KNOWN_UNLOCKS[c.b].label+" ("+KNOWN_UNLOCKS[c.b].detail+")"
+  const ugG=unlockGrade(c);
+  add("Разлок",ugG&&ugG.grade==="veto"?"bad"
+      :ugG&&ugG.grade==="downgrade"?"warn"
+      :(c.fdvr!=null&&c.fdvr>=3)?"warn":"ok",
+    ugG?ugG.text
       :(c.fdvr!=null&&c.fdvr>=3)?"известного разлока нет, но FDV/капа ×"+c.fdvr.toFixed(2).replace(".",decSep())+" — проверяй календарь вручную"
       :"известного разлока в календаре агента нет (полного календаря в снимке нет)");
   const washW=c.wrn.find(w=>/wash|раздача|накрутка/i.test(w));
@@ -2715,7 +2796,7 @@ function falseSignalGuard(c){
    ФИРМЕННЫЕ МЕХАНИЗМЫ: уникальные индексы поверх снимка скана.
    Каждый — одна строка объяснения и честные факторы из полей снимка.
    ================================================================ */
-const APP_VERSION="5.0.0";
+const APP_VERSION="5.1.0";
 const clamp100=v=>Math.max(0,Math.min(100,v));
 const scale100=(v,lo,hi)=>clamp100((v-lo)/(hi-lo)*100);
 /* 1. Signal DNA: отпечаток сигнала — поток, база, CVD, сила к BTC,
@@ -2785,7 +2866,9 @@ function liquidityTrap(c){
 function unlockPressure(c){
   const fdvPart=c.fdvr==null?10:Math.min(85,Math.round(Math.max(0,c.fdvr-1)*45));
   const d=unlockDays(c);
-  const knownPart=d==null||d<0?0:d<=7?50:d<=14?45:d<=30?35:10;
+  const ugP=unlockGrade(c);
+  const knownPart=!ugP||ugP.grade==="passed"?0
+    :ugP.grade==="veto"?45:ugP.grade==="downgrade"?30:10;
   const v=Math.min(100,fdvPart+knownPart);
   const label=v>=65?"критическое давление":v>=45?"высокое давление"
     :v>=22?"умеренное давление":"давления нет";
@@ -2878,8 +2961,8 @@ function mechanismsHTML(c){
     "FDV · 🔓 календарь",
     kv("FDV / капитализация",(c.fdvr==null?"—":"×"+c.fdvr.toFixed(2).replace(".",decSep()))
       +" · "+unlock.fdvPart+" / 70")
-    +kv("Известный разлок",unlock.days!=null&&unlock.days>=0
-      ?KNOWN_UNLOCKS[c.b].label+" · через "+unlock.days+" дн. · "+unlock.knownPart+" / 30"
+    +kv("Известный разлок",unlockGrade(c)
+      ?unlockGrade(c).label+" · "+unlockGrade(c).text+" · "+unlock.knownPart+" / 30"
       :"в календаре агента нет")
     +kv("Будущее предложение, оценка",unlock.future==null?"—":fmtMoney(unlock.future)))
   +mechCard("Squeeze Fuel",squeeze.v,squeeze.label,
@@ -3311,8 +3394,10 @@ function futureLines(){
   const vetoN=cand.filter(c=>hasVeto(c)).length;
   const thinN=cand.filter(c=>exitLiquidity(c).thin).length;
   const fdvN=cand.filter(c=>c.fdvr!=null&&c.fdvr>=3).length;
-  const unlockNames=Object.keys(KNOWN_UNLOCKS).filter(x=>unlockVeto(byBase[x]||{b:x}))
-    .map(x=>x+" 🔓").join(" · ");
+  const unlockNames=Object.keys(KNOWN_UNLOCKS).map(x=>byBase[x]).filter(Boolean)
+    .map(c=>{ const g=unlockGrade(c);
+      return g&&g.grade!=="passed"?c.b+" 🔓 "+g.label.split(" · ")[0]:""; })
+    .filter(Boolean).join(" · ");
   const edgeLine=top.map(c=>c.b+" "+edgeScore(c).v.toFixed(1).replace(".",decSep())).join(" · ")
     +" · edge≥42: "+strong+"/"+COINS.length;
   const trapLine="◎58+: "+cand.length+" · ✕ "+vetoN+" · тонкий "+thinN+" · FDV×3+ "+fdvN
@@ -4352,6 +4437,8 @@ function openCoin(sym){
   +'</div>'
   +decisionHTML(c)
   +'<div id="waitLevels">'+waitLevelsHTML(c)+'</div>'
+  +'<h3 class="block">🌊 Внутри дня 1ч/4ч · стакан · крупные сделки</h3>'
+  +'<div id="intradayPanel"><div class="skel"></div></div>'
 
   +'<h3 class="block">График 90д</h3>'
   +'<canvas class="chart" id="chart" height="260"></canvas>'
@@ -4431,6 +4518,7 @@ function openCoin(sym){
   bindRows($("sheetIn"));
   loadChart(c);
   loadLivePanels(c);
+  loadIntraday(c);
   if(typeof loadTVL==="function") loadTVL(c);
 }
 
@@ -4593,7 +4681,7 @@ function openCompare(){
     ["CVD / объём 14д",c=>fmtPct(c.cvd*100,1),c=>c.cvd],
     ["Сила к BTC 14д",c=>fmtPct(c.ex14)+" п.п.",c=>c.ex14],
     ["Спред",c=>c.spr==null?"—":c.spr.toFixed(2).replace(".",decSep())+"%",c=>-(c.spr||9)],
-    ["Разлок",c=>KNOWN_UNLOCKS[c.b]?KNOWN_UNLOCKS[c.b].label:"нет известного",c=>unlockVeto(c)?0:1],
+    ["Разлок",c=>unlockGrade(c)?unlockGrade(c).label+" "+unlockGrade(c).u.label:"нет известного",c=>unlockVeto(c)?0:unlockDowngrade(c)?0.5:1],
     ["Качество сигнала",c=>signalQuality(c).grade+" · "+signalQuality(c).statusLabel,c=>signalQuality(c).status==="clean"?2:signalQuality(c).status==="caveat"?1:0],
     ["Статус",c=>isGone(c)?"уже пошла":c.cls,null]
   ];
@@ -4811,7 +4899,7 @@ function alertCandidates(c,st,source){
     if(st.above&&px>=parseFloat(st.above)) cand.push(["above","important",sym+": цена выше "+st.above,"Сейчас "+fmtPx(px)]);
     if(st.below&&px<=parseFloat(st.below)) cand.push(["below","warning",sym+": цена ниже "+st.below,"Сейчас "+fmtPx(px)+" — проверь инвалидацию базы "+fmtPx(c.lo)]);
     if(unlockVeto(c)) cand.push(["unlock","warning",sym+": разлок "+KNOWN_UNLOCKS[sym].label,
-      KNOWN_UNLOCKS[sym].detail+" — вето раннего сигнала до события"]);
+      unlockGrade(c).text]);
     const e=edgeScore(c);
     if(e.v>=(prefs.edgeImportant||42)&&!hasVeto(c)&&!isGone(c))
       cand.push(["edge","important",sym+": Edge Score "+e.v.toFixed(1).replace(".",decSep()),
@@ -4846,7 +4934,8 @@ function evaluateAlerts(source){
           sym+": смена состояния "+DEC_STEPS[from]+" → "+dst.label,
           comboText(c)+" Триггер "+fmtPx(t.px)+" ("+fmtPct(t.dist)
           +"), инвалидация — закрытие ниже "+fmtPx(c.lo)
-          +" ("+fmtPct((c.lo/pxNowOf(c)-1)*100)+"), временной стоп свинга — 7 дней без подтверждения."))
+          +" ("+fmtPct((c.lo/pxNowOf(c)-1)*100)+"), временной стоп свинга — 7 дней без подтверждения. "
+          +newsLayerText(c)))
           added++;
       }
       st.lastStateIdx=dst.idx; st.lastStateScan=META.scan_utc; stateChanged=true;
@@ -5049,8 +5138,9 @@ function thresholdStatus(c){
   if(st.below!==""&&st.below!=null&&+st.below>0)
     add("Цена ниже "+fmtPx(+st.below),fmtPx(px),
         px<=+st.below?"hit":px<=+st.below*1.02?"near":"quiet");
-  if(unlockVeto(c))
-    add("Разлок "+KNOWN_UNLOCKS[c.b].label,"вето до события","hit");
+  if(unlockGrade(c)&&unlockGrade(c).grade!=="passed")
+    add("Разлок "+KNOWN_UNLOCKS[c.b].label,unlockGrade(c).label,
+      unlockVeto(c)?"hit":"near");
   if(isGone(c))
     add("Уже пошла за 7д",fmtPct(c.r7),"hit");
   const state=lines.some(l=>l.state==="hit")?"hit"
@@ -5713,17 +5803,17 @@ function renderProPanels(c){
   const futureSupply=(c.mc&&c.fdvr)?c.mc*(c.fdvr-1):null;
   $("proPanels").innerHTML=
     '<h3 class="block">Цена выхода · $1 тыс / $5 тыс / $25 тыс</h3>'+exitCostHTML(c)
-    +'<h3 class="block">Стакан Binance · живой</h3><div id="depthPanel"><div class="skel"></div></div>'
-    +'<h3 class="block">Крупные сделки</h3><div id="whalePanel"><div class="skel"></div></div>'
+    +'<h3 class="block">Стакан Binance · живой (авто)</h3><div id="depthPanel"><div class="skel"></div></div>'
+    +'<h3 class="block">Крупные сделки (авто)</h3><div id="whalePanel"><div class="skel"></div></div>'
     +'<h3 class="block">Карта ликвидаций · модель по OI</h3><div class="card" id="liqPanel">'+liqHTML(c)+'</div>'
     +'<h3 class="block">Разлоки и токеномика</h3><div class="card">'
-    +(u?'<div class="kv"><span class="k">Известный разлок</span><span class="v neg">'+u.label+" · "+esc(u.detail)+'</span></div>'
+    +(u?'<div class="kv"><span class="k">Известный разлок</span><span class="v '+(unlockVeto(c)?"neg":"")+'">'+esc(unlockGrade(c).label)+" · "+esc(unlockGrade(c).text)+'</span></div>'
        :'<div class="kv"><span class="k">Известный разлок</span><span class="v">в календаре агента нет</span></div>')
     +'<div class="kv"><span class="k">FDV / капитализация</span><span class="v num">'+(c.fdvr==null?"—":"×"+c.fdvr.toFixed(2).replace(".",decSep()))+'</span></div>'
     +'<div class="kv"><span class="k">Будущее предложение, оценка</span><span class="v num">'+(futureSupply==null?"—":fmtMoney(futureSupply))+'</span></div>'
     +'<div class="kv"><span class="k">Оборот спота 24ч</span><span class="v num">'+fmtMoney(c.qv)+'</span></div>'
     +'<p class="mut" style="font-size:12.5px;margin:10px 0 0">'
-    +(unlockVeto(c)?"Разлок в ближайшие 30 дней — вето раннего сигнала до события, даже при высокой оценке. "
+    +(unlockGrade(c)?esc(unlockGrade(c).text)+". Градация: до 14 дней и больше 5 суток объёма — вето; 15–45 дней — понижение состояния; дальше 45 дней или меньше суток объёма — пометка; после разлока пересмотр заново. "
       :c.fdvr>2.2?"FDV заметно выше капитализации: будущее предложение — главный риск, проверяй календарь разлоков перед входом. "
       :"Предложение в основном в обращении. Полного календаря всех монет в снимке нет — это не гарантия отсутствия разлока.")
     +'</p></div>'
@@ -6101,8 +6191,8 @@ function buildDigestText(){
     +"\n\nТоп слабых (тир C):\n"+(d.weakTop.map(c=>"• "+c.b+" слабые "
       +c.wk.toFixed(1).replace(".",decSep())+" · ранняя "+c.ea.toFixed(1).replace(".",decSep())
       +" · качество "+signalQuality(c).grade+" ("+signalQuality(c).statusLabel+")").join("\n")||"• нет")
-    +"\n\nБлижайшие разлоки с вето:\n"+(d.unlocks.map(c=>"• "+c.b+" — "
-      +KNOWN_UNLOCKS[c.b].label+" ("+KNOWN_UNLOCKS[c.b].detail+")").join("\n")||"• нет известных")
+    +"\n\nБлижайшие разлоки (градация по сроку и суткам объёма):\n"+(d.unlocks.map(c=>"• "+c.b+" — "
+      +unlockGrade(c).label+" · "+unlockGrade(c).text).join("\n")||"• нет известных")
     +(changed.length?"\n\nЧто изменилось: "+changed.join(" · "):"")
     +"\n\nВзгляд из будущего:\n• "+futureLines().edgeLine+"\n• "+futureLines().trapLine
     +"\n• "+futureLines().nextLine
@@ -7848,6 +7938,7 @@ function renderSettings(){
     +(liveState==="live"&&lastLiveTs?"● live "+liveTimeStr(lastLiveTs)
       :"◷ снимок "+snapshotTimeStr()+" · live ✕")+'</span></div>'
     +'<div class="kv"><span class="k">✕ live</span><span class="v">◷ снимок · ⟳10с</span></div>'
+    +'<div class="kv"><span class="k">5.1.0</span><span class="v">главная топ-5 актуальных монет наблюдения: актуальность, состояние, следующий триггер и расстояние до него у каждой · внутридневной поток 1ч/4ч кандидатов «готовиться» из публичного Binance klines (data-api.binance.vision): taker-buy и объём цифрами, подтверждение или ослабление потока · стакан и крупные сделки автоматически у «готовиться»: спред, дисбаланс ±2%, стены, крупные покупки из Binance depth и aggTrades, честный fallback цифрами снимка при недоступной сети или паре · новостной слой вторым слоем при смене состояния и в событиях: причина только по рыночным данным, заголовки не выдумываются · полная градация разлоков: до 14 дней и больше 5 суток объёма — вето, 15–45 дней — понижение состояния на ступень, дальше 45 дней или меньше суток объёма — пометка, после разлока пересмотр заново (ID 22.12.2026 69,87 млн, WAL 26–27.12.2026 около 53,5 млн) · автономный скан 494 с прогрессом n/494, «Чего ждём» и уровни, события, кандидаты по edge, верхняя полоса ≈1 см, Parliament1303, без sticky, live-цены 30 с, алерты, raw data.json fallback, честный возраст оценок и ⚠ старше 30 мин сохранены</span></div>'
     +'<div class="kv"><span class="k">5.0.0</span><span class="v">автономная: приложение само сканирует все 494 монеты при открытии из публичного Binance API и запасных площадок Gate/Bitget/OKX, по частям в фоне, прогресс n/494, сначала BTC и топ-20 кандидатов, затем watchlist и остальные · кандидаты пересчитываются live, снимок data.json (raw GitHub → рядом со страницей → встроенный) только запасной с честным возрастом и ⚠ старше 30 мин · никакой зависимости свежести от расписания GitHub, публикации снимка и подтверждений · упавший/частичный скан сам повторяется через 60 с до 5 попыток, без сети — честная пауза и снимок, старая цена за live не выдаётся · главная топ-3, «Чего ждём» и уровни, события, кандидаты по edge, верхняя полоса ≈1 см, Parliament1303, без sticky, live-цены 30 с, алерты</span></div>'
     +'<div class="kv"><span class="k">4.9.0</span><span class="v">полный скан всей вселенной (494) в приложении по частям при открытии без публикации снимка: фоновая очередь батчами, прогресс n/494 в шапке, сначала BTC и топ-20 кандидатов, затем watchlist и остальные · дневная формула сканера пересчитывает поток, объём, рост 7/14/30/60/90д, базу, раннюю/общую/слабую оценки, edge, комбо и состояние · Binance точный taker-buy, Gate/Bitget/OKX прокси с подписью площадки, пауза без сети и честный частичный/упавший статус · контекст mcap/FDV/фандинг/OI/спред из снимка, возраст снимка и ⚠ после 30 мин сохранены · raw data.json fallback и контроль сломанного снимка сохранены</span></div>'
     +'<div class="kv"><span class="k">4.8.0</span><span class="v">живой пересчёт топ-20 кандидатов из публичного Binance API при открытии и каждые 5 мин: taker-buy, объём, рост 7/14/30/60/90д, база, комбо и состояние корректируются live без публикации снимка и подтверждений · ранняя оценка и полный скан 494 — снимок с честным возрастом · Binance недоступен — честно снимок и ⚠ после 30 мин · raw data.json fallback сохранён</span></div>'
@@ -8019,7 +8110,13 @@ function decState(c){
     &&(combo.ok||e.v>=50)) idx=2;
   else if(c.ea>=62||e.v>=35) idx=1;
   else idx=0;
+  /* v5.1.0: градация разлока 15–45 дней (или 1–5 суток объёма)
+     понижает состояние на ступень: зона→готовиться, готовиться→следить */
+  const ug=unlockGrade(c);
+  const unlockDown=!!ug&&ug.grade==="downgrade"&&(idx===3||idx===2);
+  if(unlockDown) idx-=1;
   return {idx,label:DEC_STEPS[idx],e,g,q,unlock,trap,combo,comboQ,rt,readiness,
+    unlockGrade:ug,unlockDown,
     comboWeak:idx===2&&!combo.ok};
 }
 /* триггер подтверждения — дневное закрытие выше верхней трети базы
@@ -8062,6 +8159,7 @@ function decNext(c,st){
   }
   if(st.idx===2){
     const gaps=[];
+    if(st.unlockDown) gaps.push("снятие понижения за разлок ("+st.unlockGrade.text+")");
     if(c.ea<st.rt.eaZone) gaps.push("ранняя оценка +"+decNum(st.rt.eaZone-c.ea)+" до "
       +st.rt.eaZone+" (сейчас "+decNum(c.ea)+", порог режима: "+st.rt.label.toLowerCase()+")");
     if(st.e.v<st.rt.edgeZone-0.05) gaps.push("edge +"+decNum(st.rt.edgeZone-st.e.v)+" до "
@@ -8076,6 +8174,7 @@ function decNext(c,st){
   }
   if(st.idx===1){
     const gaps=[];
+    if(st.unlockDown) gaps.push("снятие понижения за разлок ("+st.unlockGrade.text+")");
     if(c.ea<65) gaps.push("ранняя оценка +"+decNum(65-c.ea)+" до 65 (сейчас "+decNum(c.ea)+")");
     if(st.e.v<42) gaps.push("edge +"+decNum(42-st.e.v)+" до 42 (сейчас "+decNum(st.e.v)+")");
     if(st.g.total>1) gaps.push("ловушек guard максимум 1 (сейчас "+st.g.total+": "+decTrapNames(st)+")");
@@ -8221,7 +8320,9 @@ function waitLevelsHTML(c){
     +flowPct+"%, 7д "+decNum(c.tb7*100)+"%), объём останется ×1,05–2,5 (сейчас "
     +volX+"), CVD не уйдёт в минус (сейчас "+fmtPct(c.cvd*100,1)+" от объёма)")
   +sigRowHTML("Вето/ловушки",st.idx===4?"bad":st.g.total>1?"warn":"ok",
-    (hasVeto(c)?"вето: "+vetoText(c):"вето нет")
+    (hasVeto(c)?"вето: "+vetoText(c)
+      :st.unlockGrade&&st.unlockGrade.grade!=="passed"?st.unlockGrade.text
+      :"вето нет")
     +" · ловушек guard "+st.g.total+" из 7"
     +(st.g.total?" ("+decTrapNames(st)+")":"")
     +" · для зоны нужно: без вето, красных 0, слабых максимум 1")
@@ -8263,6 +8364,189 @@ function waitLevelsHTML(c){
   +' · оценки ◷ '+esc(snapshotTimeStr())+' ('+snapshotAgeMinutes()+' мин, '
   +esc(snapshotSource)+'). Прогноз отката — сценарий по уровням, не обещание разворота.</p>'
   +'</div>';
+}
+/* --- v5.1.0 внутридневной поток 1ч/4ч + автостакан и крупные сделки
+   у кандидатов «готовиться». Источник — публичный Binance
+   data-api.binance.vision: klines 1h (точный taker-buy quote),
+   depth, aggTrades. Кэш 5 мин на монету, дедуп запросов: главная
+   перерисовывается каждые 30 с, сеть не дёргается. Каждая часть
+   честно падает отдельно: нет пары Binance или сети — fallback
+   цифрами снимка, live не выдумывается. --- */
+const prepLiveCache={}, prepLiveInflight={};
+function analyzeIntraday(k,c){
+  if(!Array.isArray(k)||k.length<8) return null;
+  const rows=k.map(x=>({o:+x[1],c:+x[4],q:+x[7],tb:+x[10]}))
+    .filter(x=>x.q>0&&isFinite(x.tb));
+  if(rows.length<8) return null;
+  const sum=a=>a.reduce((t,x)=>t+x,0);
+  const last1=rows.slice(-1), last4=rows.slice(-4);
+  const base=rows.slice(-28,-4);
+  const avgHour=base.length?sum(base.map(x=>x.q))/base.length:0;
+  const tb1=sum(last1.map(x=>x.tb))/Math.max(1,sum(last1.map(x=>x.q)));
+  const tb4=sum(last4.map(x=>x.tb))/Math.max(1,sum(last4.map(x=>x.q)));
+  const vol1=avgHour?sum(last1.map(x=>x.q))/avgHour:null;
+  const vol4=avgHour?(sum(last4.map(x=>x.q))/4)/avgHour:null;
+  const chg4=(last4[last4.length-1].c/last4[0].o-1)*100;
+  let verdict,cls;
+  if(tb4>=0.52&&tb1>=0.52&&(vol4==null||vol4>=0.8)){
+    verdict="✓ поток подтверждает накопление"; cls="pos";
+  }else if(tb4>=0.52&&tb1>=0.52){
+    verdict="◐ покупки агрессивны, но объём внутри дня слабый — подтверждение неполное"; cls="amb";
+  }else if(tb4<0.48||tb1<0.45){
+    verdict="⚠ поток ослабляет: покупатели внутри дня отступают"; cls="neg";
+  }else if((tb1>=0.52)!==(tb4>=0.52)){
+    verdict="◐ расхождение 1ч против 4ч — ждать следующий час"; cls="amb";
+  }else{ verdict="→ поток нейтральный внутри дня"; cls="mut"; }
+  const pc=v=>(v*100).toFixed(1).replace(".",decSep())+"%";
+  const vx=v=>v==null?"—":"×"+v.toFixed(2).replace(".",decSep());
+  return {tb1,tb4,vol1,vol4,chg4,verdict,cls,
+    text:"1ч taker-buy "+pc(tb1)+" · объём "+vx(vol1)+" к среднему часу суток"
+      +" | 4ч taker-buy "+pc(tb4)+" · объём "+vx(vol4)
+      +" · цена 4ч "+fmtPct(chg4,2)
+      +" (дневной поток снимка/скана 14д "+pc(c.tb14)+")"};
+}
+function analyzeBook(d){
+  if(!d||!Array.isArray(d.bids)||!Array.isArray(d.asks)
+     ||!d.bids.length||!d.asks.length) return null;
+  const bids=d.bids.map(x=>[+x[0],+x[1]]), asks=d.asks.map(x=>[+x[0],+x[1]]);
+  const mid=(bids[0][0]+asks[0][0])/2;
+  if(!(mid>0)) return null;
+  const spread=(asks[0][0]-bids[0][0])/mid*100;
+  const depth=(arr,pct,side)=>arr
+    .filter(([px])=>side==="bid"?px>=mid*(1-pct):px<=mid*(1+pct))
+    .reduce((a,[px,q])=>a+px*q,0);
+  const b2=depth(bids,.02,"bid"), a2=depth(asks,.02,"ask");
+  const imb=(b2-a2)/Math.max(1,b2+a2)*100;
+  const wall=(arr,side)=>arr
+    .filter(([px])=>side==="bid"?px>=mid*.98:px<=mid*1.02)
+    .sort((x,y)=>y[0]*y[1]-x[0]*x[1])[0];
+  const wb=wall(bids,"bid"), wa=wall(asks,"ask");
+  return {spread,imb,b2,a2,wb,wa,
+    text:"спред "+spread.toFixed(3).replace(".",decSep())+"%"
+      +" · дисбаланс ±2% "+fmtPct(imb,1)+" в пользу "
+      +(imb>=0?"покупателей":"продавцов")
+      +" ("+fmtMoney(b2)+" / "+fmtMoney(a2)+")"
+      +(wb?" · стена покупок "+fmtMoney(wb[0]*wb[1])+" @ "+fmtPx(wb[0]):"")
+      +(wa?" · стена продаж "+fmtMoney(wa[0]*wa[1])+" @ "+fmtPx(wa[0]):"")};
+}
+function analyzeWhales(t){
+  if(!Array.isArray(t)||!t.length) return null;
+  const rows=t.map(x=>({px:+x.p,qty:+x.q,usd:+x.p*+x.q,buy:!x.m,time:x.T}))
+    .filter(x=>x.usd>0);
+  if(!rows.length) return null;
+  const sorted=[...rows].sort((a,b)=>b.usd-a.usd);
+  const threshold=sorted[Math.floor(sorted.length*0.05)].usd;
+  const large=rows.filter(r=>r.usd>=threshold);
+  const buyUsd=large.filter(r=>r.buy).reduce((a,r)=>a+r.usd,0);
+  const sellUsd=large.filter(r=>!r.buy).reduce((a,r)=>a+r.usd,0);
+  const share=buyUsd/Math.max(1,buyUsd+sellUsd)*100;
+  const bigBuy=sorted.find(r=>r.buy);
+  const spanMin=Math.max(1,Math.round((rows[rows.length-1].time-rows[0].time)/60000));
+  return {share,buyUsd,sellUsd,threshold,largeN:large.length,bigBuy,spanMin,
+    text:"крупные сделки (топ 5%, от "+fmtMoney(threshold)+", ~"+spanMin+" мин): "
+      +"покупки "+share.toFixed(0)+"% · "+fmtMoney(buyUsd)+" / "+fmtMoney(sellUsd)
+      +(bigBuy?" · крупнейшая покупка "+fmtMoney(bigBuy.usd)+" @ "+fmtPx(bigBuy.px):"")};
+}
+function fetchPrepJson(url){
+  return fetchScanJson(url,7000).catch(err=>{
+    /* странный WebView может отвергнуть AbortSignal — один повтор без него */
+    if(err&&err.name==="TypeError"&&/signal/i.test(err.message||""))
+      return fetch(url).then(r=>{ if(!r.ok) throw new Error("http "+r.status); return r.json(); });
+    throw err;
+  });
+}
+function fetchPrepLive(c){
+  const sym=encodeURIComponent((c.sb||c.b)+"USDT");
+  const base="https://data-api.binance.vision/api/v3/";
+  return Promise.allSettled([
+    fetchPrepJson(base+"klines?symbol="+sym+"&interval=1h&limit=48"),
+    fetchPrepJson(base+"depth?symbol="+sym+"&limit=100"),
+    fetchPrepJson(base+"aggTrades?symbol="+sym+"&limit=500")
+  ]).then(([k,d,t])=>({
+    ts:Date.now(),
+    flow:k.status==="fulfilled"?analyzeIntraday(k.value,c):null,
+    book:d.status==="fulfilled"?analyzeBook(d.value):null,
+    whale:t.status==="fulfilled"?analyzeWhales(t.value):null
+  }));
+}
+function ensurePrepLive(c){
+  const hit=prepLiveCache[c.b];
+  if(hit&&Date.now()-hit.ts<5*60000) return Promise.resolve(hit);
+  if(prepLiveInflight[c.b]) return prepLiveInflight[c.b];
+  const pr=fetchPrepLive(c).then(data=>{
+    prepLiveCache[c.b]=data;
+    delete prepLiveInflight[c.b];
+    if(typeof renderPrepLivePanel==="function") renderPrepLivePanel();
+    if(sheetCoin===c.b) paintIntraday(c);
+    return data;
+  }).catch(()=>{
+    delete prepLiveInflight[c.b];
+    const data={ts:Date.now(),flow:null,book:null,whale:null};
+    prepLiveCache[c.b]=data;
+    if(typeof renderPrepLivePanel==="function") renderPrepLivePanel();
+    if(sheetCoin===c.b) paintIntraday(c);
+    return data;
+  });
+  prepLiveInflight[c.b]=pr;
+  return pr;
+}
+function prepLiveLinesHTML(c){
+  const d=prepLiveCache[c.b];
+  if(!d) return '<p class="context-note num">◐ запрашиваю Binance: поток 1ч/4ч, стакан, крупные сделки…</p>';
+  const ageMin=Math.max(0,Math.round((Date.now()-d.ts)/60000));
+  const flow=d.flow
+    ?'<p class="wait-scenario" style="margin:6px 0"><b class="'+d.flow.cls+'">'
+      +esc(d.flow.verdict)+'</b><br><span class="num">'+esc(d.flow.text)+'</span></p>'
+    :'<p class="context-note num">⚠ поток 1ч/4ч Binance недоступен (нет пары или сети) — '
+      +'fallback снимок/скан: taker-buy 14д '+(c.tb14*100).toFixed(1).replace(".",decSep())
+      +'%, 7д '+(c.tb7*100).toFixed(1).replace(".",decSep())+'%, объём ×'
+      +c.vol.toFixed(2).replace(".",decSep())+'</p>';
+  const book=d.book
+    ?'<p class="context-note num">📖 Стакан Binance: '+esc(d.book.text)+'</p>'
+    :'<p class="context-note num">⚠ стакан Binance недоступен — fallback снимок: спред '
+      +(c.spr==null?"—":c.spr.toFixed(2).replace(".",decSep())+"%")
+      +', оборот спота 24ч '+fmtMoney(c.qv)+'</p>';
+  const whale=d.whale
+    ?'<p class="context-note num">🐋 '+esc(d.whale.text)+'</p>'
+    :'<p class="context-note num">⚠ крупные сделки Binance недоступны — fallback снимок: '
+      +'средний чек ×'+c.tsr.toFixed(2).replace(".",decSep())
+      +(c.tsr<0.85?" (мельче обычного — похоже на нарезку)":"")+'</p>';
+  const anyLive=!!(d.flow||d.book||d.whale);
+  return flow+book+whale
+    +'<p class="context-note num">'+(anyLive?"● Binance data-api · ":"⚠ Binance недоступен, попытка ")
+    +(ageMin?ageMin+" мин назад":"только что")
+    +' · кэш 5 мин · внутридневной слой подтверждает или ослабляет, состояние сам не меняет</p>';
+}
+let prepLiveList=[];
+function renderPrepLivePanel(){
+  const el=$("decPrepLive"); if(!el) return;
+  if(!prepLiveList.length){
+    el.innerHTML='<p class="v4-short">Кандидатов «готовиться» сейчас нет — '
+      +'поток 1ч/4ч, стакан и крупные сделки автоматически подтянутся, '
+      +'как только монета перейдёт в «готовиться». Сеть впустую не дёргается.</p>';
+    return;
+  }
+  el.innerHTML=prepLiveList.map(x=>
+    '<div class="card" style="margin:0 0 10px">'
+    +'<button class="link-btn" data-open="'+esc(x.c.b)+'" style="font-size:16px;font-weight:850">'
+    +esc(x.c.b)+'</button> <span class="mut">'+esc(x.st.label.toLowerCase())
+    +' · edge '+decNum(x.st.e.v)+' · ранняя '+decNum(x.c.ea)+'</span>'
+    +prepLiveLinesHTML(x.c)+'</div>').join("");
+  bindRows(el);
+}
+function renderPrepLive(prep){
+  prepLiveList=(prep||[]).slice(0,6);
+  renderPrepLivePanel();
+  prepLiveList.forEach(x=>ensurePrepLive(x.c));
+}
+function paintIntraday(c){
+  const el=$("intradayPanel"); if(!el) return;
+  el.innerHTML='<div class="card">'+prepLiveLinesHTML(c)
+    +'<p class="context-note">'+esc(newsLayerText(c))+'</p></div>';
+}
+function loadIntraday(c){
+  paintIntraday(c);
+  ensurePrepLive(c);
 }
 function renderDecisions(){
   const vEl=$("decVerdict"), fEl=$("decFunnel"), cEl=$("decCards"), aEl=$("decAgent");
@@ -8332,7 +8616,18 @@ function renderDecisions(){
     .sort((a,b)=>b.st.idx-a.st.idx||b.st.readiness-a.st.readiness);
   const fill=[...all].filter(x=>x.st.idx<4&&!pool.includes(x))
     .sort((a,b)=>b.st.readiness-a.st.readiness);
-  const top3Watch=[...pool,...fill].slice(0,3);
+  /* v5.1.0: главная расширена до топ-5 актуальных монет наблюдения.
+     Актуальность 0–100 прозрачно: 55×готовность к порогам режима
+     (min edge/порог, ранняя/порог, потолок 1) + состояние
+     (зона 25, готовиться 18, следить 10, нет сигнала 3) + комбо 10
+     + свежесть 10 (полный скан монеты) или 5 (live-цена). */
+  const relevanceOf=x=>{
+    const fresh=liveRecalcBy[x.c.b]?10:liveOf(x.c)?5:0;
+    const statePts=x.st.idx===3?25:x.st.idx===2?18:x.st.idx===1?10:3;
+    return Math.round(Math.min(100,55*Math.min(1,x.st.readiness)
+      +statePts+(x.st.combo.ok?10:0)+fresh));
+  };
+  const top3Watch=[...pool,...fill].slice(0,5);
   const freshOf=c=>liveRecalcBy[c.b]
     ?"● скан "+liveTimeShortStr(liveRecalcBy[c.b].ts)+" · "
       +liveRecalcBy[c.b].venue
@@ -8343,17 +8638,19 @@ function renderDecisions(){
     :liveOf(c)
     ?"● live цена · оценки "+snapshotTimeStr()+" ("+snapshotAgeMinutes()+" мин)"
     :"◷ цена снимка "+snapshotTimeStr()+" · оценки "+snapshotAgeMinutes()+" мин";
-  const top3HTML=top3Watch.map(x=>{
+  const top3HTML=top3Watch.map((x,rank)=>{
     const c=x.c, st=x.st, nt=nextTriggerOf(c,st);
     return '<button class="top3-row" data-open="'+esc(c.b)+'" aria-label="'
       +esc(c.b)+' · '+esc(st.label)+'">'
       +'<span class="top3-l1"><span class="dec-state s'+st.idx+'" title="'
       +esc(st.label)+'">'+ROW_STATE_ICONS[st.idx]+'</span>'
+      +'<span class="mut num">#'+(rank+1)+'</span>'
       +'<span class="top3-sym">'+esc(c.b)+'</span>'
       +'<span class="mut">'+esc(st.label.toLowerCase())+'</span>'
       +'<span class="top3-px num" data-px-for="'+esc(c.b)+'">'+fmtPx(pxNowOf(c))+'</span>'
       +'<span class="num '+pctCls(c24NowOf(c))+'" data-chg-for="'+esc(c.b)+'">'+chgTextOf(c)+'</span></span>'
-      +'<span class="top3-l2 num"><span>edge <b>'+decNum(st.e.v)+'</b></span>'
+      +'<span class="top3-l2 num"><span title="актуальность: готовность к порогам + состояние + комбо + свежесть">актуальность <b>'+relevanceOf(x)+'</b></span>'
+      +'<span>edge <b>'+decNum(st.e.v)+'</b></span>'
       +'<span>ранняя <b>'+decNum(c.ea)+'</b></span>'
       +'<span>комбо <b>'+(st.combo.ok?"да":"нет")+'</b></span>'
       +'<span>'+esc(freshOf(c))+'</span></span>'
@@ -8389,6 +8686,7 @@ function renderDecisions(){
           +(liveRecalcState==="failed"
             ?' · ⚠ полный скан ✕: '+esc(liveRecalcError||"сеть"):""))
       +'</div>':"")
+    +'<p class="context-note" style="margin:12px 0 0">Топ-5 наблюдения · актуальность = готовность к порогам режима + состояние + комбо + свежесть данных · у каждой — состояние, следующий триггер и расстояние до него</p>'
     +'<div class="top3">'+top3HTML+'</div>'
     +'<div class="v42-regime num"><span>'+regimeIcon+' BTC <b>'+fmtPct(rt.btc30)+'</b></span>'
     +'<span>F&amp;G <b>'+rt.fg+'</b></span>'
@@ -8537,6 +8835,7 @@ function renderDecisions(){
     goto("my");
   });
   renderEventRadar();
+  renderPrepLive(prep);
 }
 /* «Ещё»: рынок и дайджест живут в свёрнутом блоке первого экрана */
 document.querySelectorAll("[data-more]").forEach(b=>b.addEventListener("click",()=>{
