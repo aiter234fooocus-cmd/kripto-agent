@@ -939,6 +939,37 @@ details.deep[open]>summary::after{content:"▴"}
 .journal-horizon-panel{margin-top:12px}
 .journal-horizon-panel .kv{align-items:flex-start}
 .context-note{font-size:12.5px;color:var(--muted);line-height:1.55;margin:9px 0 0}
+
+/* ---------- v3.5: режимный фильтр порогов, событийный радар, качество комбо ---------- */
+.regime-strip{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:12px;
+  padding:11px 12px;border-radius:12px;border:1px solid var(--border);background:var(--panel2);
+  font-size:13.5px;line-height:1.5;color:var(--muted);min-width:0;overflow-wrap:anywhere}
+.regime-strip b{color:var(--text)}
+.regime-strip.falling{border-color:rgba(240,185,11,.55);background:var(--amber-dim)}
+.regime-strip.rising{border-color:rgba(46,189,133,.5);background:var(--green-dim)}
+.regime-chip{font-weight:850;padding:4px 11px;border-radius:999px;background:var(--panel3);color:var(--text);white-space:nowrap}
+.regime-strip.falling .regime-chip{background:var(--amber);color:#0a0d12}
+.regime-strip.rising .regime-chip{background:var(--green);color:#0a0d12}
+.combo-line.weakq{border-color:rgba(240,185,11,.55);background:var(--amber-dim)}
+.combo-line.weakq .combo-verdict{color:var(--amber-text)}
+.combo-false{font-weight:850;color:var(--red-text)}
+.combo-borderline{color:var(--amber-text);font-weight:700}
+.event-list{display:grid;grid-template-columns:1fr;gap:8px;margin-top:11px}
+@media(min-width:760px){.event-list{grid-template-columns:1fr 1fr}}
+.event-row{display:flex;flex-direction:column;gap:5px;width:100%;text-align:left;min-width:0;
+  background:var(--panel2);border:1px solid var(--border);border-radius:13px;padding:12px 13px}
+.event-row:active{background:var(--panel3)}
+.event-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0}
+.event-head .sym{font-weight:850;font-size:17px}
+.event-status{font-size:11.5px;font-weight:850;letter-spacing:.3px;padding:4px 10px;border-radius:999px;
+  background:var(--violet-dim);color:var(--violet);white-space:nowrap}
+.event-nums{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:13px;color:var(--muted);line-height:1.5}
+.event-nums b{color:var(--text)}
+.event-note{font-size:12.5px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+.event-cause{font-size:12.5px;color:var(--text-soft);line-height:1.55;overflow-wrap:anywhere;
+  border-top:1px dashed var(--border2);padding-top:7px}
+.event-cause b{color:var(--text)}
+.event-subhead{margin:16px 0 0;font-size:14.5px;font-weight:800}
 </style>
 </head>
 <body>
@@ -982,6 +1013,10 @@ details.deep[open]>summary::after{content:"▴"}
     <section>
       <div class="sec-head"><h2>Как не пропустить</h2><span class="hint">не нужно смотреть в экран: агент напишет сам</span></div>
       <div class="card" id="decAgent"></div>
+    </section>
+    <section>
+      <div class="sec-head"><h2>Событийный радар</h2><span class="hint">взрыв объёма + движение цены · это не накопление и не ранний вход</span></div>
+      <div class="card" id="eventRadar"></div>
     </section>
     <details class="more-market" id="moreMarket">
       <summary>Ещё рынок — режим, лента, дайджест, тепловая карта, сектора</summary>
@@ -1240,8 +1275,10 @@ details.deep[open]>summary::after{content:"▴"}
         <p><b>Цена выхода.</b> Модельная оценка по снимку: проскальзывание = полспреда + 8% × корень из доли дневного оборота; дни объёма — выход частями не быстрее 10% дневного оборота. Считается для $1 тыс / $5 тыс / $25 тыс и помечена как оценка; живой стакан Binance в карточке уточняет, но не отменяет тонкий оборот.</p>
         <p><b>Confluence, Regime Fit, False Signal Guard.</b> Confluence — сколько из 6 независимых подтверждений совпало (поток, CVD, сила к BTC, фандинг, OI, пробуждение объёма; 4ч-потока в снимке нет, пробуждение — честный прокси по объёму 14д). Persist (устойчивость покупателей) и низко в диапазоне в счёт не входят: на истории слабый сигнал сам по себе, они показаны только контекстом в карточке и глубоком разборе и триггером не являются. Regime Fit сверяет монету с режимом (Fear &amp; Greed, BTC 7/30д, ширина рынка). Guard — чеклист из 7 ловушек с итогом «можно смотреть / осторожно / нельзя».</p>
         <p><b>Фирменные механизмы.</b> Signal DNA — отпечаток сигнала (поток, база, CVD, сила к BTC, ликвидность, тайминг) радаром и кодом вида DNA-7F3A2C, с ближайшей ДНК среди кандидатов. Liquidity Trap Detector складывает тонкий объём, широкий спред, уже выросшую цену и перегретый фандинг в риск «выйти не дадут». Unlock Pressure — давление будущего предложения по FDV и известным разлокам. Squeeze Fuel — отрицательный фандинг, открытый интерес и цена у базы. Whale Persistence — устойчивость покупателя по потоку, дням доминирования, мелкому чеку и CVD. Data Quality Score честно снижает доверие при прокси-потоке и тонких данных и показывает edge с поправкой. Narrative Rotation на главной показывает, в какой тир капитал идёт раньше рынка. Все механизмы считаются из снимка скана и работают без live API.</p>
-        <p><b>Комбо-гейт.</b> На истории работал не отдельный индикатор, а связка: поток покупок taker-buy 14д от 52% + пробуждение объёма ×1,05–2,5 + плоская цена |7д| ниже 12%. Отдельные persist, сжатие и низко в диапазоне были слабыми или вредными как триггеры и понижены до контекста.</p>
-        <p><b>Лестница состояний (Центр решений).</b> ЗОНА ВХОДА — все условия сразу: edge 55+, ранняя оценка 72+, комбо-гейт целиком, нет вето, guard без красных ловушек и максимум 1 слабая, Unlock Pressure ниже 70, Liquidity Trap ниже 50, рост за 7 дней ниже +15%. ГОТОВИТЬСЯ — edge 42+, ранняя 65+, ловушек максимум 1, Unlock Pressure ниже 70, Liquidity Trap ниже 50 и комбо, либо edge 50+ без комбо с явной пометкой «без комбо, слабее». СЛЕДИТЬ — ранняя 62+ или edge 35+, если не выше. НЕ ВХОДИТЬ — вето или ловушек guard 3+. УЖЕ ПОШЛА — рост за 7 дней 15%+. Остальное — НЕТ СИГНАЛА. Триггер входа — дневное закрытие выше верхней трети базы снимка, инвалидация — закрытие ниже её минимума; размер риска считается от расстояния до инвалидации и потолка по выходу (10% дневного оборота). Направление — уклон по потоку, силе к BTC и CVD, а не приказ.</p>
+        <p><b>Комбо-гейт и качество комбо.</b> На истории работал не отдельный индикатор, а связка: поток покупок taker-buy 14д от 52% + пробуждение объёма ×1,05–2,5 + плоская цена |7д| ниже 12%. Отдельные persist, сжатие и низко в диапазоне были слабыми или вредными как триггеры и понижены до контекста. Качество комбо считается по запасу каждого компонента: сильный компонент — поток 54,5%+, объём ×1,3–2,0, цена |7д| до 6%; пограничный проходит порог впритык. Комбо сильное — 5–6 из 6, слабое — 4 и ниже при формально пройденном гейте; слабое комбо в падающем режиме помечается как возможное ложное, потому что именно там бэктест показал ложные сигналы. Качество не меняет состояние лестницы, а честно показывает запас.</p>
+        <p><b>Режимный фильтр порогов (бэктест 10–90 дней).</b> Система сильна в нейтральном и растущем режиме и слаба в падающем: 60 и 10 дней назад топ кандидатов отставал от BTC. Поэтому пороги зоны входа и размер риска зависят от режима по BTC за 30 дней, Fear &amp; Greed — подтверждение. Падающий режим (BTC 30д ниже −15%): зона входа edge 60+ и ранняя 75+, риск 0,5–1% на идею, вдвое меньше нейтрального, подпись «режим против, пороги ужесточены». Нейтральный: edge 55+ и ранняя 72+, риск 1–2%. Растущий (BTC 30д выше +5%): edge 52+ и ранняя 70+, риск до 2%. Вердикт, состояния, горизонты свинга и позиции и план входа считаются по действующим порогам, и они видны на первом экране.</p>
+        <p><b>Событийный радар и причина события.</b> Бэктест показал: событийные пампы система накопления пропускает, потому что ранняя оценка специально штрафует уже выросшие монеты. Отдельный блок глубже первого экрана показывает три типа событий: памп (взрыв объёма ×2,5+ и рост 15%+ за 7 дней, статус «событие, уже пошла, не ранний вход»), падение на объёме (×2,5+ и −15% и ниже) и взрыв объёма без цены (×4+ при |7д| ниже 15%). У каждой монеты — вероятная причина по данным снимка: цена и объём вверх (событие/памп), цена вниз на объёме (капитуляция или реакция на новость), объём без цены (накопление или раздача по потоку), плюс модификаторы — известный разлок или FDV-риск, перегретый фандинг, тонкий стакан. Причина честно помечена как вывод из рыночных данных, а не новость: листинги и новости снимок не видит и не выдумывает, для входа нужна проверка второго слоя. Это не кандидаты на покупку.</p>
+        <p><b>Лестница состояний (Центр решений).</b> ЗОНА ВХОДА — все условия сразу по действующим порогам режима: edge и ранняя оценка не ниже планки режима (падающий 60/75, нейтральный 55/72, растущий 52/70), комбо-гейт целиком, нет вето, guard без красных ловушек и максимум 1 слабая, Unlock Pressure ниже 70, Liquidity Trap ниже 50, рост за 7 дней ниже +15%. ГОТОВИТЬСЯ — edge 42+, ранняя 65+, ловушек максимум 1, Unlock Pressure ниже 70, Liquidity Trap ниже 50 и комбо, либо edge 50+ без комбо с явной пометкой «без комбо, слабее». СЛЕДИТЬ — ранняя 62+ или edge 35+, если не выше. НЕ ВХОДИТЬ — вето или ловушек guard 3+. УЖЕ ПОШЛА — рост за 7 дней 15%+. Остальное — НЕТ СИГНАЛА. Триггер входа — дневное закрытие выше верхней трети базы снимка, инвалидация — закрытие ниже её минимума; размер риска считается от расстояния до инвалидации и потолка по выходу (10% дневного оборота). Направление — уклон по потоку, силе к BTC и CVD, а не приказ.</p>
         <p><b>Журнал по горизонтам и главный алерт.</b> Скальп (минуты–часы), внутри дня (часы), свинг (дни) и позиция (недели) оцениваются отдельно: у каждого свой сигнал, срок оценки, временной стоп и сравнение с BTC и наличными. Статистика одного горизонта не смешивается с другим; пока сигналы не созрели, процент попаданий не показывается. Главный алерт — смена состояния лестницы: push на переход в ГОТОВИТЬСЯ и ЗОНУ ВХОДА, инвалидацию и вето, а не на колебание оценки внутри состояния.</p>
         <p><b>Вето второго слоя.</b> Жёсткое вето — известный разлок в ближайшие 30 дней, ручное вето аудита снимка и самые тяжёлые предупреждения (микро-капитализация, накрутка, пустой стакан). FDV заметно выше капитализации, экстремальный taker-buy при падающей цене и падающий нож — оговорки качества и ловушки guard: они блокируют зону и «готовиться» через Unlock Pressure и счёт ловушек, но не превращаются в автоматическое вето.</p>
       </div>
@@ -1469,7 +1506,8 @@ function edgeScore(c){
   const liq=exitLiquidity(c);
   const vetoF=hasVeto(c)?0.25:1;
   const v=c.ea*qf*liq.f*vetoF;
-  const label=v>=55?"edge зоны входа":v>=42?"edge готовности"
+  const rt=regimeThresholds();
+  const label=v>=rt.edgeZone?"edge зоны входа ("+rt.edgeZone+"+)":v>=42?"edge готовности"
     :v>=35?"edge наблюдения":"edge нет";
   return {v,qf,grade:q.grade,status:q.status,liq,vetoF,label};
 }
@@ -1477,6 +1515,48 @@ function edgeBadge(c){
   const e=edgeScore(c);
   return '<span class="badge edgeB" title="Edge Score: ранняя x качество x ликвидность выхода x вето">edge '
     +e.v.toFixed(1).replace(".",decSep())+'</span>';
+}
+/* --- Режимный фильтр порогов (бэктест 10–90 дней): система сильна
+   в нейтральном/растущем режиме и слаба в падающем (60 и 10 дней назад
+   топ кандидатов хуже BTC), поэтому пороги зоны входа и размер риска
+   зависят от режима по BTC 30д; Fear & Greed — подтверждение режима.
+   Падающий BTC 30д ниже -15%: зона edge 60+ / ранняя 75+, риск 0,5–1%
+   (вдвое меньше нейтрального). Нейтральный: 55+ / 72+, риск 1–2%.
+   Растущий BTC 30д выше +5%: 52+ / 70+, риск до 2%.
+   Пороги «готовиться» (42/65) и комбо-гейт не меняются: меняется
+   именно планка зоны входа и размер, а не лестница целиком. --- */
+function regimeThresholds(){
+  const btc=byBase["BTC"], fg=parseInt(META.fg.value,10);
+  const btc30=btc?btc.r30:0;
+  const fgLabel=fg<=24?"крайний страх":fg<=44?"страх":fg<=55?"нейтрально"
+    :fg<=74?"жадность":"крайняя жадность";
+  if(btc30<-15) return {kind:"falling",label:"Падающий режим",btc30,fg,fgLabel,
+    edgeZone:60,eaZone:75,riskLabel:"0,5–1%",riskMax:1,riskDefault:0.5,
+    note:"режим против, пороги ужесточены",
+    why:"BTC "+fmtPct(btc30)+" за 30д (ниже −15%) и Fear & Greed "+fg+" ("+fgLabel
+      +"): на бэктесте в падающем рынке топ кандидатов отставал от BTC, поэтому зона входа "
+      +"только при edge 60+ и ранней 75+, а размер риска вдвое меньше нейтрального — 0,5–1% на идею."};
+  if(btc30>5) return {kind:"rising",label:"Растущий режим",btc30,fg,fgLabel,
+    edgeZone:52,eaZone:70,riskLabel:"до 2%",riskMax:2,riskDefault:1.5,
+    note:"режим за, пороги смягчены",
+    why:"BTC "+fmtPct(btc30)+" за 30д (выше +5%) и Fear & Greed "+fg+" ("+fgLabel
+      +"): в растущем режиме система на бэктесте работала лучше всего, зона входа при edge 52+ "
+      +"и ранней 70+, размер риска до 2% на идею."};
+  return {kind:"neutral",label:"Нейтральный режим",btc30,fg,fgLabel,
+    edgeZone:55,eaZone:72,riskLabel:"1–2%",riskMax:2,riskDefault:1,
+    note:"базовые пороги",
+    why:"BTC "+fmtPct(btc30)+" за 30д (между −15% и +5%) и Fear & Greed "+fg+" ("+fgLabel
+      +"): действуют базовые пороги зоны входа edge 55+ и ранняя 72+, размер риска 1–2% на идею."};
+}
+function regimeStripHTML(){
+  const rt=regimeThresholds();
+  return '<div class="regime-strip '+rt.kind+'">'
+    +'<span class="regime-chip">'+esc(rt.label)+'</span>'
+    +'<span>BTC 30д <b class="num">'+fmtPct(rt.btc30)+'</b> · Fear &amp; Greed <b class="num">'
+    +rt.fg+'</b> ('+esc(rt.fgLabel)+')</span>'
+    +'<span>зона входа сейчас: <b>edge '+rt.edgeZone+'+ и ранняя '+rt.eaZone+'+</b> + комбо целиком</span>'
+    +'<span>размер риска: <b>'+rt.riskLabel+' на идею</b></span>'
+    +'<span><b>'+esc(rt.note)+'</b></span></div>';
 }
 /* --- Комбо-гейт аудита 100 проверок: на истории работал не отдельный
    индикатор, а связка «поток покупок + пробуждение объёма + плоская
@@ -1493,25 +1573,176 @@ function comboOf(c){
   if(!flat) missing.push("цена не плоская: |7д| от 12%");
   return {ok:flow&&vol&&flat,flow,vol,flat,missing};
 }
+/* --- Качество комбо: не только «да/нет», а запас по каждому компоненту.
+   Сильный компонент: поток 54,5%+, объём ×1,3–2,0, цена |7д| до 6%.
+   Пограничный: компонент проходит порог впритык. Комбо сильное —
+   сумма 5–6 из 6, слабое — 4 и ниже при формально пройденном гейте.
+   Слабое комбо в падающем режиме помечается как возможное ложное:
+   именно там бэктест показал ложные сигналы комбо. Состояние
+   лестницы качество не меняет — это честная пометка, а не новый гейт. --- */
+function comboQuality(c){
+  const k=comboOf(c), rt=regimeThresholds();
+  const borderline=[];
+  const flowPts=c.tb14>=0.545?2:c.tb14>=0.52?1:0;
+  if(flowPts===1) borderline.push("поток "+(c.tb14*100).toFixed(1).replace(".",decSep())
+    +"% едва выше порога 52%");
+  const volPts=(c.vol>=1.3&&c.vol<=2.0)?2:(c.vol>=1.05&&c.vol<=2.5)?1:0;
+  if(volPts===1) borderline.push(c.vol<1.3
+    ?"объём ×"+c.vol.toFixed(2).replace(".",decSep())+" едва проснулся (порог ×1,05)"
+    :"объём ×"+c.vol.toFixed(2).replace(".",decSep())+" ближе к взрыву, чем к тихой нарезке");
+  const flatPts=Math.abs(c.r7)<=6?2:Math.abs(c.r7)<12?1:0;
+  if(flatPts===1) borderline.push("цена уже сдвинулась "+fmtPct(c.r7)
+    +" за 7д при пределе 12% — плоскость пограничная");
+  const score=flowPts+volPts+flatPts;
+  const strong=k.ok&&score>=5, weak=k.ok&&score<=4;
+  const falseRisk=weak&&rt.kind==="falling";
+  const label=!k.ok?"комбо нет":falseRisk?"возможное ложное комбо"
+    :strong?"комбо сильное":"комбо слабое (пограничное)";
+  return {ok:k.ok,strong,weak,falseRisk,score,borderline,label,regime:rt};
+}
 function comboText(c){
-  const k=comboOf(c);
-  return "Комбо: "+(k.ok?"да":"нет")
+  const k=comboOf(c), q=comboQuality(c);
+  return "Комбо: "+(k.ok?"да, "+q.label.replace("комбо ","")+" ("+q.score+"/6)":"нет")
     +" · поток taker-buy 14д "+(c.tb14*100).toFixed(1).replace(".",decSep())+"% (нужно 52%+)"
     +" · объём ×"+c.vol.toFixed(2).replace(".",decSep())+" (нужно ×1,05–2,5)"
     +" · 7д "+fmtPct(c.r7)+" (нужно |7д| ниже 12%)"
-    +(k.ok?"":". Не хватает: "+k.missing.join("; ")+".");
+    +(k.ok?(q.borderline.length?". Погранично: "+q.borderline.join("; ")+".":"")
+        +(q.falseRisk?" Падающий режим: слабое комбо здесь на бэктесте часто было ложным —"
+          +" зона входа только по ужесточённым порогам edge 60+ / ранняя 75+.":"")
+      :". Не хватает: "+k.missing.join("; ")+".");
 }
 function comboLineHTML(c,st){
-  const k=comboOf(c);
+  const k=comboOf(c), q=comboQuality(c);
   const weak=st&&st.idx===2&&!k.ok;
-  return '<div class="combo-line '+(k.ok?"yes":"no")+'">'
-    +'<span class="combo-verdict">Комбо: '+(k.ok?"да":"нет")+'</span>'
+  return '<div class="combo-line '+(k.ok?(q.weak?"yes weakq":"yes"):"no")+'">'
+    +'<span class="combo-verdict">Комбо: '+(k.ok?"да · "+esc(q.label.replace("комбо ",""))
+      +" ("+q.score+"/6)":"нет")+'</span>'
     +'<span class="num">поток <b>'+(c.tb14*100).toFixed(1).replace(".",decSep())+'%</b> / 52%+</span>'
     +'<span class="num">объём <b>×'+c.vol.toFixed(2).replace(".",decSep())+'</b> / ×1,05–2,5</span>'
     +'<span class="num">7д <b>'+fmtPct(c.r7)+'</b> / |7д| ниже 12%</span>'
     +(weak?'<span class="combo-weak">без комбо, слабее — «готовиться» только по edge 50+</span>'
-      :k.ok?"":'<span>не хватает: '+esc(k.missing.join("; "))+'</span>')
+      :k.ok?(q.falseRisk?'<span class="combo-false">падающий режим: слабое комбо здесь часто ложное (бэктест) — '
+            +'не путать с подтверждённым накоплением</span>'
+            +(q.borderline.length?'<span class="combo-borderline">погранично: '
+              +esc(q.borderline.join("; "))+'</span>':"")
+          :q.borderline.length?'<span class="combo-borderline">погранично: '
+            +esc(q.borderline.join("; "))+'</span>':"")
+      :'<span>не хватает: '+esc(k.missing.join("; "))+'</span>')
     +'</div>';
+}
+/* --- Событийный радар (бэктест: система пропускает событийные пампы,
+   потому что ранняя оценка специально штрафует уже выросшие монеты).
+   Отдельный блок глубже первого экрана. Три типа события по снимку:
+   памп — взрыв объёма (×2,5+, выше потолка комбо) и рост 15%+ за 7д,
+   статус «событие, уже пошла, не ранний вход»; падение на объёме —
+   объём ×2,5+ и −15% и ниже за 7д; взрыв объёма без цены — объём ×4+
+   при |7д| ниже 15%. У каждой монеты — вероятная причина ПО ДАННЫМ
+   СНИМКА (объём, цена, поток, фандинг, FDV, стакан), а не новость:
+   листинги и новости снимок не видит и не выдумывает. Для входа
+   нужна проверка второго слоя. Сортировка — сила события. --- */
+function eventKind(c){
+  if(c.vol>=2.5&&c.r7>=15) return "pump";
+  if(c.vol>=2.5&&c.r7<=-15) return "dump";
+  if(c.vol>=4&&Math.abs(c.r7)<15) return "volOnly";
+  return null;
+}
+function eventCause(c){
+  const kind=eventKind(c), tb=(c.tb14*100).toFixed(1).replace(".",decSep());
+  let status,cause;
+  if(kind==="pump"){
+    status="событие · уже пошла · не ранний вход";
+    cause="цена и объём вверх ("+fmtPct(c.r7)+" за 7д, объём ×"
+      +c.vol.toFixed(2).replace(".",decSep())+") — событие/памп, уже пошла"
+      +(c.tb14>=0.52?"; поток покупок подтверждает движение (taker-buy "+tb+"%)"
+        :c.tb14<0.48?"; поток рост не подтверждает (taker-buy "+tb+"%) — возможна раздача в движение"
+        :"; поток нейтральный (taker-buy "+tb+"%)");
+  } else if(kind==="dump"){
+    status="событие вниз · не ранний вход";
+    cause="цена вниз на объёме ("+fmtPct(c.r7)+" за 7д, объём ×"
+      +c.vol.toFixed(2).replace(".",decSep())+") — похоже на капитуляцию или реакцию на новость; "
+      +"саму новость снимок не видит"
+      +(c.tb14<0.48?"; продавцы агрессивны (taker-buy "+tb+"%)"
+        :c.tb14>=0.52?"; покупатели выкупают падение (taker-buy "+tb+"%), но базы ещё нет"
+        :"; поток нейтральный (taker-buy "+tb+"%)");
+  } else {
+    status="взрыв объёма без цены · проверить второй слой";
+    cause="взрыв объёма без цены (объём ×"+c.vol.toFixed(2).replace(".",decSep())
+      +", 7д "+fmtPct(c.r7)+") — "
+      +(c.tb14>=0.52?"поток покупок "+tb+"%: похоже на накопление/абсорбцию предложения"
+        :c.tb14<=0.48?"поток покупок слабый ("+tb+"%): похоже на раздачу или продажи в объём"
+        :"поток нейтральный ("+tb+"%): накопление или раздача — снимок ответа не даёт");
+  }
+  const mods=[];
+  if(unlockVeto(c)) mods.push("известный разлок "+KNOWN_UNLOCKS[c.b].label
+    +" ("+KNOWN_UNLOCKS[c.b].detail+") — давление предложения");
+  else if(c.fdvr!=null&&c.fdvr>=3) mods.push("FDV/капитализация ×"
+    +c.fdvr.toFixed(2).replace(".",decSep())
+    +" — риск разлоков и будущего предложения (полного календаря в снимке нет)");
+  if(c.fund!=null&&c.fund>=0.00025) mods.push("фандинг перегрет ("+fmtFund(c.fund)
+    +") — лонги платят дорого, риск каскада вниз");
+  else if(c.fund!=null&&c.fund<=-0.0005) mods.push("фандинг сильно отрицательный ("
+    +fmtFund(c.fund)+") — шорты платят дорого, топливо сквиза, а не подтверждение входа");
+  if(c.qv<150000||(c.spr!=null&&c.spr>0.25)) mods.push("тонкий стакан: оборот спота "
+    +fmtMoney(c.qv)+" за 24ч, спред "+(c.spr==null?"—":c.spr.toFixed(2).replace(".",decSep())
+    +"%")+" — такое движение дешевле сделать и дороже из него выйти");
+  if(mods.length) cause+="; "+mods.join("; ");
+  return {kind,status,cause:cause+"."};
+}
+function eventRadarList(kind){
+  return COINS.filter(c=>eventKind(c)===kind)
+    .map(c=>({c,score:Math.log2(c.vol)*(kind==="volOnly"?30:Math.min(Math.abs(c.r7),150))}))
+    .sort((a,b)=>b.score-a.score);
+}
+function eventRowHTML(c){
+  const ev=eventCause(c);
+  const note=ev.kind==="pump"
+    ?(c.c24<=-10?"За 24ч уже резкий откат "+fmtPct(c.c24,2)+" — событие разворачивается, догонять и ловить нож нельзя."
+      :c.c24>=10?"Движение ещё идёт за 24ч ("+fmtPct(c.c24,2)+"), но ранний вход упущен: это погоня, а не накопление."
+      :"Цена уже ушла, базы раннего входа нет. Смотреть только как событие рынка: остывание и новая база — на следующих сканах.")
+    :ev.kind==="dump"
+    ?"Падение на объёме — не «дешёвый вход»: сначала база и остановка продаж на следующих сканах, а не ловля ножа."
+    :"Объём взорвался раньше цены — это повод для проверки второго слоя (поток, разлоки, стакан), а не вход по одному объёму.";
+  return '<button class="event-row" data-open="'+esc(c.b)+'">'
+    +'<span class="event-head"><span class="sym">'+esc(c.b)+'</span>'
+    +'<span class="event-status">'+esc(ev.status)+'</span>'
+    +'<span class="badge tier'+c.t+'">тир '+c.t+'</span></span>'
+    +'<span class="event-nums num"><span>объём <b>×'+c.vol.toFixed(2).replace(".",decSep())+'</b></span>'
+    +'<span>7д <b class="'+pctCls(c.r7)+'">'+fmtPct(c.r7)+'</b></span>'
+    +'<span>24ч <b class="'+pctCls(c.c24)+'">'+fmtPct(c.c24,2)+'</b></span>'
+    +'<span>цена <b data-px-for="'+esc(c.b)+'">'+fmtPx(liveOf(c)?liveOf(c).px:c.px)+'</b></span>'
+    +'<span>оборот 24ч <b>'+fmtMoney(c.qv)+'</b></span>'
+    +'<span>taker-buy 14д <b>'+(c.tb14*100).toFixed(1).replace(".",decSep())+'%</b></span>'
+    +'<span>фандинг <b>'+fmtFund(c.fund)+'</b></span></span>'
+    +'<span class="event-cause"><b>Вероятная причина по данным снимка:</b> '+esc(ev.cause)+'</span>'
+    +'<span class="event-note">'+esc(note)+'</span></button>';
+}
+function renderEventRadar(){
+  const el=$("eventRadar"); if(!el) return;
+  const pumps=eventRadarList("pump"), dumps=eventRadarList("dump"),
+        volOnly=eventRadarList("volOnly");
+  const section=(title,list,n)=>list.length
+    ?'<h3 class="event-subhead">'+title+'</h3><div class="event-list">'
+      +list.slice(0,n).map(x=>eventRowHTML(x.c)).join("")+'</div>' : "";
+  el.innerHTML='<p class="mut" style="font-size:13.5px;line-height:1.55;margin:0">'
+    +'События, которые система накопления пропускает по природе метода: ранняя оценка штрафует '
+    +'уже выросшие монеты, а пампы из событий не видны в тихой базе. Радар показывает их отдельно, '
+    +'чтобы не пропускать движение другого типа и не путать его с ранним входом. В снимке: пампов '
+    +'<b style="color:var(--text)">'+pumps.length+'</b>, падений на объёме '
+    +'<b style="color:var(--text)">'+dumps.length+'</b>, взрывов объёма без цены '
+    +'<b style="color:var(--text)">'+volOnly.length+'</b> из '+COINS.length+' монет.</p>'
+    +(pumps.length?'<div class="event-list" style="margin-top:11px">'
+        +pumps.slice(0,6).map(x=>eventRowHTML(x.c)).join("")+'</div>'
+      :'<p class="mut" style="font-size:13.5px;margin:10px 0 0">Пампов со взрывом объёма в этом снимке нет.</p>')
+    +section("Объём без цены и падение на объёме",volOnly.concat(dumps)
+        .sort((a,b)=>b.score-a.score),4)
+    +'<p class="context-note">Критерии: памп и падение — объём 14д ×2,5+ и движение 7д от 15% '
+    +'в соответствующую сторону; объём без цены — объём ×4+ при |7д| ниже 15%. Сортировка по силе '
+    +'события. <b style="color:var(--text)">Причина у каждой монеты — вероятная и только по рыночным '
+    +'данным снимка</b> (объём, цена, поток, фандинг, FDV, стакан), а не новость: листинги и новости '
+    +'снимок не видит и не выдумывает. Это не кандидаты на покупку: для входа нужна проверка второго '
+    +'слоя — разлоки, поток других бирж, стакан и база на следующих сканах. Ранний вход ищет Центр '
+    +'решений выше — по комбо и действующим порогам режима.</p>';
+  bindRows(el);
 }
 /* --- цена выхода: модельная оценка по обороту и спреду снимка.
    Проскальзывание = полспреда + 8% x sqrt(доля дневного оборота);
@@ -1664,7 +1895,7 @@ function falseSignalGuard(c){
    ФИРМЕННЫЕ МЕХАНИЗМЫ: уникальные индексы поверх снимка скана.
    Каждый — одна строка объяснения и честные факторы из полей снимка.
    ================================================================ */
-const APP_VERSION="3.4.0";
+const APP_VERSION="3.5.0";
 const clamp100=v=>Math.max(0,Math.min(100,v));
 const scale100=(v,lo,hi)=>clamp100((v-lo)/(hi-lo)*100);
 /* 1. Signal DNA: отпечаток сигнала — поток, база, CVD, сила к BTC,
@@ -1913,7 +2144,12 @@ function pxNowOf(c){ const l=liveOf(c); return l?l.px:c.px; }
 function distPct(c,px){ return (px/pxNowOf(c)-1)*100; }
 function fmtDist(c,px){ return fmtPct(distPct(c,px)); }
 function horizonPlan(c,horizon){
-  const st=decState(c), px=pxNowOf(c), live=!!liveOf(c);
+  const st=decState(c), px=pxNowOf(c), live=!!liveOf(c), rt=regimeThresholds();
+  const regimeRisk=thin=>thin
+    ?"≤"+decNum(rt.riskMax/2,2)+"% депозита — выход тонкий, нижняя граница режима ("
+      +rt.label.toLowerCase()+", диапазон "+rt.riskLabel+")"
+    :rt.riskLabel+" депозита на идею ("+rt.label.toLowerCase()
+      +(rt.kind==="falling"?", вдвое меньше нейтрального":"")+")";
   const range=Math.max(c.hi-c.lo,0), trig=c.lo+(2/3)*range,
         mid=c.lo+0.5*range, pull=c.lo+0.45*range;
   const dir=decDirection(c,st);
@@ -1960,15 +2196,18 @@ function horizonPlan(c,horizon){
       triggerText:st.idx===2?"откат в базу или дневное закрытие выше верхней трети":"дневное закрытие выше верхней трети базы",
       triggerPx,invalidPx:invalid,targetPx:target,
       timeStop:"2–4 недели без подтверждения или событие разлока раньше срока",
-      risk:st.e.liq.thin?"≤0,25% депозита — выход тонкий, транши мельче":"≤0,50% депозита, вход частями",
+      risk:regimeRisk(st.e.liq.thin)+", вход частями",
       note:"Позиция — недели: решают база, поток и разлоки, а не шум внутри дня. Цель — максимум базы плюс её ширина; это ориентир, а не обещание."});
   }
-  /* swing — базовый горизонт Центра решений, пороги 55/72 и 42/65 */
+  /* swing — базовый горизонт Центра решений; пороги зоны — по режиму
+     (падающий 60/75, нейтральный 55/72, растущий 52/70), готовиться 42/65 */
   let state=st.label,when,cls;
   if(st.idx===3){ cls="now";
-    when="Сейчас частями — зона входа: edge "+decNum(st.e.v)+", ранняя "+decNum(c.ea)+", комбо да; усиление после закрытия выше "+fmtPx(trig)+" ("+fmtDist(c,trig)+")"; }
+    when="Сейчас частями — зона входа по порогам режима (edge "+rt.edgeZone+"+, ранняя "
+      +rt.eaZone+"+): edge "+decNum(st.e.v)+", ранняя "+decNum(c.ea)+", комбо да; усиление после закрытия выше "
+      +fmtPx(trig)+" ("+fmtDist(c,trig)+")"; }
   else if(st.idx===2){ cls="wait";
-    when="Ждать триггер "+fmtPx(trig)+" ("+fmtDist(c,trig)+"), раннюю оценку 72+ и edge 55+"
+    when="Ждать триггер "+fmtPx(trig)+" ("+fmtDist(c,trig)+"), раннюю оценку "+rt.eaZone+"+ и edge "+rt.edgeZone+"+ (пороги режима: "+rt.label.toLowerCase()+")"
       +(st.combo.ok?" — комбо уже есть":" — без комбо, слабее: до зоны нужно ещё комбо целиком")
       +" — сейчас входа нет"; }
   else if(st.idx===1){ cls="wait";
@@ -1982,7 +2221,7 @@ function horizonPlan(c,horizon){
     triggerText:"дневное закрытие выше верхней трети базы",
     triggerPx:trig,invalidPx:c.lo,targetPx:c.hi,
     timeStop:"7 дней без подтверждения триггера — идея пересматривается на новом скане",
-    risk:st.e.liq.thin?"≤0,25% депозита — выход тонкий":"≤0,50% депозита",
+    risk:regimeRisk(st.e.liq.thin),
     note:"Свинг — дни: главный фильтр проекта. Нет зелёной зоны входа — нет покупки, даже если скальп внутри дня выглядит живо."});
 }
 function scalpPlan(c,base){
@@ -2165,7 +2404,11 @@ function decisionHTML(c){
   +(e.vetoF<1?'<b style="color:var(--red)">вето есть (×0,25)</b>':'<b>вето нет (×1)</b>')
   +'. Высокая ранняя оценка при тонком выходе и вето edge не даёт — выйти из такой идеи дороже, чем войти.</div>'
   +'</div>'+comboLineHTML(c,decState(c))
-  +'<p class="context-note">Комбо-гейт: зона входа требует комбо целиком; «готовиться» — комбо либо edge 50+ с пометкой «без комбо, слабее».</p></div>'
+  +'<p class="context-note">Комбо-гейт: зона входа требует комбо целиком и действующие пороги режима '
+  +'(сейчас '+esc(regimeThresholds().label.toLowerCase())+': edge '+regimeThresholds().edgeZone
+  +'+, ранняя '+regimeThresholds().eaZone+'+); «готовиться» — комбо либо edge 50+ с пометкой '
+  +'«без комбо, слабее». Качество комбо — запас по потоку, объёму и плоскости цены (сильное 5–6/6, '
+  +'слабое 4/6 и ниже); слабое комбо в падающем режиме помечается как возможное ложное.</p></div>'
   +'<div class="decision-grid" style="margin-top:10px">'
   +'<div class="card"><h4>Confluence · '+conf.plus+' за · '+conf.minus+' против <span class="mut" style="font-weight:600">из '+conf.items.length+' независимых</span></h4>'
   +conf.items.map(i=>sigRowHTML(i.name,i.state,i.text)).join("")
@@ -2176,7 +2419,8 @@ function decisionHTML(c){
     :"Независимых подтверждений мало: оценка держится на немногих признаках.")
   +'</p></div>'
   +'<div class="card"><h4>Regime Fit <span class="badge '+fit.cls+'">'+fit.label+'</span></h4>'
-  +'<p class="mut" style="font-size:12.5px;margin:0 0 7px">Режим: '+esc(r.label)
+  +regimeStripHTML()
+  +'<p class="mut" style="font-size:12.5px;margin:9px 0 7px">Режим: '+esc(r.label)
   +' · Fear &amp; Greed '+r.fg+' · BTC '+fmtPct(r.btc7)+' за 7д, '+fmtPct(r.btc30)
   +' за 30д · ширина рынка '+r.breadth+'% монет в плюсе за 7д.</p>'
   +fit.reasons.map(x=>sigRowHTML("",x.p>0?1:x.p<0?-1:0,x.t).replace('<span class="nm"></span> ',"")).join("")
@@ -2388,10 +2632,13 @@ function verdict(c){
   const dst=decState(c);
   if (dst.idx===5) return "<b>Уже пошла.</b> "+fmtPct(c.r7)+" за 7 дней — порог «уже пошла» от +15%: это не ранний вход, а погоня за движением. Скрытое накопление ищут до такого роста, а не после.";
   if (dst.idx===4) return "<b>Не входить.</b> "+(veto?esc(vetoText(c)):"ловушек guard 3 и больше")+". Состояние Центра решений — «не входить», даже если ранняя оценка "+c.ea.toFixed(1).replace(".",decSep())+" выглядит заметной.";
-  if (dst.idx===3) return "<b>Зона входа.</b> Edge 55+, ранняя 72+ и комбо-гейт пройдены, вето и серьёзных ловушек нет. Дальше — план частями, инвалидация и проверка новостей.";
+  const rt=regimeThresholds();
+  if (dst.idx===3) return "<b>Зона входа.</b> Edge "+rt.edgeZone+"+, ранняя "+rt.eaZone
+    +"+ (пороги режима: "+rt.label.toLowerCase()+") и комбо-гейт пройдены, вето и серьёзных ловушек нет. Дальше — план частями, инвалидация и проверка новостей.";
   if (dst.idx===2) return "<b>Готовиться, но входа пока нет.</b> "
-    +(dst.combo.ok?"Комбо есть; до зоны не хватает ранней оценки 72+ и/или edge 55+ полностью. "
-      :"Без комбо, слабее: «готовиться» только по edge 50+, до зоны нужны комбо, ранняя 72+ и edge 55+. ")
+    +(dst.combo.ok?"Комбо есть ("+comboQuality(c).label+"); до зоны по порогам режима не хватает ранней оценки "
+        +rt.eaZone+"+ и/или edge "+rt.edgeZone+"+ полностью. "
+      :"Без комбо, слабее: «готовиться» только по edge 50+, до зоны нужны комбо, ранняя "+rt.eaZone+"+ и edge "+rt.edgeZone+"+. ")
     +"Покупать заранее нельзя — ждать смену состояния в зону входа.";
   if (c.ea>=62 && !veto) return "<b>Кандидат на наблюдение.</b> Ранняя оценка заметная, но состояние Центра решений — «"+dst.label.toLowerCase()+"»: edge, ликвидность выхода или ловушки не дают входа сейчас.";
   if (veto && c.ea>=55) return "<b>Оценка заметная, но есть вето.</b> "+esc(vetoText(c))+". Пока вето не снято проверкой, сигнал нельзя считать чистым.";
@@ -2880,7 +3127,9 @@ function renderJournalHorizons(){
           +" · слабый сигнал "+(j.classes["слабый сигнал"]||0)
           +" · нет сигнала "+(j.classes["нет сигнала"]||0))
         +kv("Созревших сигналов","0: горизонты 7/14/30 дней ещё не прошли, цен созревания в снимке нет")
-        +kv("Что считается сигналом","смена состояния в ГОТОВИТЬСЯ и ЗОНУ ВХОДА с комбо-гейтом; зона — edge 55+, ранняя 72+, комбо целиком")
+        +kv("Что считается сигналом","смена состояния в ГОТОВИТЬСЯ и ЗОНУ ВХОДА с комбо-гейтом; зона — по порогам режима (сейчас "
+          +regimeThresholds().label.toLowerCase()+": edge "+regimeThresholds().edgeZone+"+, ранняя "
+          +regimeThresholds().eaZone+"+), комбо целиком; падающий режим 60/75, нейтральный 55/72, растущий 52/70")
         +kv("Когда оценивается","через 7, 14 и 30 дней от зафиксированного сигнала; временной стоп — 7 дней без подтверждения триггера")
         +kv("С чем сравнивается","с BTC за тот же срок и с наличными; процент попаданий до созревания не показывается")
         +kv("Сейчас по снимку","в зоне входа "+nZone+", готовится "+nPrep+", комбо у "+nCombo+" монет из "+COINS.length)
@@ -3543,7 +3792,10 @@ function renderHomeExtras(){
   const fg=parseInt(META.fg.value,10);
   $("digestHint").textContent="снимок скана "+scanDateStr()
     +(lastLiveTs?" · live обновлено "+liveTimeStr(lastLiveTs):" · live ещё не обновлялся");
-  $("digestRegime").innerHTML="<b>Режим рынка:</b> "+esc(regime.title)+". BTC "
+  const rtD=regimeThresholds();
+  $("digestRegime").innerHTML="<b>Режим рынка:</b> "+esc(regime.title)+" · <b>"
+    +esc(rtD.label)+"</b> ("+esc(rtD.note)+"): зона входа edge "+rtD.edgeZone+"+ / ранняя "
+    +rtD.eaZone+"+, риск "+rtD.riskLabel+" на идею. BTC "
     +fmtPct(btc.r7)+" за 7д, "+fmtPct(btc.r30)+" за 30д · Fear &amp; Greed "+fg
     +" · ранняя 70+ у "+COINS.filter(c=>c.ea>=70).length+" монет из "+COINS.length
     +", чистых качества A — "+COINS.filter(c=>signalQuality(c).grade==="A").length+".";
@@ -3900,7 +4152,7 @@ function renderStateWatch(watched){
           +'<span class="dec-state s'+st.idx+'">'+st.label+(st.comboWeak?" · без комбо, слабее":"")+'</span>'
           +'<span class="meta num">edge <b style="color:var(--text)">'+decNum(st.e.v)+'</b>'
           +' · ранняя <b style="color:var(--text)">'+decNum(c.ea)+'</b>'
-          +' · комбо: <b style="color:var(--text)">'+(st.combo.ok?"да":"нет")+'</b>'
+          +' · комбо: <b style="color:var(--text)">'+(st.combo.ok?"да · "+esc(st.comboQ.label.replace("комбо ","")):"нет")+'</b>'
           +' (поток '+(c.tb14*100).toFixed(1).replace(".",decSep())+'%, объём ×'
           +c.vol.toFixed(2).replace(".",decSep())+', 7д '+fmtPct(c.r7)+')'
           +'<br>триггер '+fmtPx(t.px)+' ('+fmtPct(t.dist)+') · инвалидация '
@@ -4338,6 +4590,7 @@ function whaleFallback(c){
 /* ---------- risk calculator ---------- */
 function renderRiskCalc(c){
   const el=$("riskCalc"); if(!el) return;
+  const rt=regimeThresholds();
   const inv=c.lo*0.99;
   const entry0=liveOf(c)?liveOf(c).px:c.px;
   const q=signalQuality(c), dst=decState(c);
@@ -4351,9 +4604,18 @@ function renderRiskCalc(c){
         +'план ниже — только арифметика риска, а не идея погони.</div>'
       :q.status==="caveat"?'<div class="plan-warn" style="background:var(--amber-dim);border-color:rgba(240,185,11,.45);color:var(--amber-text)">'
         +'<b>С оговорками:</b> '+esc(q.caveats.slice(0,2).join("; "))+' — проверь до входа.</div>':"")
+    +'<div class="plan-warn" style="background:var(--panel2);border-color:var(--border2);color:var(--text-soft)">'
+    +'<b>Размер по режиму:</b> '+esc(rt.label.toLowerCase())+' (BTC 30д '+fmtPct(rt.btc30)
+    +', Fear &amp; Greed '+rt.fg+') — риск <b>'+rt.riskLabel+' на идею</b>'
+    +(rt.kind==="falling"?" (вдвое меньше нейтрального 1–2%: режим против, пороги зоны ужесточены до edge 60+ / ранняя 75+)"
+      :rt.kind==="rising"?" (пороги зоны смягчены до edge 52+ / ранняя 70+)"
+      :" (базовые пороги зоны edge 55+ / ранняя 72+)")
+    +'. По умолчанию поставлено '+String(rt.riskDefault).replace(".",decSep())
+    +'% — можно изменить вручную, но выше потолка режима ('+String(rt.riskMax).replace(".",decSep())
+    +'%) агент не рекомендует.</div>'
     +'<div class="settings" style="margin-top:0">'
     +'<div class="field"><label>Депозит, $</label><input type="number" id="rcDep" value="1000" min="0"></div>'
-    +'<div class="field"><label>Риск на сделку, %</label><input type="number" id="rcRisk" value="1" step="0.1" min="0"></div>'
+    +'<div class="field"><label>Риск на сделку, % (режим: '+rt.riskLabel+')</label><input type="number" id="rcRisk" value="'+rt.riskDefault+'" step="0.1" min="0"></div>'
     +'<div class="field"><label>Вход, транш 1, $'+(liveOf(c)?" (live)":" (снимок)")+'</label><input type="number" id="rcEntry" value="'+entry0+'" step="any"></div>'
     +'<div class="field"><label>Инвалидация, $</label><input type="number" id="rcInv" value="'+inv+'" step="any"></div>'
     +'<div class="field"><label>Плечо, x</label><input type="number" id="rcLev" value="3" step="1" min="1" max="50"></div>'
@@ -4410,13 +4672,18 @@ function renderRiskCalc(c){
       +targets.map(([label,px])=>'<div class="kv"><span class="k">'+label+'</span><span class="v num">'
         +fmtPx(px)+' · '+rOf(px).toFixed(2).replace(".",decSep())+'R · +'
         +fmtMoney(qty*(px-avg))+' до комиссий</span></div>').join("")
+      +(risk>rt.riskMax?'<p class="neg" style="font-size:13px;margin:10px 0 0"><b>Риск выше потолка режима:</b> '
+          +String(risk).replace(".",decSep())+'% при диапазоне '+rt.riskLabel+' ('
+          +esc(rt.label.toLowerCase())+'). Бэктест: в падающем режиме размер режется вдвое, а не наращивается.</p>':"")
       +'<p class="mut" style="font-size:12.5px;margin:10px 0 0">Размер считается от риска и средней входа, а не от желания. '
       +'Дневное закрытие ниже '+fmtPx(invV)+' (минимум базы '+fmtPx(c.lo)+') ломает идею накопления — дальше не усреднять вслепую. '
       +'Цели — уровни диапазона базы, а не обещание, что цена туда дойдёт.</p>';
     planText=c.b+" · план входа частями (качество "+q.grade+" · "+q.statusLabel+")\n"
       +tranches.map(([pct,px],i)=>"Транш "+(i+1)+" "+pct+"%: "+fmtMoney(posUsd*pct/100)+" @ "+fmtPx(px)).join("\n")
       +"\nСредняя "+fmtPx(avg)+" · позиция "+fmtMoney(posUsd)+" · риск "+fmtMoney(riskUsd)
-      +" ("+String(risk).replace(".",decSep())+"% депозита)\nИнвалидация: дневное закрытие ниже "+fmtPx(invV)
+      +" ("+String(risk).replace(".",decSep())+"% депозита; режим: "+rt.label.toLowerCase()
+      +", диапазон риска "+rt.riskLabel+", пороги зоны edge "+rt.edgeZone+"+ / ранняя "+rt.eaZone+"+)"
+      +"\nИнвалидация: дневное закрытие ниже "+fmtPx(invV)
       +"\nЦели по базе: "+targets.map(([l,px])=>l.split("·")[1].trim()+" "+fmtPx(px)
         +" ("+rOf(px).toFixed(2).replace(".",decSep())+"R)").join("; ")
       +"\nСкан "+scanDateStr()+" · оценка не обещает рост";
@@ -4806,6 +5073,22 @@ function renderSettings(){
     +'<div class="kv"><span class="k">Live-цены</span><span class="v">кэш 60 секунд, защита от повторных запросов</span></div>'
     +'<div class="kv"><span class="k">Без сети / live недоступен</span><span class="v">полный офлайн-снимок скана, ошибки API — человеческим языком</span></div>'
     +'<p class="mut" style="font-size:13px;line-height:1.6;margin:11px 0 0">'
+    +'<b style="color:var(--text)">3.5.0 · улучшения по точечному бэктесту 10–90 дней, только польза:</b> '
+    +'режимный фильтр порогов — по BTC 30д и Fear &amp; Greed на первом экране видны текущий режим, '
+    +'действующие пороги зоны входа и размер риска: падающий режим (BTC 30д ниже −15%) — edge 60+ / '
+    +'ранняя 75+, риск 0,5–1% (вдвое меньше), подпись «режим против, пороги ужесточены»; нейтральный — '
+    +'55+ / 72+, риск 1–2%; растущий (BTC 30д выше +5%) — 52+ / 70+, риск до 2%. Вердикт, состояния, '
+    +'горизонты и план входа считаются по действующим порогам; на снимке режим падающий (BTC −33,4% за '
+    +'30д, Fear &amp; Greed 7), вердикт сохранён: сейчас входа нет, JST готовиться. '
+    +'Событийный радар отдельным блоком глубже первого экрана: пампы (взрыв объёма ×2,5+ и рост 15%+ '
+    +'за 7д, статус «событие, уже пошла, не ранний вход»), падение на объёме и взрыв объёма без цены; '
+    +'у каждой монеты вероятная причина по данным снимка (событие/памп, капитуляция или новость, '
+    +'накопление или раздача, разлок/FDV, перегретый фандинг, тонкий стакан) с честной пометкой, что '
+    +'это вывод из рыночных данных, а не новость, и для входа нужна проверка второго слоя. '
+    +'Качество комбо: сильное (5–6/6) или слабое пограничное по запасу потока, объёма и '
+    +'плоскости цены; слабое комбо в падающем режиме помечается как возможное ложное. '
+    +'Размер по режиму в плане входа и горизонтах свинга/позиции, предупреждение при риске выше '
+    +'потолка режима. Комбо-гейт, горизонты и настройки сохранены.<br>'
     +'<b style="color:var(--text)">3.4.0 · апгрейд по глобальному аудиту 100 проверок, только польза:</b> '
     +'комбо-гейт — ЗОНА ВХОДА требует связку «поток taker-buy 14д 52%+ и объём ×1,05–2,5 и плоская цена '
     +'|7д| ниже 12%», ГОТОВИТЬСЯ — комбо либо edge 50+ с пометкой «без комбо, слабее»; в карточках Центра '
@@ -4892,6 +5175,14 @@ function renderSettings(){
 
 
 /* ================================================================
+   v3.5.0: пороги зоны входа и размер риска зависят от режима рынка
+   (бэктест 10–90 дней): падающий BTC 30д ниже -15% — edge 60+ /
+   ранняя 75+, риск 0,5–1%; нейтральный — 55+ / 72+, риск 1–2%;
+   растущий BTC 30д выше +5% — 52+ / 70+, риск до 2%. Fear & Greed —
+   подтверждение режима. Событийный радар глубже первого экрана,
+   качество комбо сильное/слабое, слабое комбо в падающем режиме —
+   возможное ложное. На снимке режим падающий, вердикт сохранён:
+   сейчас входа нет, JST готовиться.
    v3.4.0 «ЦЕНТР РЕШЕНИЙ»: первый экран отвечает на один вопрос —
    что закупать сейчас, когда и в каком направлении, и как не
    пропустить смену состояния. Один вердикт, лестница состояний,
@@ -4914,19 +5205,20 @@ function decNum(v,d){ return v.toFixed(d==null?1:d).replace(".",decSep()); }
 function decState(c){
   const e=edgeScore(c), g=falseSignalGuard(c), q=signalQuality(c);
   const unlock=unlockPressure(c), trap=liquidityTrap(c), combo=comboOf(c);
-  /* готовность к зоне — слабейшее из двух главных порогов; нужна
+  const rt=regimeThresholds(), comboQ=comboQuality(c);
+  /* готовность к зоне — слабейшее из двух главных порогов режима; нужна
      только для сортировки «ближе всех», состояние она не повышает */
-  const readiness=Math.min(e.v/55,c.ea/72);
+  const readiness=Math.min(e.v/rt.edgeZone,c.ea/rt.eaZone);
   let idx;
   if(c.r7>=15) idx=5;
   else if(hasVeto(c)||g.total>=3) idx=4;
-  else if(e.v>=55&&c.ea>=72&&combo.ok&&g.bads===0&&g.warns<=1
+  else if(e.v>=rt.edgeZone&&c.ea>=rt.eaZone&&combo.ok&&g.bads===0&&g.warns<=1
     &&unlock.v<70&&trap.v<50&&c.r7<15) idx=3;
   else if(e.v>=42&&c.ea>=65&&g.total<=1&&unlock.v<70&&trap.v<50
     &&(combo.ok||e.v>=50)) idx=2;
   else if(c.ea>=62||e.v>=35) idx=1;
   else idx=0;
-  return {idx,label:DEC_STEPS[idx],e,g,q,unlock,trap,combo,readiness,
+  return {idx,label:DEC_STEPS[idx],e,g,q,unlock,trap,combo,comboQ,rt,readiness,
     comboWeak:idx===2&&!combo.ok};
 }
 /* триггер подтверждения — дневное закрытие выше верхней трети базы
@@ -4956,7 +5248,8 @@ function decNext(c,st){
   const levels=" Триггер "+fmtPx(t.px)+" ("+fmtPct(t.dist)+" от цены снимка), "
     +"инвалидация — дневное закрытие ниже "+fmtPx(c.lo)
     +" ("+fmtPct((c.lo/c.px-1)*100)+"), временной стоп свинга — 7 дней без подтверждения.";
-  if(st.idx===3) return "уже в зоне входа: edge 55+, ранняя 72+, комбо да, вето и серьёзных ловушек нет."
+  if(st.idx===3) return "уже в зоне входа по порогам режима: edge "+st.rt.edgeZone+"+, ранняя "
+    +st.rt.eaZone+"+, комбо да ("+st.comboQ.label+"), вето и серьёзных ловушек нет."
     +levels+" Подтверждение усиления — закрытие выше триггера.";
   if(st.idx===5) return "цена уже пошла "+fmtPct(c.r7)+" за 7д при пороге +15% — "
     +"ранний вход упущен, догонять нельзя."+levels+" До остывания цены триггер не работает.";
@@ -4967,8 +5260,10 @@ function decNext(c,st){
   }
   if(st.idx===2){
     const gaps=[];
-    if(c.ea<72) gaps.push("ранняя оценка +"+decNum(72-c.ea)+" до 72 (сейчас "+decNum(c.ea)+")");
-    if(st.e.v<54.95) gaps.push("edge +"+decNum(55-st.e.v)+" до 55 (сейчас "+decNum(st.e.v)+")");
+    if(c.ea<st.rt.eaZone) gaps.push("ранняя оценка +"+decNum(st.rt.eaZone-c.ea)+" до "
+      +st.rt.eaZone+" (сейчас "+decNum(c.ea)+", порог режима: "+st.rt.label.toLowerCase()+")");
+    if(st.e.v<st.rt.edgeZone-0.05) gaps.push("edge +"+decNum(st.rt.edgeZone-st.e.v)+" до "
+      +st.rt.edgeZone+" (сейчас "+decNum(st.e.v)+")");
     if(st.g.bads>0||st.g.warns>1) gaps.push("guard без красных и максимум 1 слабая ловушка "
       +"(сейчас красных "+st.g.bads+", слабых "+st.g.warns+": "+decTrapNames(st)+")");
     if(st.unlock.v>=70) gaps.push("Unlock Pressure ниже 70 (сейчас "+st.unlock.v+")");
@@ -4995,7 +5290,9 @@ function decNext(c,st){
 function decRisk(c,st){
   if(st.idx>=4) return "0 — не входить, пока состояние «"+st.label.toLowerCase()+"».";
   const stopDist=(1-c.lo/c.px)*100;
-  const riskPct=st.e.liq.thin?0.25:0.5;
+  /* размер по режиму: падающий 0,5–1%, нейтральный 1–2%, растущий до 2%;
+     по умолчанию нижняя граница, тонкий выход режет ещё вдвое */
+  const riskPct=st.e.liq.thin?st.rt.riskDefault/2:st.rt.riskDefault;
   const posPct=stopDist>0?riskPct/(stopDist/100):0;
   return (st.idx===3?"риск ≤":"после входа в зону риск ≤")+decNum(riskPct,2)
     +"% депозита ⇒ позиция ≈"+decNum(posPct)+"% депозита при инвалидации "
@@ -5012,7 +5309,8 @@ function decLadderHTML(idx){
 }
 function decCardHTML(role,c,st,extraWhy){
   const dir=decDirection(c,st), t=decTrigger(c), inWatch=watch.has(c.b);
-  const edgeTarget=st.idx>=2?"55":"42", eaTarget=st.idx>=2?"72":"65";
+  const edgeTarget=st.idx>=2?String(st.rt.edgeZone):"42",
+        eaTarget=st.idx>=2?String(st.rt.eaZone):"65";
   return '<div class="imp-card dec-card"><div class="imp-role">'+esc(role)+'</div>'
     +'<div class="imp-head"><span class="imp-sym">'+esc(c.b)+'</span>'
     +'<span class="dec-state s'+st.idx+'">'+st.label+(st.comboWeak?" · без комбо, слабее":"")+'</span>'
@@ -5052,7 +5350,7 @@ function renderDecisions(){
     .sort((a,b)=>b.st.e.v-a.st.e.v)[0];
   const trap=[...all].filter(x=>x.c.ea>=62&&x.st.idx>=4)
     .sort((a,b)=>b.c.ea-a.c.ea)[0];
-  const r=marketRegime(), btc=byBase["BTC"], eth=byBase["ETH"];
+  const r=marketRegime(), btc=byBase["BTC"], eth=byBase["ETH"], rt=regimeThresholds();
   const coinBtn=x=>'<button class="link-btn" data-open="'+esc(x.c.b)+'">'+esc(x.c.b)+'</button>';
   let kind,title,dir,reason;
   if(zone.length){
@@ -5061,7 +5359,8 @@ function renderDecisions(){
     const zt=decTrigger(nearest.c);
     reason=zone.map(x=>coinBtn(x)+" (edge "+decNum(x.st.e.v)+", ранняя "+decNum(x.c.ea)
       +", комбо да)").join(" и ")
-      +" прошли все пороги сразу: edge 55+, ранняя 72+, комбо-гейт целиком, без вето, guard без красных "
+      +" прошли все пороги сразу: edge "+rt.edgeZone+"+, ранняя "+rt.eaZone
+      +"+ (пороги режима: "+rt.label.toLowerCase()+"), комбо-гейт целиком, без вето, guard без красных "
       +"ловушек и максимум 1 слабая, Unlock Pressure ниже 70, Liquidity Trap ниже 50, "
       +"рост 7д ниже 15%. Триггер усиления "+fmtPx(zt.px)+" ("+fmtPct(zt.dist)
       +"), инвалидация — закрытие ниже "+fmtPx(nearest.c.lo)
@@ -5075,8 +5374,9 @@ function renderDecisions(){
     title="СЕЙЧАС ВХОДА НЕТ. Ближе всех "+nearest.c.b+" — "+nearest.st.label;
     dir=decDirection(nearest.c,nearest.st);
     const t=decTrigger(nearest.c);
-    reason="Ни одна монета из "+COINS.length+" не прошла пороги зоны входа "
-      +"(edge 55+, ранняя 72+, комбо-гейт целиком, без вето, guard без красных ловушек "
+    reason="Ни одна монета из "+COINS.length+" не прошла действующие пороги зоны входа "
+      +"(edge "+rt.edgeZone+"+, ранняя "+rt.eaZone+"+ — "+rt.label.toLowerCase()
+      +", "+rt.note+"; комбо-гейт целиком, без вето, guard без красных ловушек "
       +"и максимум 1 слабая, Unlock Pressure ниже 70, Liquidity Trap ниже 50, рост 7д ниже 15%). Ближе всех "
       +coinBtn(nearest)+": edge "+decNum(nearest.st.e.v)+", ранняя "+decNum(nearest.c.ea)
       +", состояние «"+nearest.st.label.toLowerCase()
@@ -5089,6 +5389,8 @@ function renderDecisions(){
     +'<div class="dec-title">'+esc(title)+'</div>'
     +'<span class="dec-dir '+dir[2]+'"><span class="arr">'+dir[0]+'</span>'+esc(dir[1])+'</span>'
     +'<p class="dec-reason">'+reason+'</p>'
+    +regimeStripHTML()
+    +'<p class="dec-legend">'+esc(rt.why)+'</p>'
     +'<div class="dec-market">Рынок: <b>'+esc(r.label)+'</b> · BTC <b class="num">'+fmtPx(btc.px)
     +'</b> <span class="num '+pctCls(btc.r7)+'">'+fmtPct(btc.r7)+' за 7д</span>'
     +' · ETH <span class="num '+pctCls(eth.r7)+'">'+fmtPct(eth.r7)+' за 7д</span>'
@@ -5132,9 +5434,14 @@ function renderDecisions(){
     +'<p class="dec-legend">Лестница: НЕТ СИГНАЛА → СЛЕДИТЬ (ранняя 62+ или edge 35+) → '
     +'ГОТОВИТЬСЯ (edge 42+, ранняя 65+, ловушек максимум 1, Unlock Pressure ниже 70, '
     +'Liquidity Trap ниже 50 и комбо, либо edge 50+ без комбо с пометкой «без комбо, слабее») → '
-    +'ЗОНА ВХОДА (edge 55+, ранняя 72+, комбо целиком, без вето, guard без красных '
+    +'ЗОНА ВХОДА по действующим порогам режима (сейчас '+esc(rt.label.toLowerCase())
+    +': edge '+rt.edgeZone+'+, ранняя '+rt.eaZone+'+, комбо целиком, без вето, guard без красных '
     +'ловушек и максимум 1 слабая, Unlock Pressure ниже 70, Liquidity Trap ниже 50, рост 7д ниже 15%). '
-    +'Комбо: поток taker-buy 14д 52%+ и объём ×1,05–2,5 и плоская цена |7д| ниже 12%. '
+    +'Режимный фильтр: падающий BTC 30д ниже −15% — зона 60/75 и риск 0,5–1%; нейтральный — 55/72 '
+    +'и риск 1–2%; растущий BTC 30д выше +5% — 52/70 и риск до 2%. '
+    +'Комбо: поток taker-buy 14д 52%+ и объём ×1,05–2,5 и плоская цена |7д| ниже 12%; качество комбо — '
+    +'сильное при запасе по компонентам (5–6/6), слабое пограничное (4/6 и ниже), слабое в падающем '
+    +'режиме помечается как возможное ложное. '
     +'НЕ ВХОДИТЬ — вето или ловушек 3+; УЖЕ ПОШЛА — рост 7д 15%+. Чистые A/B — качество A/B '
     +'(ранняя 62+, вето у A/B нет по определению качества). На каждой карточке: цена триггера '
     +'и расстояние до него в %, инвалидация и временной стоп выбранного горизонта.</p>';
@@ -5186,6 +5493,7 @@ function renderDecisions(){
     toast("Слежение за состоянием включено: "+followSyms.join(", "));
     goto("my");
   });
+  renderEventRadar();
 }
 /* «Ещё»: рынок и дайджест живут в свёрнутом блоке первого экрана */
 document.querySelectorAll("[data-more]").forEach(b=>b.addEventListener("click",()=>{
