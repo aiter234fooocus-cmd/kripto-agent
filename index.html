@@ -393,6 +393,8 @@ h3.block{font-size:15px;margin:20px 0 9px;font-weight:750}
 /* ---------- compare ---------- */
 .cmp-bar{position:fixed;left:12px;right:12px;z-index:55;background:var(--panel3);border:1px solid var(--border2);border-radius:14px;padding:10px 12px;display:none;align-items:center;gap:10px;box-shadow:0 12px 34px rgba(0,0,0,.5);bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 10px)}
 .cmp-bar.show{display:flex}
+@media(max-width:560px){.cmp-bar{flex-wrap:wrap}.cmp-bar>div{flex:1 1 100%!important}
+  .cmp-bar .btn{flex:1 1 auto}}
 @media(min-width:760px){.cmp-bar{left:50%;right:auto;transform:translateX(-50%);min-width:480px}}
 .cmp-table{width:100%;border-collapse:collapse;font-size:13px}
 .cmp-table th,.cmp-table td{padding:9px 8px;border-bottom:1px solid var(--border);text-align:right;vertical-align:top}
@@ -800,6 +802,109 @@ details.deep[open]>summary::after{content:"▴"}
 .more-item .d{font-size:12.5px;color:var(--muted);margin-top:1px}
 .more-item .arr{margin-left:auto;color:var(--faint);font-size:19px;flex:none}
 @media(min-width:1024px){.more-menu{max-width:760px}.imp-day{font-size:27px}}
+
+/* ---------- v3.3: Центр решений — один вердикт, лестница состояний ---------- */
+.dec-verdict{padding:20px 18px}
+.dec-verdict.zone{border-color:rgba(46,189,133,.55)}
+.dec-verdict.prep{border-color:rgba(240,185,11,.55)}
+.dec-verdict.none{border-color:var(--border2)}
+.dec-kicker{font-size:12px;font-weight:750;letter-spacing:.7px;text-transform:uppercase;color:var(--faint)}
+.dec-title{font-size:30px;font-weight:850;line-height:1.15;margin:7px 0 8px;letter-spacing:-.2px}
+.dec-verdict.zone .dec-title{color:var(--green-text)}
+.dec-verdict.prep .dec-title{color:var(--amber-text)}
+@media(min-width:1024px){.dec-title{font-size:38px}}
+.dec-dir{display:inline-flex;align-items:center;gap:7px;font-size:14.5px;font-weight:800;
+  padding:6px 13px;border-radius:999px;background:var(--green-dim);color:var(--green-text);margin:2px 0 10px}
+.dec-dir.neutral{background:var(--panel3);color:var(--text-soft)}
+.dec-dir.avoid{background:var(--red-dim);color:var(--red-text)}
+.dec-dir .arr{font-size:18px;line-height:1}
+.dec-reason{font-size:15.5px;line-height:1.55;color:var(--text);margin:0;max-width:78ch}
+.dec-reason .link-btn{padding:0;min-height:0;font-size:15.5px;font-weight:800}
+.dec-market{font-size:13px;color:var(--muted);line-height:1.55;margin-top:11px}
+.dec-market b{color:var(--text)}
+.dec-funnel{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px}
+.dec-fstep{flex:1 1 118px;background:var(--panel);border:1px solid var(--border);
+  border-radius:12px;padding:11px 12px;min-width:0}
+.dec-fstep .n{font-size:24px;font-weight:850;line-height:1.1}
+.dec-fstep .l{font-size:12px;color:var(--muted);line-height:1.35;margin-top:2px}
+.dec-fstep.last{border-color:rgba(46,189,133,.55)}
+.dec-fstep.last .n{color:var(--green-text)}
+.dec-farr{align-self:center;color:var(--faint);font-size:17px;font-weight:800;flex:none}
+.dec-legend{font-size:12.5px;color:var(--muted);line-height:1.55;margin:10px 0 0;max-width:88ch}
+.dec-card .dec-state{font-size:12px;font-weight:850;letter-spacing:.5px;padding:5px 11px;border-radius:999px}
+.dec-state.s0{background:var(--panel3);color:var(--muted)}
+.dec-state.s1{background:var(--cyan-dim,var(--panel3));color:var(--cyan)}
+.dec-state.s2{background:var(--amber-dim);color:var(--amber-text)}
+.dec-state.s3{background:var(--green-dim);color:var(--green-text)}
+.dec-state.s4{background:var(--red-dim);color:var(--red-text)}
+.dec-state.s5{background:var(--violet-dim);color:var(--violet)}
+.dec-dirline{font-size:15px;font-weight:800}
+.dec-dirline .arr{font-size:19px}
+.dec-ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:2px 0}
+@media(min-width:760px){.dec-ladder{grid-template-columns:repeat(6,1fr)}}
+.dec-step{border:1px solid var(--border);border-radius:9px;padding:7px 2px;text-align:center;
+  font-size:8.8px;font-weight:800;letter-spacing:-.2px;line-height:1.25;color:var(--faint);
+  overflow-wrap:break-word;min-width:0}
+.dec-step.done{background:var(--panel3);color:var(--text-soft);border-color:var(--border2)}
+.dec-step.cur{color:#0a0d12}
+.dec-step.cur.s0{background:var(--muted);border-color:var(--muted)}
+.dec-step.cur.s1{background:var(--cyan);border-color:var(--cyan)}
+.dec-step.cur.s2{background:var(--amber);border-color:var(--amber)}
+.dec-step.cur.s3{background:var(--green);border-color:var(--green)}
+.dec-step.cur.s4{background:var(--red);border-color:var(--red);color:#fff}
+.dec-step.cur.s5{background:var(--violet);border-color:var(--violet);color:#fff}
+.dec-step.invalid{border-style:dashed}
+.dec-next{font-size:13.5px;line-height:1.5;color:var(--text-soft)}
+.dec-next .k{color:var(--faint);font-weight:700}
+.dec-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.dec-actions .btn{flex:1 1 auto;justify-content:center}
+.dec-agent-grid{display:grid;grid-template-columns:1fr;gap:7px 22px;margin:4px 0 0;padding:0;list-style:none}
+@media(min-width:760px){.dec-agent-grid{grid-template-columns:1fr 1fr}}
+.dec-agent-grid li{font-size:14px;line-height:1.5;color:var(--text-soft);padding-left:20px;position:relative}
+.dec-agent-grid li::before{content:"→";position:absolute;left:0;color:var(--green);font-weight:800}
+.dec-agent-grid b{color:var(--text)}
+
+/* ---------- v3.3.1: горизонты сделки и современный Центр решений ---------- */
+.dec-verdict{border-radius:18px;padding:22px 20px}
+.imp-card{border-radius:18px;padding:18px;gap:10px}
+.imp-sym{font-size:24px}
+.dec-card .dec-state{font-size:13px;padding:7px 13px}
+.dec-sticky{position:sticky;top:calc(62px + env(safe-area-inset-top,0px));z-index:35;
+  background:var(--header-bg);backdrop-filter:blur(14px);border:1px solid var(--border2);
+  border-radius:16px;padding:12px 14px;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.dec-sticky-title{font-size:16px;font-weight:850;line-height:1.3;margin-bottom:10px}
+.dec-sticky-title .mut{font-weight:650;font-size:13.5px}
+.horizon-seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--panel2);
+  border:1px solid var(--border);border-radius:13px;padding:5px}
+.horizon-seg button{min-height:46px;border-radius:9px;padding:7px 4px;font-size:13.5px;
+  font-weight:750;color:var(--muted);line-height:1.2}
+.horizon-seg button small{display:block;font-size:11px;font-weight:650;color:var(--faint);margin-top:2px}
+.horizon-seg button.on{background:var(--text);color:var(--chip-on-fg)}
+.horizon-seg button.on small{color:inherit;opacity:.72}
+.when-line{font-size:17px;font-weight:850;line-height:1.35;padding:12px 14px;border-radius:13px;
+  background:var(--amber-dim);color:var(--amber-text);border:1px solid rgba(240,185,11,.4)}
+.when-line.now{background:var(--green-dim);color:var(--green-text);border-color:rgba(46,189,133,.5)}
+.when-line.no{background:var(--red-dim);color:var(--red-text);border-color:rgba(246,70,93,.45)}
+.when-line.wait{background:var(--cyan-dim);color:var(--cyan-text);border-color:rgba(56,189,248,.4)}
+.horizon-plan{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.horizon-plan .hp{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;min-width:0}
+.horizon-plan .hp .k{font-size:11.5px;font-weight:750;letter-spacing:.4px;text-transform:uppercase;color:var(--faint)}
+.horizon-plan .hp .v{font-size:15px;font-weight:750;line-height:1.4;margin-top:3px;overflow-wrap:anywhere}
+.horizon-note{font-size:13.5px;line-height:1.55;color:var(--muted)}
+.horizon-note b{color:var(--text)}
+@media(max-width:560px){
+  .dec-sticky{top:calc(58px + env(safe-area-inset-top,0px));padding:11px}
+  .horizon-seg button{font-size:12.5px;min-height:48px}
+  .horizon-plan{grid-template-columns:1fr 1fr;gap:7px}
+  .horizon-plan .hp{padding:9px 10px}
+  .horizon-plan .hp .v{font-size:14px}
+  .when-line{font-size:16px}
+  .dec-title{font-size:27px}
+}
+@media(min-width:1024px){
+  .dec-sticky{top:14px}
+  .imp-cards{gap:14px}
+}
 </style>
 </head>
 <body>
@@ -827,15 +932,22 @@ details.deep[open]>summary::after{content:"▴"}
   <!-- ================= HOME ================= -->
   <div class="view on" id="view-home">
     <section style="margin-top:14px">
-      <div class="card imp-verdict" id="impVerdict"></div>
+      <div class="card dec-verdict" id="decVerdict"></div>
+    </section>
+    <section style="margin-top:12px">
+      <div class="dec-sticky" id="decSticky"></div>
     </section>
     <section>
-      <div class="sec-head"><h2>Самое актуальное</h2><span class="hint">пять карточек вместо простыни: статус, условие входа, инвалидация</span></div>
-      <div class="imp-cards" id="impCards"></div>
+      <div class="sec-head"><h2>Три монеты, которые решают</h2><span class="hint">когда входить — одной строкой на каждой карточке</span></div>
+      <div class="imp-cards" id="decCards"></div>
     </section>
     <section>
-      <div class="sec-head"><h2>Рекомендации</h2><span class="hint">статус и условия по снимку скана, не приказ покупать</span></div>
-      <div class="imp-recs" id="impRecs"></div>
+      <div class="sec-head"><h2>Воронка рынка</h2><span class="hint">как агент отсекает шум до зоны входа</span></div>
+      <div id="decFunnel"></div>
+    </section>
+    <section>
+      <div class="sec-head"><h2>Как не пропустить</h2><span class="hint">не нужно смотреть в экран: агент напишет сам</span></div>
+      <div class="card" id="decAgent"></div>
     </section>
     <details class="more-market" id="moreMarket">
       <summary>Ещё рынок — режим, лента, дайджест, тепловая карта, сектора</summary>
@@ -1081,12 +1193,13 @@ details.deep[open]>summary::after{content:"▴"}
         <p><b>Ранняя (до движения).</b> Цена ещё не выросла (25 баллов), база сжата и минимумы повышаются (20), поток покупок уже есть (25), объём просыпается без взрыва (15), капитализация мала и монета сильнее BTC (15). Уже выросшая монета жёстко ограничена сверху: +15% за неделю — потолок 50, +25% — потолок 40.</p>
         <p><b>Накопление.</b> Скрытый поток покупок (30), абсорбция предложения и база (20), относительная сила к BTC (15), ликвидность и токеномика (15), тайминг (20). Событийный взрыв объёма, памп/дамп и расхождение потока с ценой штрафуются.</p>
         <p><b>Слабые монеты (тир C).</b> Та же база, но ликвидность заменена «сладкой зоной» капитализации 5–80 млн $ и оборотом, а тонкий спред штрафуется. Тир C ранжируется отдельно: такие монеты сдвигаются первыми, но там же больше всего манипуляций.</p>
-        <p><b>Качество сигнала A / B / C.</b> A — ранняя 65+, чистый сигнал: нет вето и предупреждений, монета не «уже пошла», поток не прокси. B — ранняя 55+ без вето, но с оговорками (предупреждения, прокси-поток, FDV выше ×1,8, широкий спред) либо чистый, но ещё не 65+. C — всё остальное и любой сигнал под вето. Статус рядом с буквой: «чистый / с оговорками / вето». Фильтр «Только чистые» в скринере и кандидатах оставляет только чистые.</p>
-        <p><b>Edge Score.</b> Одна цифра «стоит ли внимания»: ранняя оценка × качество A/B/C (×1 / ×0,8 / ×0,55) × ликвидность выхода (×0,35–1 по обороту спота 24ч на лог-шкале и спреду) × отсутствие вето (×0,25 при вето). Высокая оценка при тонком выходе edge не даёт: выйти из идеи дороже, чем войти. Пресет «Лучший edge» и сортировка — в скринере.</p>
+        <p><b>Качество сигнала A / B / C.</b> A — ранняя 65+, чистый сигнал: нет вето и предупреждений, монета не «уже пошла», поток не прокси. B — ранняя 62+ без вето, но с оговорками (предупреждения, прокси-поток, FDV выше ×1,8, широкий спред, тонкий выход) либо чистый, но ещё не 65+. C — всё остальное и любой сигнал под вето. Статус рядом с буквой: «чистый / с оговорками / вето». Фильтр «Только чистые» в скринере и кандидатах оставляет только чистые.</p>
+        <p><b>Edge Score.</b> Одна цифра «стоит ли внимания»: ранняя оценка × качество A/B/C (×1 / ×0,8 / ×0,45) × ликвидность выхода ступенями по обороту спота 24ч (от $1 млн ×1, от $250 тыс ×0,85, от $60 тыс ×0,65, ниже ×0,4) × вето (×0,25 при вето, иначе ×1) — формула бота. Высокая оценка при тонком выходе edge не даёт: выйти из идеи дороже, чем войти. Пресет «Лучший edge» и сортировка — в скринере.</p>
         <p><b>Цена выхода.</b> Модельная оценка по снимку: проскальзывание = полспреда + 8% × корень из доли дневного оборота; дни объёма — выход частями не быстрее 10% дневного оборота. Считается для $1 тыс / $5 тыс / $25 тыс и помечена как оценка; живой стакан Binance в карточке уточняет, но не отменяет тонкий оборот.</p>
         <p><b>Confluence, Regime Fit, False Signal Guard.</b> Confluence — сколько из 7 независимых подтверждений совпало (поток, CVD, база, сила к BTC, фандинг, OI, пробуждение объёма; 4ч-потока в снимке нет, пробуждение — честный прокси по объёму 14д). Regime Fit сверяет монету с режимом (Fear &amp; Greed, BTC 7/30д, ширина рынка). Guard — чеклист из 7 ловушек с итогом «можно смотреть / осторожно / нельзя».</p>
         <p><b>Фирменные механизмы.</b> Signal DNA — отпечаток сигнала (поток, база, CVD, сила к BTC, ликвидность, тайминг) радаром и кодом вида DNA-7F3A2C, с ближайшей ДНК среди кандидатов. Liquidity Trap Detector складывает тонкий объём, широкий спред, уже выросшую цену и перегретый фандинг в риск «выйти не дадут». Unlock Pressure — давление будущего предложения по FDV и известным разлокам. Squeeze Fuel — отрицательный фандинг, открытый интерес и цена у базы. Whale Persistence — устойчивость покупателя по потоку, дням доминирования, мелкому чеку и CVD. Data Quality Score честно снижает доверие при прокси-потоке и тонких данных и показывает edge с поправкой. Narrative Rotation на главной показывает, в какой тир капитал идёт раньше рынка. Все механизмы считаются из снимка скана и работают без live API.</p>
-        <p><b>Вето второго слоя.</b> FDV заметно выше капитализации, экстремальный taker-buy при падающей цене, падающий нож, микро-капитализация, пустой стакан, перегретый фандинг и огромный открытый интерес помечаются красным и понижают доверие к любой оценке.</p>
+        <p><b>Лестница состояний (Центр решений).</b> ЗОНА ВХОДА — все условия сразу: edge 55+, ранняя оценка 72+, нет вето, guard без красных ловушек и максимум 1 слабая, Unlock Pressure ниже 70, Liquidity Trap ниже 50, рост за 7 дней ниже +15%. ГОТОВИТЬСЯ — edge 42+, ранняя 65+, ловушек максимум 1, Unlock Pressure ниже 70, Liquidity Trap ниже 50. СЛЕДИТЬ — ранняя 62+ или edge 35+, если не выше. НЕ ВХОДИТЬ — вето или ловушек guard 3+. УЖЕ ПОШЛА — рост за 7 дней 15%+. Остальное — НЕТ СИГНАЛА. Триггер входа — дневное закрытие выше верхней трети базы снимка, инвалидация — закрытие ниже её минимума; размер риска считается от расстояния до инвалидации и потолка по выходу (10% дневного оборота). Направление — уклон по потоку, силе к BTC и CVD, а не приказ.</p>
+        <p><b>Вето второго слоя.</b> Жёсткое вето — известный разлок в ближайшие 30 дней, ручное вето аудита снимка и самые тяжёлые предупреждения (микро-капитализация, накрутка, пустой стакан). FDV заметно выше капитализации, экстремальный taker-buy при падающей цене и падающий нож — оговорки качества и ловушки guard: они блокируют зону и «готовиться» через Unlock Pressure и счёт ловушек, но не превращаются в автоматическое вето.</p>
       </div>
     </section>
     <section>
@@ -1115,7 +1228,7 @@ details.deep[open]>summary::after{content:"▴"}
   <!-- ================= MORE ================= -->
   <div class="view" id="view-more">
     <section>
-      <div class="sec-head"><h2>Ещё</h2><span class="hint">второстепенное — глубже, важное — на первом экране</span></div>
+      <div class="sec-head"><h2>Ещё</h2><span class="hint">второстепенное — глубже, решения — на первом экране</span></div>
       <div class="more-menu">
         <button class="more-item" data-more="market"><span class="ic">◈</span><span><span class="t">Рынок</span><div class="d">Режим, лента роста и падения, фандинг, открытый интерес, тепловая карта, сектора</div></span><span class="arr">›</span></button>
         <button class="more-item" data-more="digest"><span class="ic">☰</span><span><span class="t">Дайджест дня</span><div class="d">Топ ранних без вето, слабые, ближайшие разлоки, что изменилось</div></span><span class="arr">›</span></button>
@@ -1142,7 +1255,7 @@ details.deep[open]>summary::after{content:"▴"}
   <div class="nav-in">
     <button class="nav-btn on" data-view="home">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="m12 3.5 2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
-      Важное</button>
+      Решения</button>
     <button class="nav-btn" data-view="screener">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
       Скринер</button>
@@ -1209,7 +1322,15 @@ function fmtFund(f){ if(f==null) return "—"; return (f*100).toFixed(3).replace
 function scoreCls(v){ return v>=70?"sp-hot":v>=60?"sp-warm":v>=50?"sp-mid":"sp-cold"; }
 function scoreColor(v){ return v>=70?"var(--green)":v>=60?"var(--amber)":v>=50?"var(--cyan)":"var(--faint)"; }
 function isGone(c){ return c.r7>=20 || c.r14>=40; }
-const VETO_RE = /FDV|wash|падающий нож|микро-кап|пустой|пампа|накрутка|каскада|раздача/i;
+/* Жёсткое вето второго слоя — как в боте: известный разлок в ближайшие
+   30 дней, ручное вето аудита снимка и только самые тяжёлые предупреждения.
+   FDV, wash/раздача и «падающий нож» сами по себе — оговорки и ловушки
+   guard, а не автоматическое вето: иначе OPEN с edge 46,9 ошибочно
+   превращался в вето, а NOT без ручного вето проходил бы дальше. */
+const VETO_RE = /микро-кап|накрутка|пустой/i;
+const KNOWN_VETOES = {
+  "NOT": "второй слой не подтвердил лонг китами фьючерсов, риск раздачи в покупки — вето аудита снимка"
+};
 /* Известные события календаря агента на дату скана. Полный календарь всех
    монет в снимок не входит, поэтому для остальных риск оценивается по FDV. */
 const KNOWN_UNLOCKS = {
@@ -1221,27 +1342,40 @@ function unlockDays(c){
   return Math.round((new Date(u.date+"T00:00:00Z")-new Date(META.scan_utc))/86400000);
 }
 function unlockVeto(c){ const d=unlockDays(c); return d!=null && d>=-1 && d<=30; }
-function hasVeto(c){ return unlockVeto(c) || c.wrn.some(w=>VETO_RE.test(w)); }
+function hasVeto(c){
+  return unlockVeto(c) || !!KNOWN_VETOES[c.b] || c.wrn.some(w=>VETO_RE.test(w));
+}
 function vetoText(c){
   if(unlockVeto(c)){ const u=KNOWN_UNLOCKS[c.b];
     return "разлок "+u.label+" ("+u.detail+") — вето раннего сигнала до события"; }
+  if(KNOWN_VETOES[c.b]) return KNOWN_VETOES[c.b];
   const w=c.wrn.find(w=>VETO_RE.test(w)); return w||"";
 }
-/* Качество сигнала: буква A/B/C + статус чистый/с оговорками/вето.
-   Чистый = нет вето и предупреждений, не «уже пошла», поток не прокси,
-   FDV не выше x1,8 и спред не шире 0,5%. */
+/* Качество сигнала — как в боте: буква A/B/C + статус чистый/с оговорками/вето.
+   A = ранняя 65+, без вето и оговорок; B = ранняя 62+ без вето (оговорки
+   допустимы); остальное и любое вето — C. Тонкий выход (оборот ниже
+   $150 тыс) — оговорка: KNC поэтому B, а не чистый A. Чистый = нет вето
+   и предупреждений, рост 7д ниже 15%, поток не прокси, FDV не выше x1,8,
+   спред не шире 0,5% и выход не тонкий. */
 function signalQuality(c){
   const veto=hasVeto(c);
   const caveats=[];
-  if(isGone(c)) caveats.push("уже пошла");
+  if(c.r7>=15) caveats.push("уже пошла "+fmtPct(c.r7)+" за 7д");
   if(c.proxy) caveats.push("поток оценён прокси");
-  if(c.fdvr!=null&&c.fdvr>1.8) caveats.push("FDV/капа ×"+c.fdvr.toFixed(2).replace(".",decSep()));
+  const fdvCaveat=c.fdvr!=null&&c.fdvr>1.8;
+  if(fdvCaveat) caveats.push("FDV/капа ×"+c.fdvr.toFixed(2).replace(".",decSep()));
   if(c.spr!=null&&c.spr>0.5) caveats.push("спред "+c.spr.toFixed(2).replace(".",decSep())+"%");
-  c.wrn.forEach(w=>{ if(!VETO_RE.test(w)) caveats.push(w); });
+  if((c.qv||0)<150000) caveats.push("тонкий выход: оборот спота "+fmtMoney(c.qv)+" за 24ч");
+  c.wrn.forEach(w=>{
+    if(VETO_RE.test(w)) return;
+    if(c.proxy&&/поток оценён прокси/i.test(w)) return;
+    if(fdvCaveat&&/^FDV/i.test(w)) return;
+    caveats.push(w);
+  });
   const status=veto?"veto":(caveats.length?"caveat":"clean");
   let grade="C";
   if(!veto&&c.ea>=65&&status==="clean") grade="A";
-  else if(!veto&&c.ea>=55) grade="B";
+  else if(!veto&&c.ea>=62) grade="B";
   return {grade,status,caveats,
     statusLabel:status==="veto"?"вето":status==="caveat"?"с оговорками":"чистый"};
 }
@@ -1256,8 +1390,10 @@ function qualityWhy(c){
     +". Пока вето не снято проверкой, высокая оценка не делает сигнал чистым.";
   if(q.status==="caveat") return "<b>Качество "+q.grade+" · с оговорками:</b> "
     +esc(q.caveats.slice(0,3).join("; "))+". Вето нет, но эти пункты проверяются до входа.";
-  return "<b>Качество "+q.grade+" · чистый:</b> нет вето и предупреждений, монета не ушла, поток измерен напрямую"
-    +(q.grade==="A"?", ранняя оценка 65+.":", но ранняя оценка ниже 65 — это наблюдение, а не сильный кандидат.");
+  return "<b>Качество "+q.grade+" · чистый:</b> нет вето и предупреждений, монета не ушла, поток измерен напрямую, выход не тонкий"
+    +(q.grade==="A"?", ранняя оценка 65+."
+      :q.grade==="B"?", но ранняя оценка ниже 65 — готовность ещё не подтверждена."
+      :", но ранняя оценка ниже 62 — это наблюдение, а не кандидат.");
 }
 /* ================================================================
    DECISION LAYER — «инструменты из будущего»: не ещё индикаторы,
@@ -1267,28 +1403,30 @@ function qualityWhy(c){
 let preTrade = {};   /* sym -> [bool x7] чеклист перед входом */
 let heatPos = {};    /* sym -> размер позиции $ в симуляторе Portfolio Heat */
 
-/* --- ликвидность выхода: оборот спота 24ч (лог-шкала) и спред снимка.
-   qv $10 тыс -> 0, $100 тыс -> 0,33, $1 млн -> 0,67, $10 млн+ -> 1;
-   множитель 0,35..1, широкий спред дополнительно режет. --- */
+/* --- ликвидность выхода для Edge Score — ступенями, как в боте:
+   оборот спота 24ч от $1 млн -> x1, от $250 тыс -> x0,85,
+   от $60 тыс -> x0,65, ниже -> x0,4. volScore (лог-шкала) остаётся
+   только для DNA и Liquidity Trap, в edge он больше не входит. --- */
 function exitLiquidity(c){
   const qv=Math.max(c.qv||0,1);
   const volScore=Math.max(0,Math.min(1,(Math.log10(qv)-4)/3));
-  let f=0.35+0.65*volScore;
-  if(c.spr!=null&&c.spr>0.5) f*=0.8;
-  else if(c.spr!=null&&c.spr>0.25) f*=0.9;
-  const label=qv>=2000000?"глубокий выход":qv>=500000?"рабочий выход"
-    :qv>=150000?"тонковатый выход":"тонкий выход";
+  const f=qv>=1000000?1:qv>=250000?0.85:qv>=60000?0.65:0.4;
+  const label=qv>=1000000?"глубокий выход":qv>=250000?"рабочий выход"
+    :qv>=60000?"тонковатый выход":"тонкий выход";
   return {f,volScore,label,thin:qv<150000};
 }
-/* --- Edge Score: одна цифра «стоит ли внимания».
-   ранняя оценка x качество A/B/C x ликвидность выхода x отсутствие вето --- */
+/* --- Edge Score — формула бота, одна цифра «стоит ли внимания»:
+   ранняя x качество (A=1, B=0,8, C=0,45) x ликвидность ступенями
+   x вето (0,25 при вето, иначе 1). Контроль снимка: JST около 55,
+   KNC около 36,6, OPEN около 46,9. --- */
 function edgeScore(c){
   const q=signalQuality(c);
-  const qf=q.grade==="A"?1:q.grade==="B"?0.8:0.55;
+  const qf=q.grade==="A"?1:q.grade==="B"?0.8:0.45;
   const liq=exitLiquidity(c);
   const vetoF=hasVeto(c)?0.25:1;
   const v=c.ea*qf*liq.f*vetoF;
-  const label=v>=40?"сильный edge":v>=30?"заметный edge":v>=22?"слабый edge":"edge нет";
+  const label=v>=55?"edge зоны входа":v>=42?"edge готовности"
+    :v>=35?"edge наблюдения":"edge нет";
   return {v,qf,grade:q.grade,status:q.status,liq,vetoF,label};
 }
 function edgeBadge(c){
@@ -1395,13 +1533,16 @@ function regimeFit(c){
   const cls=pts>=2?"regime-for":pts<=-2?"regime-against":"regime-neutral";
   return {pts,label,cls,reasons,regime:r};
 }
-/* --- False Signal Guard: ловушки перед входом --- */
+/* --- False Signal Guard: ловушки перед входом. Ловушка — любой пункт
+   не «ok» (красный bad или слабый warn); состояния Центра решений
+   считают их суммарно: зона — 0 красных и максимум 1 слабая,
+   готовиться — максимум 1, не входить — 3 и больше или вето. --- */
 function falseSignalGuard(c){
   const traps=[];
   const add=(name,state,text)=>traps.push({name,state,text});
-  add("Уже выросла",isGone(c)?"bad":(c.r7>=12||c.r14>=25)?"warn":"ok",
+  add("Уже выросла",c.r7>=15?"bad":(c.r7>=12||c.r14>=25)?"warn":"ok",
     fmtPct(c.r7)+" за 7д, "+fmtPct(c.r14)+" за 14д"
-    +(isGone(c)?" — ранний вход упущен":c.r7>=12?" — часть движения уже случилась":" — цена ещё в базе"));
+    +(c.r7>=15?" — уже пошла, ранний вход упущен":c.r7>=12?" — часть движения уже случилась":" — цена ещё в базе"));
   add("Разлок",unlockVeto(c)?"bad":(c.fdvr!=null&&c.fdvr>=3)?"warn":"ok",
     unlockVeto(c)?"разлок "+KNOWN_UNLOCKS[c.b].label+" ("+KNOWN_UNLOCKS[c.b].detail+")"
       :(c.fdvr!=null&&c.fdvr>=3)?"известного разлока нет, но FDV/капа ×"+c.fdvr.toFixed(2).replace(".",decSep())+" — проверяй календарь вручную"
@@ -1422,20 +1563,21 @@ function falseSignalGuard(c){
   add("Фандинг перегрет",c.fund!=null&&c.fund>=0.0005?"bad":c.fund!=null&&c.fund>=0.00025?"warn":"ok",
     fmtFund(c.fund)+(c.fund>=0.00025?" — лонги платят дорого, риск каскада вниз"
       :c.fund<=-0.0001?" — шорты платят, это топливо, а не ловушка":" — нейтральный"));
-  const bads=traps.filter(t=>t.state==="bad");
+  const bads=traps.filter(t=>t.state==="bad").length;
   const warns=traps.filter(t=>t.state==="warn").length;
-  const hardBad=bads.some(t=>["Уже выросла","Разлок","Wash / раздача"].includes(t.name));
-  /* вето второго слоя не может соседствовать с «можно смотреть» */
-  const verdict=(bads.length>=2||hardBad)?"нельзя"
-    :(bads.length===1||warns>=3||hasVeto(c))?"осторожно":"можно смотреть";
+  const total=bads+warns;
+  /* вердикт guard совпадает с состояниями: «нельзя» — вето или 3+ ловушки;
+     1–2 ловушки без вето — «осторожно» (OPEN: 2 ловушки, состояние следить) */
+  const verdict=(hasVeto(c)||total>=3)?"нельзя"
+    :total>=1?"осторожно":"можно смотреть";
   const cls=verdict==="нельзя"?"guard-bad":verdict==="осторожно"?"guard-warn":"guard-ok";
-  return {traps,bads:bads.length,warns,verdict,cls};
+  return {traps,bads,warns,total,verdict,cls};
 }
 /* ================================================================
    ФИРМЕННЫЕ МЕХАНИЗМЫ: уникальные индексы поверх снимка скана.
    Каждый — одна строка объяснения и честные факторы из полей снимка.
    ================================================================ */
-const APP_VERSION="3.2.0";
+const APP_VERSION="3.3.1";
 const clamp100=v=>Math.max(0,Math.min(100,v));
 const scale100=(v,lo,hi)=>clamp100((v-lo)/(hi-lo)*100);
 /* 1. Signal DNA: отпечаток сигнала — поток, база, CVD, сила к BTC,
@@ -1498,11 +1640,14 @@ function liquidityTrap(c){
     :v>=25?"умеренный риск выхода":"ловушки нет";
   return {v,label,thin,spread,grown,fund};
 }
-/* 3. Unlock Pressure: давление будущего предложения по FDV и известным разлокам. */
+/* 3. Unlock Pressure — как в боте: давление будущего предложения
+   (FDV/mcap − 1) x 45, потолок 85, плюс известный разлок по близости.
+   Контроль снимка: OPEN (FDV x2,8) = 81, ID перед разлоком = 58.
+   Порог Центра решений: 70 и выше блокирует зону и «готовиться». */
 function unlockPressure(c){
-  const fdvPart=c.fdvr==null?10:Math.min(70,Math.round(35*Math.log2(Math.max(1,c.fdvr))));
+  const fdvPart=c.fdvr==null?10:Math.min(85,Math.round(Math.max(0,c.fdvr-1)*45));
   const d=unlockDays(c);
-  const knownPart=d==null||d<0?0:d<=7?30:d<=14?24:d<=30?16:6;
+  const knownPart=d==null||d<0?0:d<=7?50:d<=14?45:d<=30?35:10;
   const v=Math.min(100,fdvPart+knownPart);
   const label=v>=65?"критическое давление":v>=45?"высокое давление"
     :v>=22?"умеренное давление":"давления нет";
@@ -1531,7 +1676,10 @@ function whalePersistence(c){
     :v>=25?"покупатель эпизодичен":"устойчивого покупателя нет";
   return {v,label,flow,persist,slice,cvdPart};
 }
-/* 7. Data Quality Score: честно снижает доверие к сигналу. */
+/* 7. Data Quality Score: честно снижает доверие к сигналу. Предупреждения
+   снимка и высокий FDV вычитаются, а не игнорируются: 100 у монеты
+   с предупреждениями быть не может. Контроль: JST 93 (1 предупреждение),
+   OPEN 76 (2 предупреждения и FDV x2,8). */
 function dataQuality(c){
   let v=100; const notes=[];
   if(c.proxy){ v-=35; notes.push("taker-buy прокси по свечам "+c.ven+" (−35)"); }
@@ -1544,6 +1692,10 @@ function dataQuality(c){
   else if(c.spr>0.25){ v-=6; notes.push("спред шире 0,25% (−6)"); }
   if(c.hd!=null&&c.hd<60){ v-=10; notes.push("история короче 60 дней (−10)"); }
   if(c.fdvr==null){ v-=5; notes.push("FDV в снимке нет (−5)"); }
+  else if(c.fdvr>=2.5){ v-=10; notes.push("FDV/mcap ×"+c.fdvr.toFixed(2).replace(".",decSep())+" — высокое будущее предложение (−10)"); }
+  const warnN=(c.wrn||[]).length;
+  if(warnN){ const p=Math.min(21,warnN*7); v-=p;
+    notes.push("предупреждений снимка: "+warnN+" (−"+p+")"); }
   v=Math.max(5,Math.min(100,v));
   const label=v>=85?"данные высокого качества":v>=65?"данные рабочие"
     :v>=45?"данные слабые":"данные сомнительные";
@@ -1647,6 +1799,253 @@ function guardBadge(c){
   return '<span class="badge '+g.cls+'" title="False Signal Guard: ловушек '+g.bads
     +' красных, '+g.warns+' жёлтых из 7">guard: '+g.verdict+'</span>';
 }
+/* ================================================================
+   ГОРИЗОНТЫ СДЕЛКИ: скальп / внутри дня / свинг / позиция.
+   Свинг и позиция — по снимку скана и порогам Центра решений.
+   Скальп снимком 3-часового скана НЕ подтверждается: нужны live
+   5m-свечи Binance, стакан и спред. Нет live — «нет данных, не входить».
+   ================================================================ */
+let horizonSel="swing";
+const HORIZONS=[
+  ["scalp","Скальп","минуты–часы"],
+  ["intraday","Внутри дня","часы"],
+  ["swing","Свинг","дни"],
+  ["position","Позиция","недели"]
+];
+const scalpLive={}; /* sym -> {ts, ok, data|error} */
+const scalpPending={};
+function horizonSegHTML(current,attr){
+  return '<div class="horizon-seg" role="tablist" aria-label="Горизонт сделки">'
+    +HORIZONS.map(([id,label,sub])=>'<button role="tab" aria-selected="'+(current===id)
+      +'" class="'+(current===id?"on":"")+'" '+attr+'="'+id+'">'+label
+      +'<small>'+sub+'</small></button>').join("")+'</div>';
+}
+function pxNowOf(c){ const l=liveOf(c); return l?l.px:c.px; }
+function distPct(c,px){ return (px/pxNowOf(c)-1)*100; }
+function fmtDist(c,px){ return fmtPct(distPct(c,px)); }
+function horizonPlan(c,horizon){
+  const st=decState(c), px=pxNowOf(c), live=!!liveOf(c);
+  const range=Math.max(c.hi-c.lo,0), trig=c.lo+(2/3)*range,
+        mid=c.lo+0.5*range, pull=c.lo+0.45*range;
+  const dir=decDirection(c,st);
+  const base={id:horizon,st,dir:dir[1],dirCls:dir[2],px,live};
+  if(horizon==="scalp") return scalpPlan(c,base);
+  if(horizon==="intraday"){
+    const invalid=c.lo+0.55*range;
+    let state,when,cls;
+    if(st.idx===5){ state="УЖЕ ПОШЛА"; cls="no";
+      when="Не входить — уже пошла "+fmtPct(c.r7)+" за 7д, внутри дня это погоня"; }
+    else if(st.idx===4){ state="НЕ ВХОДИТЬ"; cls="no";
+      when="Не входить — "+(hasVeto(c)?"вето":"ловушек guard "+st.g.total+" из 7"); }
+    else if(st.idx===3&&px>=trig){ state="ЗОНА ВХОДА"; cls="now";
+      when="Сейчас частями — цена выше триггера "+fmtPx(trig)+" ("+fmtDist(c,trig)+"), подтверждение закрытием 1h"; }
+    else if(st.idx===0){ state="НЕТ СИГНАЛА"; cls="no";
+      when="Не входить — нет сигнала; первый ориентир триггер "+fmtPx(trig)+" ("+fmtDist(c,trig)+")"; }
+    else { state=st.label; cls="wait";
+      when="Ждать триггер "+fmtPx(trig)+" ("+fmtDist(c,trig)+") — закрытие 1h выше верхней трети базы"
+        +(st.idx===1?"; до этого монета только в наблюдении":""); }
+    return Object.assign(base,{state,when,cls,
+      triggerText:"закрытие 1h выше верхней трети базы",
+      triggerPx:trig,invalidPx:invalid,targetPx:c.hi,
+      timeStop:"6–12 часов без движения к цели или закрытие 4h ниже инвалидации",
+      risk:st.e.liq.thin?"≤0,10% депозита — выход тонкий":"≤0,25% депозита",
+      note:"Внутри дня решает закрытие 1h, а не снимок: цена "+(live?"live Binance":"снимка скана")
+        +", спред снимка "+(c.spr==null?"—":decNum(c.spr,2)+"%")+". Скальп-условия проверяются на горизонте «Скальп» по live 5m."});
+  }
+  if(horizon==="position"){
+    const invalid=c.lo*0.99, target=c.hi+range;
+    let state,when,cls,triggerPx=trig;
+    if(st.idx===5){ state="УЖЕ ПОШЛА"; cls="no";
+      when="Не входить — уже пошла "+fmtPct(c.r7)+" за 7д; позиционный вход ищут в базе, а не после роста"; }
+    else if(st.idx===4){ state="НЕ ВХОДИТЬ"; cls="no";
+      when="Не входить — "+(hasVeto(c)?"вето: "+vetoText(c):"ловушек guard "+st.g.total+" из 7"); }
+    else if(st.idx===3){ state="ЗОНА ВХОДА"; cls="now";
+      when="Сейчас частями по плану — зона входа подтверждена порогами; триггер усиления "+fmtPx(trig)+" ("+fmtDist(c,trig)+")"; }
+    else if(st.idx===2){ state="ГОТОВИТЬСЯ"; cls="wait"; triggerPx=pull;
+      when="Ждать откат к "+fmtPx(pull)+" ("+fmtDist(c,pull)+") для первого транша или дневное закрытие выше "+fmtPx(trig)+" ("+fmtDist(c,trig)+")"; }
+    else if(st.idx===1){ state="СЛЕДИТЬ"; cls="wait";
+      when="Не входить сейчас — ждать «готовиться»; ориентир отката "+fmtPx(pull)+" ("+fmtDist(c,pull)+")"; }
+    else { state="НЕТ СИГНАЛА"; cls="no";
+      when="Не входить — нет сигнала позиционного накопления"; }
+    return Object.assign(base,{state,when,cls,
+      triggerText:st.idx===2?"откат в базу или дневное закрытие выше верхней трети":"дневное закрытие выше верхней трети базы",
+      triggerPx,invalidPx:invalid,targetPx:target,
+      timeStop:"2–4 недели без подтверждения или событие разлока раньше срока",
+      risk:st.e.liq.thin?"≤0,25% депозита — выход тонкий, транши мельче":"≤0,50% депозита, вход частями",
+      note:"Позиция — недели: решают база, поток и разлоки, а не шум внутри дня. Цель — максимум базы плюс её ширина; это ориентир, а не обещание."});
+  }
+  /* swing — базовый горизонт Центра решений, пороги 55/72 и 42/65 */
+  let state=st.label,when,cls;
+  if(st.idx===3){ cls="now";
+    when="Сейчас частями — зона входа: edge "+decNum(st.e.v)+", ранняя "+decNum(c.ea)+"; усиление после закрытия выше "+fmtPx(trig)+" ("+fmtDist(c,trig)+")"; }
+  else if(st.idx===2){ cls="wait";
+    when="Ждать триггер "+fmtPx(trig)+" ("+fmtDist(c,trig)+") и раннюю оценку 72+ — сейчас входа нет"; }
+  else if(st.idx===1){ cls="wait";
+    when="Не входить сейчас — следить; триггер "+fmtPx(trig)+" ("+fmtDist(c,trig)+") сработает только после «готовиться»"; }
+  else if(st.idx===4){ cls="no";
+    when="Не входить — "+(hasVeto(c)?"вето":"ловушек guard "+st.g.total+" из 7"); }
+  else if(st.idx===5){ cls="no";
+    when="Не входить — уже пошла "+fmtPct(c.r7)+" за 7д"; }
+  else { cls="no"; when="Не входить — нет сигнала"; }
+  return Object.assign(base,{state,when,cls,
+    triggerText:"дневное закрытие выше верхней трети базы",
+    triggerPx:trig,invalidPx:c.lo,targetPx:c.hi,
+    timeStop:"7 дней без подтверждения триггера — идея пересматривается на новом скане",
+    risk:st.e.liq.thin?"≤0,25% депозита — выход тонкий":"≤0,50% депозита",
+    note:"Свинг — дни: главный фильтр проекта. Нет зелёной зоны входа — нет покупки, даже если скальп внутри дня выглядит живо."});
+}
+function scalpPlan(c,base){
+  const st=base.st, rec=scalpLive[c.b];
+  const noData=(why)=>Object.assign({},base,{
+    state:"НЕТ ДАННЫХ",cls:"no",dir:"—",dirCls:"neutral",
+    when:"Нет live-данных — не входить ("+why+")",
+    triggerText:"нужны live 5m-свечи, стакан и спред Binance",
+    triggerPx:null,invalidPx:null,targetPx:null,
+    timeStop:"—",risk:"0 — без live скальпа нет",
+    note:"Скальп по снимку 3-часового скана не подтверждается: снимок не видит минуты. "
+      +"Нужны live 1m/5m данные Binance, стакан и спред; пока их нет, честный статус — не входить."});
+  if(st.idx===4) return Object.assign({},base,{state:"НЕ ВХОДИТЬ",cls:"no",
+    when:"Не входить даже скальпом — "+(hasVeto(c)?"вето":"ловушек guard "+st.g.total+" из 7"),
+    triggerText:"сначала снять причину состояния «не входить»",
+    triggerPx:null,invalidPx:null,targetPx:null,timeStop:"—",risk:"0",
+    note:"Короткая сделка не отменяет вето и ловушки: скальп на такой монете — плата спредом за чужой риск."});
+  if(st.idx===5) return Object.assign({},base,{state:"УЖЕ ПОШЛА",cls:"no",
+    when:"Не входить — уже пошла "+fmtPct(c.r7)+" за 7д, скальп здесь превращается в погоню",
+    triggerText:"ждать остывания и новой базы",triggerPx:null,invalidPx:null,targetPx:null,
+    timeStop:"—",risk:"0",
+    note:"После роста 15%+ за 7д короткий вход ловит распределение, а не накопление."});
+  if(!rec) return noData("проверяю Binance 5m и стакан…");
+  if(!rec.ok) return noData(rec.error||"Binance недоступен");
+  const d=rec.data;
+  if(Date.now()-d.ts>180000) return noData("live старше 3 минут");
+  const px=d.px, support=Math.min(d.ema9,d.vwap), resistance=d.high1h;
+  const invalid=support-0.5*d.atr, target=Math.max(resistance,px)+1.2*d.atr;
+  const trendUp=px>d.ema9&&px>d.vwap&&d.tb>=0.52;
+  const extended=px>d.ema9+1.5*d.atr;
+  let state,when,cls,triggerPx,triggerText;
+  if(d.spread>0.15||c.qv<150000){
+    state="НЕ ВХОДИТЬ"; cls="no"; triggerPx=resistance;
+    triggerText="пробой максимума 1h только при спреде ниже 0,15% и живом стакане";
+    when="Не входить скальпом — издержки съедают сделку: спред "+decNum(d.spread,3)
+      +"%, оборот спота "+fmtMoney(c.qv)+" за 24ч";
+  } else if(trendUp&&!extended){
+    state="СКАЛЬП ВОЗМОЖЕН"; cls="now"; triggerPx=support;
+    triggerText="откат к поддержке EMA9/VWAP с удержанием 5m";
+    when="Сейчас малым размером у поддержки "+fmtPx(support)+" ("+fmtPct((support/px-1)*100)
+      +") — тренд 5m вверх, taker-buy "+decNum(d.tb*100,0)+"%";
+  } else if(trendUp&&extended){
+    state="ЖДАТЬ ОТКАТ"; cls="wait"; triggerPx=support;
+    triggerText="откат к EMA9/VWAP, не погоня за импульсом";
+    when="Ждать откат к "+fmtPx(support)+" ("+fmtPct((support/px-1)*100)+") — цена ушла от EMA9 дальше 1,5 ATR";
+  } else if(px<d.ema9&&d.tb<0.48){
+    state="НЕ ВХОДИТЬ"; cls="no"; triggerPx=d.ema9;
+    triggerText="возврат и закрытие 5m выше EMA9";
+    when="Не входить — 5m тренд вниз, taker-buy "+decNum(d.tb*100,0)
+      +"%; первый триггер разворота "+fmtPx(d.ema9)+" ("+fmtPct((d.ema9/px-1)*100)+")";
+  } else {
+    state="ЖДАТЬ ТРИГГЕР"; cls="wait"; triggerPx=resistance;
+    triggerText="закрытие 5m выше максимума последнего часа";
+    when="Ждать триггер "+fmtPx(resistance)+" ("+fmtPct((resistance/px-1)*100)
+      +") — закрытие 5m выше максимума 1h при taker-buy 52%+";
+  }
+  return Object.assign({},base,{state,when,cls,
+    dir:trendUp?"лонг-уклон 5m":(px<d.ema9?"избегать":"нейтрально"),
+    dirCls:trendUp?"":(px<d.ema9?"avoid":"neutral"),
+    triggerText,triggerPx,invalidPx:invalid,targetPx:target,
+    timeStop:"30–60 минут: нет движения к цели за 6–12 свечей 5m — выход",
+    risk:"≤0,10–0,25% депозита, размер режется спредом",
+    note:"Live Binance 5m обновлено "+liveTimeStr(d.ts)+": цена "+fmtPx(px)
+      +", EMA9 "+fmtPx(d.ema9)+", VWAP 2ч "+fmtPx(d.vwap)+", ATR5m "+fmtPct(d.atr/px*100,2)
+      +", taker-buy 1ч "+decNum(d.tb*100,1)+"%, спред "+decNum(d.spread,3)
+      +"%. Скальп — отдельная короткая сделка, он не отменяет свинг-вердикт «входа нет»."});
+}
+function loadScalp(c){
+  const rec=scalpLive[c.b];
+  if(scalpPending[c.b]) return scalpPending[c.b];
+  if(rec&&Date.now()-rec.ts<60000) return Promise.resolve(rec);
+  const symbol=(c.sb||c.b)+"USDT";
+  const p=Promise.all([
+    cacheFetch("https://data-api.binance.vision/api/v3/klines?symbol="
+      +encodeURIComponent(symbol)+"&interval=5m&limit=36"),
+    cacheFetch("https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol="
+      +encodeURIComponent(symbol))
+  ]).then(([k,book])=>{
+    if(!Array.isArray(k)||k.length<13) throw new Error("мало 5m-свечей");
+    const closes=k.map(x=>parseFloat(x[4])), highs=k.map(x=>parseFloat(x[2])),
+          lows=k.map(x=>parseFloat(x[3]));
+    const rawPx=closes[closes.length-1];
+    const px=normalizeLivePx(c,rawPx);
+    if(!px) throw new Error("пара Binance не совпала по деноминации");
+    const f=px/rawPx;
+    let ema=closes[0]; const kE=2/(9+1);
+    closes.forEach(v=>{ ema=v*kE+ema*(1-kE); });
+    let pv=0,vol=0,tbQ=0,qVol=0;
+    k.slice(-24).forEach(x=>{
+      const tp=(parseFloat(x[2])+parseFloat(x[3])+parseFloat(x[4]))/3;
+      pv+=tp*parseFloat(x[5]); vol+=parseFloat(x[5]);
+    });
+    k.slice(-12).forEach(x=>{ tbQ+=parseFloat(x[10]); qVol+=parseFloat(x[7]); });
+    let tr=0; const n=Math.min(14,k.length-1);
+    for(let i=k.length-n;i<k.length;i++)
+      tr+=Math.max(highs[i]-lows[i],Math.abs(highs[i]-closes[i-1]),Math.abs(lows[i]-closes[i-1]));
+    const bid=parseFloat(book.bidPrice),ask=parseFloat(book.askPrice);
+    if(!(bid>0&&ask>bid)) throw new Error("стакан Binance пуст");
+    const mid=(bid+ask)/2;
+    const data={ts:Date.now(),px,ema9:ema*f,vwap:(vol?pv/vol:rawPx)*f,
+      atr:(tr/n)*f,high1h:Math.max(...highs.slice(-12))*f,
+      tb:qVol?tbQ/qVol:0.5,spread:(ask-bid)/mid*100};
+    scalpLive[c.b]={ts:Date.now(),ok:true,data};
+    livePx[c.b]={px,c24:(livePx[c.b]&&livePx[c.b].c24!=null)?livePx[c.b].c24:c.c24,
+      ts:Date.now(),src:"Binance"};
+    return scalpLive[c.b];
+  }).catch(err=>{
+    scalpLive[c.b]={ts:Date.now(),ok:false,
+      error:"Binance 5m/стакан недоступны для "+symbol};
+    return scalpLive[c.b];
+  }).then(rec2=>{ delete scalpPending[c.b]; return rec2; });
+  scalpPending[c.b]=p;
+  return p;
+}
+function horizonPlanHTML(c,horizon){
+  const plan=horizonPlan(c,horizon);
+  const pxCell=(label,px,sub)=>'<div class="hp"><div class="k">'+label+'</div><div class="v num">'
+    +(px==null?"—":fmtPx(px)+' <span class="mut">('+fmtDist(c,px)+')</span>')
+    +(sub?'<div class="mut" style="font-size:12.5px;font-weight:600">'+esc(sub)+'</div>':"")
+    +'</div></div>';
+  return '<div class="when-line '+plan.cls+'">'+esc(plan.when)+'</div>'
+    +'<div class="horizon-plan">'
+    +'<div class="hp"><div class="k">Состояние · направление</div><div class="v">'
+    +esc(plan.state)+' · '+esc(plan.dir)+'</div></div>'
+    +pxCell("Цена триггера",plan.triggerPx,plan.triggerText)
+    +pxCell("Цель",plan.targetPx,"ориентир, не обещание")
+    +pxCell("Инвалидация",plan.invalidPx,"ниже — идея горизонта сломана")
+    +'<div class="hp"><div class="k">Временной стоп</div><div class="v">'+esc(plan.timeStop)+'</div></div>'
+    +'<div class="hp"><div class="k">Размер риска</div><div class="v">'+esc(plan.risk)+'</div></div>'
+    +'</div><p class="horizon-note" style="margin:0">'+esc(plan.note)+'</p>';
+}
+function horizonBlockHTML(c){
+  return '<h3 class="block">Когда входить · горизонты сделки</h3>'
+    +'<div class="card" style="display:flex;flex-direction:column;gap:12px">'
+    +horizonSegHTML(horizonSel,"data-horizon-coin")
+    +'<div id="horizonPanel" style="display:flex;flex-direction:column;gap:12px">'
+    +horizonPlanHTML(c,horizonSel)+'</div></div>';
+}
+function bindHorizonBlock(c){
+  const panel=$("horizonPanel"); if(!panel) return;
+  const paint=()=>{
+    panel.innerHTML=horizonPlanHTML(c,horizonSel);
+    document.querySelectorAll("[data-horizon-coin]").forEach(b=>{
+      b.classList.toggle("on",b.dataset.horizonCoin===horizonSel);
+      b.setAttribute("aria-selected",b.dataset.horizonCoin===horizonSel);
+    });
+  };
+  document.querySelectorAll("[data-horizon-coin]").forEach(b=>b.addEventListener("click",()=>{
+    horizonSel=b.dataset.horizonCoin; haptic(); paint();
+    if(horizonSel==="scalp") loadScalp(c).then(()=>{ if(document.body.contains(panel)) paint(); });
+  }));
+  if(horizonSel==="scalp") loadScalp(c).then(()=>{ if(document.body.contains(panel)) paint(); });
+}
+
 /* --- блок решений в карточке монеты --- */
 function sigRowHTML(name,state,text){
   const mark=state==="ok"||state===1?'<span class="mark plus">✓</span>'
@@ -1659,7 +2058,8 @@ function sigRowHTML(name,state,text){
 function decisionHTML(c){
   const e=edgeScore(c), conf=confluence(c), fit=regimeFit(c), guard=falseSignalGuard(c);
   const r=fit.regime;
-  return '<h3 class="block">Система решений · edge, подтверждения, режим, ловушки</h3>'
+  return horizonBlockHTML(c)
+  +'<h3 class="block">Система решений · edge, подтверждения, режим, ловушки</h3>'
   +'<div class="card"><div class="edge-strip">'
   +'<div><div class="edge-big num" style="color:'+scoreColor(e.v*1.6)+'">'+e.v.toFixed(1).replace(".",decSep())+'</div>'
   +'<div class="mut" style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-top:2px">Edge Score · '+e.label+'</div></div>'
@@ -1757,12 +2157,12 @@ function renderPreTrade(c){
 function futureLines(){
   const byEdge=[...COINS].filter(c=>!isGone(c)).sort((a,b)=>edgeScore(b).v-edgeScore(a).v);
   const top=byEdge.slice(0,3);
-  const strong=byEdge.filter(c=>edgeScore(c).v>=30).length;
+  const strong=byEdge.filter(c=>edgeScore(c).v>=42).length;
   const top10=byEdge.slice(0,10);
   const tierMix=["A","B","C"].map(t=>t+" — "+top10.filter(c=>c.t===t).length).join(", ");
   const edgeLine="Не там, где самая высокая ранняя оценка, а где оценка переживает выход: "
     +top.map(c=>c.b+" "+edgeScore(c).v.toFixed(1).replace(".",decSep())).join(", ")
-    +". Заметный edge (30+) только у "+strong+" монет из "+COINS.length
+    +". Edge готовности (42+) только у "+strong+" монет из "+COINS.length
     +"; в топ-10 по edge тиры: "+tierMix+" — ликвидность выхода режет слабые монеты сильнее, чем оценка их поднимает.";
   const cand=COINS.filter(c=>c.ea>=58&&!isGone(c));
   const vetoN=cand.filter(c=>hasVeto(c)).length;
@@ -1886,9 +2286,13 @@ function toast(msg){
 
 /* verdict in plain language */
 function verdict(c){
-  if (isGone(c)) return "<b>Уже пошла.</b> "+fmtPct(c.r7)+" за 7 дней — это не ранний вход, а погоня за движением. Скрытое накопление ищут до такого роста, а не после.";
   const veto = hasVeto(c);
-  if (c.ea>=70 && !veto) return "<b>Сильный ранний кандидат.</b> Поток покупок уже виден, а цена ещё в базе. Дальше — график, разлоки и новости: оценка не отменяет проверку.";
+  const dst=decState(c);
+  if (dst.idx===5) return "<b>Уже пошла.</b> "+fmtPct(c.r7)+" за 7 дней — порог «уже пошла» от +15%: это не ранний вход, а погоня за движением. Скрытое накопление ищут до такого роста, а не после.";
+  if (dst.idx===4) return "<b>Не входить.</b> "+(veto?esc(vetoText(c)):"ловушек guard 3 и больше")+". Состояние Центра решений — «не входить», даже если ранняя оценка "+c.ea.toFixed(1).replace(".",decSep())+" выглядит заметной.";
+  if (dst.idx===3) return "<b>Зона входа.</b> Edge и ранняя оценка прошли жёсткие пороги, вето и серьёзных ловушек нет. Дальше — план частями, инвалидация и проверка новостей.";
+  if (dst.idx===2) return "<b>Готовиться, но входа пока нет.</b> Монета ближе всех к зоне, однако порог ранней оценки 72+ или edge 55+ ещё не выполнен полностью.";
+  if (c.ea>=62 && !veto) return "<b>Кандидат на наблюдение.</b> Ранняя оценка заметная, но состояние Центра решений — «"+dst.label.toLowerCase()+"»: edge, ликвидность выхода или ловушки не дают входа сейчас.";
   if (veto && c.ea>=55) return "<b>Оценка заметная, но есть вето.</b> "+esc(vetoText(c))+". Пока вето не снято проверкой, сигнал нельзя считать чистым.";
   if (c.ea>=60) return "<b>Кандидат на наблюдение.</b> Признаки раннего накопления есть, но не все сразу. Сила сигнала вырастет, если поток сохранится, а цена останется в базе.";
   if (c.sc>=58) return "<b>Накопление заметнее, чем ранний сигнал.</b> Поток сильный, но часть движения, похоже, уже случилась или база шире, чем хотелось бы.";
@@ -1896,7 +2300,7 @@ function verdict(c){
   return "<b>Сигнала скрытого накопления нет.</b> Поток, база и объём не складываются в картину тихой нарезки крупным покупателем.";
 }
 function classBadge(c){
-  if (isGone(c)) return '<span class="badge gone">уже пошла</span>';
+  if (c.r7>=15) return '<span class="badge gone">уже пошла</span>';
   if (c.cls.indexOf("watchlist")>=0) return '<span class="badge ok">раннее накопление</span>';
   if (c.cls.indexOf("слабый")>=0) return '<span class="badge" style="background:var(--amber-dim);color:var(--amber)">слабый сигнал</span>';
   return "";
@@ -2082,7 +2486,7 @@ function renderHomeLists(){
 
 function tapeRow(c,valHTML,sub){
   return '<button class="tape-row" data-open="'+esc(c.b)+'"><span class="sym">'+esc(c.b)+'</span>'
-    +qualityBadge(c)+(isGone(c)?'<span class="badge gone">уже пошла</span>':'')
+    +qualityBadge(c)+(c.r7>=15?'<span class="badge gone">уже пошла</span>':'')
     +'<span class="sub num">'+sub+'</span><span class="val num">'+valHTML+'</span></button>';
 }
 function renderTape(){
@@ -2438,7 +2842,6 @@ function openCoin(sym){
   +'<button class="btn" id="dCmp">'+(inCmp?"⊕ В сравнении":"⊕ Сравнить")+'</button>'
   +'<button class="btn" id="dAlerts">🔔 Пороги</button>'
   +'<button class="btn" id="dCopy">Копировать карточку</button>'
-  +'<button class="btn" id="dShare">Поделиться</button>'
   +'<a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.bybit.com/trade/usdt/'+encodeURIComponent(c.b)+'USDT">Bybit ↗</a>'
   +'</div>'
   +(inWatch?'<p class="mut" style="font-size:12.5px;margin-top:8px">События по порогам появятся в «Моих монетах». Push в Telegram — только по важным сигналам агента.</p>':'')
@@ -2516,10 +2919,10 @@ function openCoin(sym){
     setTimeout(()=>{ const el=document.getElementById("watch-"+c.b); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); },60);
   });
   $("dCopy").addEventListener("click",()=>copyText(cardText(c),"Карточка "+c.b+" скопирована"));
-  $("dShare").addEventListener("click",()=>shareCard(c));
   renderProPanels(c);
   renderRiskCalc(c);
   renderPreTrade(c);
+  bindHorizonBlock(c);
   bindRows($("sheetIn"));
   loadChart(c);
   loadLivePanels(c);
@@ -2722,7 +3125,7 @@ function openCompare(){
 
 /* ---------- refresh + live ---------- */
 function refreshLists(){
-  renderHomeLists(); if(typeof renderImportant==="function") renderImportant(); renderScreener(); renderCandidates(); renderJournal(); renderPresetChips();
+  renderHomeLists(); if(typeof renderDecisions==="function") renderDecisions(); renderScreener(); renderCandidates(); renderJournal(); renderPresetChips();
   if(typeof renderHomeExtras==="function") renderHomeExtras();
   if(currentView==="my" && typeof renderMy==="function") renderMy();
   updateNavBadges();
@@ -2740,8 +3143,8 @@ let notifEvents = [];
 let recentViewed = [];
 let searchHistory = [];
 let prefs = {density:"normal", preset:"early", tier:"", early:"0", sort:"ea", hide:"", vol:"0", fdv:"0",
-  scale:100, theme:"auto", fontScale:1, showWeak:true, animations:true, numLang:"ru", currency:"USD",
-  edgeImportant:30, minQv:0, hideVeto:false, hideGone15:false, cleanABDefault:false};
+  scale:100, theme:"dark", fontScale:1, showWeak:true, animations:true, numLang:"ru", currency:"USD",
+  edgeImportant:42, minQv:0, hideVeto:false, hideGone15:false, cleanABDefault:false};
 let globalNotif = {onlyImportant:true, quietStart:"23:00", quietEnd:"08:00", quietEnabled:true};
 let notifFilter = "all";
 let simThreshold = 60;
@@ -2870,9 +3273,9 @@ function alertCandidates(c,st,source){
     if(unlockVeto(c)) cand.push(["unlock","warning",sym+": разлок "+KNOWN_UNLOCKS[sym].label,
       KNOWN_UNLOCKS[sym].detail+" — вето раннего сигнала до события"]);
     const e=edgeScore(c);
-    if(e.v>=(prefs.edgeImportant||30)&&!hasVeto(c)&&!isGone(c))
+    if(e.v>=(prefs.edgeImportant||42)&&!hasVeto(c)&&!isGone(c))
       cand.push(["edge","important",sym+": Edge Score "+e.v.toFixed(1).replace(".",decSep()),
-        "Порог важного edge "+(prefs.edgeImportant||30)+" достигнут · "+e.label
+        "Порог важного edge "+(prefs.edgeImportant||42)+" достигнут · "+e.label
         +" · guard: "+falseSignalGuard(c).verdict]);
     return cand;
 }
@@ -2916,14 +3319,21 @@ function digestData(){
   return {cleanTop,weakTop,unlocks,highFdv,eaUp,eaDown,liveMovers};
 }
 function digestActionText(d){
-  const top=d.cleanTop[0];
+  /* дайджест говорит теми же состояниями, что Центр решений:
+     покупка частями — только в зоне входа, иначе ждать триггер */
+  const ranked=COINS.map(c=>({c,st:decState(c)}))
+    .sort((a,b)=>(b.st.idx===3)-(a.st.idx===3)||(b.st.idx===2)-(a.st.idx===2)
+      ||b.st.readiness-a.st.readiness);
+  const top=ranked[0], plan=horizonPlan(top.c,"swing");
   const vetoNames=d.unlocks.map(c=>c.b).join(" и ");
-  const doPart=top
-    ? "Делать: смотреть "+top.b+" (ранняя "+top.ea.toFixed(1).replace(".",decSep())+", качество "
-      +signalQuality(top).grade+" · "+signalQuality(top).statusLabel+") частями у базы "
-      +fmtPx(top.lo)+"–"+fmtPx(top.hi)+", размер — от риска в карточке монеты, а не от желания."
-    : "Делать: ждать — чистых ранних кандидатов в этом скане нет, тишина тоже сигнал.";
-  const dontPart="Не делать: не гнаться за уже выросшими"
+  const doPart=top.st.idx===3
+    ? "Делать: "+top.c.b+" в зоне входа (edge "+decNum(top.st.e.v)+", ранняя "
+      +decNum(top.c.ea)+") — вход частями по плану, размер от риска, инвалидация "
+      +fmtPx(top.c.lo)+"."
+    : "Делать: сейчас входа нет. Ближе всех "+top.c.b+" — "+top.st.label.toLowerCase()
+      +" (edge "+decNum(top.st.e.v)+", ранняя "+decNum(top.c.ea)+"). "
+      +plan.when+".";
+  const dontPart="Не делать: не покупать вне зоны входа и не гнаться за уже выросшими"
     +(vetoNames?" и не брать "+vetoNames+" до разлока, несмотря на оценку":"")
     +"; оценка не обещает рост.";
   return {doPart,dontPart};
@@ -3156,7 +3566,7 @@ function renderAlertBudget(){
         +'<button class="btn small primary" id="raiseThrBtn">Поднять пороги всех монет</button></div>'
       : '<p class="mut" style="font-size:13px;margin:11px 0 0"><b style="color:var(--green)">Бюджет в норме:</b> '
         +'фильтр пропускает только важное, слабые события остаются в ленте без push. '
-        +'Порог важного Edge Score сейчас '+(prefs.edgeImportant||30)+' — меняется в «Настройках».</p>')
+        +'Порог важного Edge Score сейчас '+(prefs.edgeImportant||42)+' — меняется в «Настройках».</p>')
     +'<p class="mut" style="font-size:12.5px;margin:9px 0 0">Расчёт по текущим порогам, снимку скана'
     +(lastLiveTs?' и live-ценам '+liveTimeStr(lastLiveTs):' (live ещё не обновлялся)')
     +'. Push в Telegram присылает агент только по важным сигналам; здесь — честный прогноз шума приложения.</p>';
@@ -3665,8 +4075,11 @@ function renderRiskCalc(c){
   const el=$("riskCalc"); if(!el) return;
   const inv=c.lo*0.99;
   const entry0=liveOf(c)?liveOf(c).px:c.px;
-  const q=signalQuality(c);
+  const q=signalQuality(c), dst=decState(c);
   el.innerHTML='<div class="card"><div id="planReady">'+planReadyHTML(c)+'</div>'
+    +(dst.idx<3?'<div class="plan-warn" style="background:var(--amber-dim);border-color:rgba(240,185,11,.45);color:var(--amber-text)">'
+        +'<b>Сейчас не зона входа</b> (состояние «'+dst.label.toLowerCase()+'»): план ниже — '
+        +'арифметика риска на будущее. '+esc(horizonPlan(c,"swing").when)+'.</div>':"")
     +(q.status==="veto"?'<div class="plan-warn"><b>План справочный:</b> сигнал под вето — '+esc(vetoText(c))
         +'. Сначала снять вето проверкой, потом думать о входе.</div>'
       :isGone(c)?'<div class="plan-warn"><b>Монета уже пошла</b> ('+fmtPct(c.r7)+' за 7д): это не ранний вход у базы, '
@@ -4111,7 +4524,7 @@ function renderSettings(){
     +'<div class="card set-group"><h3>Настройки будущего</h3>'
     +'<p class="mut" style="font-size:12.5px;margin:0 0 4px">Пороги системы решений: Edge Score, ликвидность выхода и фильтры по умолчанию.</p>'
     +segRow("edgeImportant","Порог Edge Score для «только важное»","Монета из watchlist с edge не ниже порога без вето даёт важное событие; видно в Alert Budget",
-      [[20,"20"],[25,"25"],[30,"30"],[35,"35"],[40,"40"]],prefs.edgeImportant)
+      [[35,"35"],[42,"42"],[55,"55"]],prefs.edgeImportant)
     +segRow("minQv","Минимальный объём выхода","Скринер скрывает монеты с оборотом спота 24ч ниже порога (пресет «Тонкий объём» не трогается)",
       [[0,"Любой"],[50000,"$50 тыс"],[150000,"$150 тыс"],[500000,"$500 тыс"],[1000000,"$1 млн"]],prefs.minQv)
     +toggleRow("hideVeto","Скрывать монеты с вето","В скринере по умолчанию, кроме пресета тонкого объёма",prefs.hideVeto)
@@ -4128,6 +4541,27 @@ function renderSettings(){
     +'<div class="kv"><span class="k">Live-цены</span><span class="v">кэш 60 секунд, защита от повторных запросов</span></div>'
     +'<div class="kv"><span class="k">Без сети / live недоступен</span><span class="v">полный офлайн-снимок скана, ошибки API — человеческим языком</span></div>'
     +'<p class="mut" style="font-size:13px;line-height:1.6;margin:11px 0 0">'
+    +'<b style="color:var(--text)">3.3.1 · исправлены пороги зоны входа после аудита:</b> '
+    +'зона входа только при edge 55+, ранней 72+, без вето, guard без красных ловушек '
+    +'и максимум 1 слабая, Unlock Pressure ниже 70, Liquidity Trap ниже 50, рост 7д ниже 15%; '
+    +'готовиться — edge 42+, ранняя 65+, ловушек максимум 1; следить — ранняя 62+ или edge 35+; '
+    +'не входить — вето или ловушек 3+; уже пошла — рост 7д 15%+. Edge Score совпадает с ботом '
+    +'(качество A=1/B=0,8/C=0,45, ликвидность ступенями по обороту, вето ×0,25): JST около 55, '
+    +'KNC около 36,6, OPEN около 46,9, но следить из-за Unlock Pressure 81 и 2 ловушек. '
+    +'На текущем снимке вердикт «СЕЙЧАС ВХОДА НЕТ», в зоне входа 0 монет. '
+    +'Data Quality вычитает предупреждения и FDV/mcap от 2,5. '
+    +'Добавлены горизонты сделки — скальп (минуты–часы, только по live 5m Binance, стакану и спреду; '
+    +'без live «нет данных, не входить»), внутри дня, свинг и позиция: состояние, направление, '
+    +'когда входить одной строкой, триггер и расстояние до него, цель, инвалидация, временной стоп '
+    +'и размер риска. Интерфейс осовременен: липкий вердикт с переключателем горизонтов, крупные статусы, '
+    +'тёмная тема по умолчанию.<br>'
+    +'<b style="color:var(--text)">3.3.0 · Центр решений:</b> первый экран — один вердикт '
+    +'(«СЕЙЧАС ВХОДА НЕТ» / «ЕСТЬ МОНЕТА В ЗОНЕ ВХОДА» / «ГОТОВИТЬСЯ») с направлением-уклоном и причиной '
+    +'по цифрам; лестница состояний НЕТ СИГНАЛА → СЛЕДИТЬ → ГОТОВИТЬСЯ → ЗОНА ВХОДА → ИНВАЛИДАЦИЯ; '
+    +'максимум 3 монеты (ближайшая к входу, лучший edge, главная ловушка) с триггером, расстоянием до него, '
+    +'инвалидацией, размером риска и кнопкой слежения за сменой состояния; воронка рынка одной строкой; '
+    +'блок «Агент сам напишет, когда» с порогами анти-спама; навигация Решения · Скринер · Кандидаты · '
+    +'Мои монеты · Ещё.<br>'
     +'<b style="color:var(--text)">3.2.0 · раздел «Важное»:</b> первый экран — вердикт дня и максимум 5 карточек '
     +'(лучший edge, лучший ранний, лучшая слабая, главная ловушка, ближайшее событие) со статусом '
     +'СМОТРЕТЬ / ОСТОРОЖНО / НЕ ВХОДИТЬ / УЖЕ ПОШЛА, условием входа и инвалидацией; рекомендации блоком '
@@ -4172,9 +4606,9 @@ function renderSettings(){
     });
   });
   $("resetSettingsBtn").addEventListener("click",()=>{
-    Object.assign(prefs,{scale:100,theme:"auto",density:"normal",fontScale:1,
+    Object.assign(prefs,{scale:100,theme:"dark",density:"normal",fontScale:1,
       showWeak:true,animations:true,numLang:"ru",currency:"USD",
-      edgeImportant:30,minQv:0,hideVeto:false,hideGone15:false,cleanABDefault:false});
+      edgeImportant:42,minQv:0,hideVeto:false,hideGone15:false,cleanABDefault:false});
     saveState(); applyAppearance(); renderSettings(); refreshLists();
     toast("Настройки сброшены к значениям по умолчанию");
   });
@@ -4182,129 +4616,280 @@ function renderSettings(){
 
 
 /* ================================================================
-   v3.2 «ВАЖНОЕ»: первый экран — вердикт дня, максимум 5 карточек
-   и рекомендации. Всё считается из снимка скана существующими
-   механизмами (edge, качество, guard, вето, разлоки); формулировки —
-   статус и условия, не приказ покупать и не обещание доходности.
+   v3.3.1 «ЦЕНТР РЕШЕНИЙ»: первый экран отвечает на один вопрос —
+   что закупать сейчас, когда и в каком направлении, и как не
+   пропустить смену состояния. Один вердикт, лестница состояний,
+   максимум 3 монеты, воронка рынка и блок «агент сам напишет».
+   Пороги выровнены с ботом после аудита, мягких порогов нет:
+   ЗОНА ВХОДА — edge 55+, ранняя 72+, без вето, guard без красных
+   ловушек и максимум 1 слабая, Unlock Pressure ниже 70,
+   Liquidity Trap ниже 50, рост 7д ниже 15%.
+   ГОТОВИТЬСЯ — edge 42+, ранняя 65+, ловушек максимум 1,
+   Unlock Pressure ниже 70, Liquidity Trap ниже 50.
+   СЛЕДИТЬ — ранняя 62+ или edge 35+, если не выше.
+   НЕ ВХОДИТЬ — вето или ловушек 3+. УЖЕ ПОШЛА — рост 7д 15%+.
+   На текущем снимке зоны входа нет: ближе всех JST — готовиться.
+   Направление — уклон по данным, не приказ; доходность не обещается.
    ================================================================ */
-function impStatus(c){
-  if(isGone(c)) return ["УЖЕ ПОШЛА","st-gone"];
-  const g=falseSignalGuard(c);
-  if(hasVeto(c)||g.verdict==="нельзя") return ["НЕ ВХОДИТЬ","st-no"];
-  if(g.verdict==="осторожно"||signalQuality(c).status!=="clean"||edgeScore(c).v<22)
-    return ["ОСТОРОЖНО","st-caution"];
-  return ["СМОТРЕТЬ","st-watch"];
+const DEC_STEPS=["НЕТ СИГНАЛА","СЛЕДИТЬ","ГОТОВИТЬСЯ","ЗОНА ВХОДА","НЕ ВХОДИТЬ","УЖЕ ПОШЛА"];
+function decNum(v,d){ return v.toFixed(d==null?1:d).replace(".",decSep()); }
+function decState(c){
+  const e=edgeScore(c), g=falseSignalGuard(c), q=signalQuality(c);
+  const unlock=unlockPressure(c), trap=liquidityTrap(c);
+  /* готовность к зоне — слабейшее из двух главных порогов; нужна
+     только для сортировки «ближе всех», состояние она не повышает */
+  const readiness=Math.min(e.v/55,c.ea/72);
+  let idx;
+  if(c.r7>=15) idx=5;
+  else if(hasVeto(c)||g.total>=3) idx=4;
+  else if(e.v>=55&&c.ea>=72&&g.bads===0&&g.warns<=1
+    &&unlock.v<70&&trap.v<50&&c.r7<15) idx=3;
+  else if(e.v>=42&&c.ea>=65&&g.total<=1&&unlock.v<70&&trap.v<50) idx=2;
+  else if(c.ea>=62||e.v>=35) idx=1;
+  else idx=0;
+  return {idx,label:DEC_STEPS[idx],e,g,q,unlock,trap,readiness};
 }
-function impWhy(c){
+/* триггер подтверждения — дневное закрытие выше верхней трети базы
+   снимка (lo..hi); расстояние честно от цены снимка */
+function decTrigger(c){
+  const px=c.lo+(2/3)*(c.hi-c.lo);
+  return {px,dist:(px/c.px-1)*100};
+}
+function decDirection(c,st){
+  if(st.idx>=4) return ["↘","избегать","avoid"];
+  const plus=(c.tb14>=0.52?1:0)+(c.ex14>=5?1:0)+(c.cvd>=0.03?1:0);
+  const minus=(c.tb14<=0.485?1:0)+(c.ex14<=-5?1:0)+(c.cvd<=-0.03?1:0);
+  if(plus>=2) return ["↗","лонг-уклон по данным",""];
+  if(minus>=2) return ["↘","избегать","avoid"];
+  if(plus===1) return ["↗","нейтрально, слабый лонг-уклон","neutral"];
+  return ["→","нейтрально","neutral"];
+}
+function decWhy(c){
   if(c.rsn&&c.rsn.length) return c.rsn[0];
-  return "ранняя оценка "+c.ea.toFixed(1).replace(".",decSep())
-    +", taker-buy 14д "+(c.tb14*100).toFixed(1).replace(".",decSep())+"%";
+  return "ранняя оценка "+decNum(c.ea)+", taker-buy 14д "+decNum(c.tb14*100)+"%";
 }
-function impCondition(c){
-  if(isGone(c)) return "откат к базе и повторное сжатие волатильности — погоня за ценой здесь не ранний вход";
-  if(unlockVeto(c)) return "событие разлока "+KNOWN_UNLOCKS[c.b].label+" пройдёт, и поток покупок после него не развалится";
-  if(hasVeto(c)) return "вето снимется проверкой: "+vetoText(c);
-  const g=falseSignalGuard(c);
-  if(g.verdict!=="можно смотреть"){
-    const t=g.traps.find(x=>x.state!=="ok");
-    return "пункт guard «"+(t?t.name:"ловушки")+"» перестанет быть жёлтым на следующем скане";
+function decTrapNames(st){
+  return st.g.traps.filter(x=>x.state!=="ok").map(x=>x.name).join(", ");
+}
+function decNext(c,st){
+  const t=decTrigger(c);
+  if(st.idx===3) return "уже в зоне входа: edge 55+, ранняя 72+, вето и серьёзных ловушек нет. "
+    +"Идея жива, пока дневное закрытие выше минимума базы "+fmtPx(c.lo)
+    +"; подтверждение — закрытие выше триггера "+fmtPx(t.px)+" ("+fmtPct(t.dist)+").";
+  if(st.idx===5) return "цена уже пошла "+fmtPct(c.r7)+" за 7д при пороге +15% — "
+    +"ранний вход упущен, догонять нельзя. Триггер "+fmtPx(t.px)
+    +" ("+fmtPct(t.dist)+") до остывания цены не работает.";
+  if(st.idx===4){
+    const cause=hasVeto(c)?"вето: "+vetoText(c)
+      :"ловушек guard "+st.g.total+" из 7 ("+decTrapNames(st)+") при пределе 2";
+    return "входа нет, пока не снята причина — "+cause
+      +". Триггер "+fmtPx(t.px)+" ("+fmtPct(t.dist)+") до этого не работает.";
   }
-  if(edgeScore(c).liq.thin) return "оборот спота вырастет выше тонкого (сейчас "+fmtMoney(c.qv)+" за 24ч) — выход станет рабочим";
-  return "поток покупок удержится на следующем скане, а цена останется в базе (позиция "
-    +Math.round(c.pos*100)+"% диапазона)";
+  if(st.idx===2){
+    const gaps=[];
+    if(c.ea<72) gaps.push("ранняя оценка +"+decNum(72-c.ea)+" до 72 (сейчас "+decNum(c.ea)+")");
+    if(st.e.v<54.95) gaps.push("edge +"+decNum(55-st.e.v)+" до 55 (сейчас "+decNum(st.e.v)+")");
+    if(st.g.bads>0||st.g.warns>1) gaps.push("guard без красных и максимум 1 слабая ловушка "
+      +"(сейчас красных "+st.g.bads+", слабых "+st.g.warns+": "+decTrapNames(st)+")");
+    if(st.unlock.v>=70) gaps.push("Unlock Pressure ниже 70 (сейчас "+st.unlock.v+")");
+    if(st.trap.v>=50) gaps.push("Liquidity Trap ниже 50 (сейчас "+st.trap.v+")");
+    if(!gaps.length) gaps.push("поток удержится на следующем скане");
+    return "до зоны входа нужно: "+gaps.join("; ")+". До этого входа нет.";
+  }
+  if(st.idx===1){
+    const gaps=[];
+    if(c.ea<65) gaps.push("ранняя оценка +"+decNum(65-c.ea)+" до 65 (сейчас "+decNum(c.ea)+")");
+    if(st.e.v<42) gaps.push("edge +"+decNum(42-st.e.v)+" до 42 (сейчас "+decNum(st.e.v)+")");
+    if(st.g.total>1) gaps.push("ловушек guard максимум 1 (сейчас "+st.g.total+": "+decTrapNames(st)+")");
+    if(st.unlock.v>=70) gaps.push("Unlock Pressure ниже 70 (сейчас "+st.unlock.v+")");
+    if(st.trap.v>=50) gaps.push("Liquidity Trap ниже 50 (сейчас "+st.trap.v+")");
+    if(!gaps.length) gaps.push("поток удержится на следующем скане");
+    return "до «готовиться» нужно: "+gaps.join("; ")+".";
+  }
+  return "до «следить» нужна ранняя оценка 62+ или edge 35+ без вето "
+    +"(сейчас ранняя "+decNum(c.ea)+", edge "+decNum(st.e.v)+").";
 }
-function impCardHTML(role,c,extra){
-  const st=impStatus(c), e=edgeScore(c);
-  return '<div class="imp-card"><div class="imp-role">'+esc(role)+'</div>'
+function decRisk(c,st){
+  if(st.idx>=4) return "0 — не входить, пока состояние «"+st.label.toLowerCase()+"».";
+  const stopDist=(1-c.lo/c.px)*100;
+  const riskPct=st.e.liq.thin?0.25:0.5;
+  const posPct=stopDist>0?riskPct/(stopDist/100):0;
+  return (st.idx===3?"риск ≤":"после входа в зону риск ≤")+decNum(riskPct,2)
+    +"% депозита ⇒ позиция ≈"+decNum(posPct)+"% депозита при инвалидации "
+    +fmtPct(-stopDist)+" до минимума базы; потолок по выходу "+fmtMoney(0.1*(c.qv||0))
+    +" (10% дневного оборота "+fmtMoney(c.qv)+")"
+    +(st.e.liq.thin?" — выход тонкий, размер резать первым":"")+".";
+}
+function decLadderHTML(idx){
+  return '<div class="dec-ladder" role="img" aria-label="Состояние: '+DEC_STEPS[idx]+'">'
+    +DEC_STEPS.map((s,i)=>{
+      const cls=i===idx?"cur s"+idx:(i<idx&&idx<4?"done":"todo")+(i>=4?" invalid":"");
+      return '<div class="dec-step '+cls+'">'+s+'</div>';
+    }).join("")+'</div>';
+}
+function decCardHTML(role,c,st,extraWhy){
+  const dir=decDirection(c,st), t=decTrigger(c), inWatch=watch.has(c.b);
+  const edgeTarget=st.idx>=2?"55":"42", eaTarget=st.idx>=2?"72":"65";
+  return '<div class="imp-card dec-card"><div class="imp-role">'+esc(role)+'</div>'
     +'<div class="imp-head"><span class="imp-sym">'+esc(c.b)+'</span>'
-    +'<span class="badge st-big '+st[1]+'">'+st[0]+'</span>'
+    +'<span class="dec-state s'+st.idx+'">'+st.label+'</span>'
     +'<span class="badge tier'+c.t+'">тир '+c.t+'</span>'+qualityBadge(c)+'</div>'
-    +'<div class="imp-nums num"><span>edge <b>'+e.v.toFixed(1).replace(".",decSep())+'</b></span>'
-    +'<span>ранняя <b>'+c.ea.toFixed(1).replace(".",decSep())+'</b></span>'
+    +'<div class="dec-dirline"><span class="arr">'+dir[0]+'</span> '+esc(dir[1])+'</div>'
+    +decLadderHTML(st.idx)
+    +'<div class="imp-nums num"><span>edge <b>'+decNum(st.e.v)+'</b> / '+edgeTarget+'</span>'
+    +'<span>ранняя <b>'+decNum(c.ea)+'</b> / '+eaTarget+'</span>'
     +'<span>цена <b data-px-for="'+esc(c.b)+'">'+fmtPx(liveOf(c)?liveOf(c).px:c.px)+'</b></span>'
     +'<span>7д <b class="'+pctCls(c.r7)+'">'+fmtPct(c.r7)+'</b></span></div>'
-    +'<div class="imp-line"><span class="k">Почему: </span>'+esc(extra||impWhy(c))+'</div>'
-    +'<div class="imp-line"><span class="k">Условие входа: </span>'+esc(impCondition(c))+'.</div>'
-    +'<div class="imp-line"><span class="k">Инвалидация: </span>дневное закрытие ниже минимума базы '
-    +fmtPx(c.lo)+' ломает идею.</div>'
-    +'<button class="btn small" data-open="'+esc(c.b)+'">Карточка '+esc(c.b)+' →</button></div>';
+    +'<div class="imp-nums num"><span>ловушек guard <b>'+st.g.total+'</b> из 7</span>'
+    +'<span>Unlock Pressure <b>'+st.unlock.v+'</b> / ниже 70</span>'
+    +'<span>Liquidity Trap <b>'+st.trap.v+'</b> / ниже 50</span></div>'
+    +horizonPlanHTML(c,horizonSel)
+    +'<div class="imp-line"><span class="k">Почему: </span>'+esc(extraWhy||decWhy(c))+'</div>'
+    +'<div class="dec-next"><span class="k">Следующая ступень свинга: </span>'+esc(decNext(c,st))+'</div>'
+    +'<div class="dec-actions">'
+    +'<button class="btn small'+(inWatch?" primary":"")+'" data-follow="'+esc(c.b)+'">'
+    +(inWatch?"✓ Слежение за состоянием включено":"Следить за сменой состояния")+'</button>'
+    +'<button class="btn small" data-open="'+esc(c.b)+'">Карточка '+esc(c.b)+' →</button>'
+    +'</div></div>';
 }
-function renderImportant(){
-  const vEl=$("impVerdict"), cEl=$("impCards"), rEl=$("impRecs");
-  if(!vEl||!cEl||!rEl) return;
+function renderDecisions(){
+  const vEl=$("decVerdict"), fEl=$("decFunnel"), cEl=$("decCards"), aEl=$("decAgent");
+  if(!vEl||!fEl||!cEl||!aEl) return;
+  const all=COINS.map(c=>({c,st:decState(c)}));
+  const zone=all.filter(x=>x.st.idx===3)
+    .sort((a,b)=>b.st.readiness-a.st.readiness);
+  const prep=all.filter(x=>x.st.idx===2)
+    .sort((a,b)=>b.st.readiness-a.st.readiness);
+  const watchList=all.filter(x=>x.st.idx===1)
+    .sort((a,b)=>b.st.readiness-a.st.readiness);
+  const nearest=(zone[0]||prep[0]||watchList[0]
+    ||[...all].filter(x=>x.st.idx<4).sort((a,b)=>b.st.readiness-a.st.readiness)[0]);
+  const bestEdge=[...all].filter(x=>!hasVeto(x.c)&&x.c.r7<15&&x.c!==nearest.c)
+    .sort((a,b)=>b.st.e.v-a.st.e.v)[0];
+  const trap=[...all].filter(x=>x.c.ea>=62&&x.st.idx>=4)
+    .sort((a,b)=>b.c.ea-a.c.ea)[0];
   const r=marketRegime(), btc=byBase["BTC"], eth=byBase["ETH"];
-  const clean=COINS.filter(c=>!isGone(c)&&!hasVeto(c));
-  const byEdge=[...clean].sort((a,b)=>edgeScore(b).v-edgeScore(a).v);
-  const bestEdge=byEdge[0];
-  const bestEarly=[...clean].sort((a,b)=>b.ea-a.ea)[0];
-  const bestWeak=[...clean].filter(c=>c.t==="C").sort((a,b)=>b.wk-a.wk)[0]
-    ||[...clean].sort((a,b)=>b.wk-a.wk)[0];
-  const trap=[...COINS].filter(c=>c.ea>=55&&(hasVeto(c)||isGone(c)))
-    .sort((a,b)=>b.ea-a.ea)[0];
-  const nextUnlock=Object.keys(KNOWN_UNLOCKS).map(s=>byBase[s]).filter(Boolean)
-    .filter(c=>unlockDays(c)!=null&&unlockDays(c)>=0)
-    .sort((a,b)=>unlockDays(a)-unlockDays(b))[0];
-  const strong=byEdge.filter(c=>edgeScore(c).v>=30).length;
-  const watchable=byEdge.filter(c=>impStatus(c)[0]==="СМОТРЕТЬ").length;
-  let day,dayWhy;
-  if(bestEdge&&edgeScore(bestEdge).v>=40&&impStatus(bestEdge)[0]==="СМОТРЕТЬ"){
-    day="Есть кандидат — смотреть условия, не гнаться";
-    dayWhy=bestEdge.b+": edge "+edgeScore(bestEdge).v.toFixed(1).replace(".",decSep())
-      +" без вето, статус СМОТРЕТЬ. Это ранжирование внимания по снимку, а не обещание роста: "
-      +"условие входа и инвалидация — в карточке ниже.";
-  } else if(strong>0||watchable>0){
-    day="Смотреть watchlist — сильного кандидата пока нет";
-    dayWhy="Заметный edge (30+) без вето у "+strong+" монет из "+COINS.length
-      +", статус СМОТРЕТЬ у "+watchable+". Лучший edge — "
-      +(bestEdge?bestEdge.b+" "+edgeScore(bestEdge).v.toFixed(1).replace(".",decSep()):"—")
-      +": условия входа ещё не сложились полностью, поэтому статус — наблюдение.";
+  const coinBtn=x=>'<button class="link-btn" data-open="'+esc(x.c.b)+'">'+esc(x.c.b)+'</button>';
+  let kind,title,dir,reason;
+  if(zone.length){
+    kind="zone"; title="ЕСТЬ МОНЕТА В ЗОНЕ ВХОДА";
+    dir=decDirection(nearest.c,nearest.st);
+    reason=zone.map(x=>coinBtn(x)+" (edge "+decNum(x.st.e.v)+", ранняя "+decNum(x.c.ea)+")")
+      .join(" и ")
+      +" прошли все пороги сразу: edge 55+, ранняя 72+, без вето, guard без красных "
+      +"ловушек и максимум 1 слабая, Unlock Pressure ниже 70, Liquidity Trap ниже 50, "
+      +"рост 7д ниже 15%. Остальные "+(COINS.length-zone.length)+" монет зону входа не прошли.";
   } else {
-    day="Входить рано — чистого edge в снимке нет";
-    dayWhy="Ни одна монета без вето не набирает заметный edge: оценки режутся тонким выходом, "
-      +"ловушками guard или уже случившимся движением. Честный статус дня — ждать следующий скан.";
+    /* зоны нет — главный вердикт всегда «входа нет», даже если кто-то
+       на ступени «готовиться»: готовиться не значит покупать */
+    kind=prep.length?"prep":"none";
+    title="СЕЙЧАС ВХОДА НЕТ. Ближе всех "+nearest.c.b+" — "+nearest.st.label;
+    dir=decDirection(nearest.c,nearest.st);
+    const t=decTrigger(nearest.c);
+    reason="Ни одна монета из "+COINS.length+" не прошла пороги зоны входа "
+      +"(edge 55+, ранняя 72+, без вето, guard без красных ловушек и максимум 1 слабая, "
+      +"Unlock Pressure ниже 70, Liquidity Trap ниже 50, рост 7д ниже 15%). Ближе всех "
+      +coinBtn(nearest)+": edge "+decNum(nearest.st.e.v)+", ранняя "+decNum(nearest.c.ea)
+      +", состояние «"+nearest.st.label.toLowerCase()+"», триггер "+fmtPx(t.px)
+      +" ("+fmtPct(t.dist)+"). "+decNext(nearest.c,nearest.st)
+      +" Честный ответ снимка — ждать смену состояния, а не гнаться.";
   }
-  vEl.innerHTML='<div class="imp-market">Рынок: <b>'+esc(r.label)+'</b> · BTC <b class="num">'
-    +fmtPx(btc.px)+'</b> <span class="num '+pctCls(btc.r7)+'">'+fmtPct(btc.r7)+' за 7д</span>'
+  vEl.className="card dec-verdict "+kind;
+  vEl.innerHTML='<div class="dec-kicker">Центр решений · что закупать, когда и куда</div>'
+    +'<div class="dec-title">'+esc(title)+'</div>'
+    +'<span class="dec-dir '+dir[2]+'"><span class="arr">'+dir[0]+'</span>'+esc(dir[1])+'</span>'
+    +'<p class="dec-reason">'+reason+'</p>'
+    +'<div class="dec-market">Рынок: <b>'+esc(r.label)+'</b> · BTC <b class="num">'+fmtPx(btc.px)
+    +'</b> <span class="num '+pctCls(btc.r7)+'">'+fmtPct(btc.r7)+' за 7д</span>'
     +' · ETH <span class="num '+pctCls(eth.r7)+'">'+fmtPct(eth.r7)+' за 7д</span>'
     +' · Fear &amp; Greed <b class="num">'+r.fg+'</b> · ширина рынка <b class="num">'+r.breadth
-    +'%</b> монет в плюсе за 7д · снимок '+scanDateStr()+'</div>'
-    +'<div class="imp-day">'+esc(day)+'</div>'
-    +'<p class="imp-why">'+esc(dayWhy)+'</p>';
+    +'%</b> монет в плюсе за 7д · снимок '+scanDateStr()
+    +'. Направление — уклон по данным снимка, не приказ и не обещание доходности.</div>';
+  bindRows(vEl);
+  const sticky=$("decSticky");
+  if(sticky){
+    const hz=HORIZONS.find(h=>h[0]===horizonSel);
+    sticky.innerHTML='<div class="dec-sticky-title">'+esc(title)
+      +' <span class="mut">· горизонт: '+esc(hz[1].toLowerCase())+' ('+esc(hz[2])+')</span></div>'
+      +horizonSegHTML(horizonSel,"data-horizon-dec");
+    sticky.querySelectorAll("[data-horizon-dec]").forEach(b=>b.addEventListener("click",()=>{
+      horizonSel=b.dataset.horizonDec; haptic(); renderDecisions();
+      if(horizonSel==="scalp"){
+        const syms=[nearest,bestEdge,trap].filter(Boolean).map(x=>x.c);
+        Promise.all(syms.map(c=>loadScalp(c))).then(()=>renderDecisions());
+      }
+    }));
+  }
+  /* воронка: каждая ступень — подмножество предыдущей, цифры считаются
+     из снимка по правилам бота. «Чистые A/B» — качество A/B (ранняя 62+,
+     вето у A/B нет по определению качества), поэтому «без вето» честно
+     равна предыдущей ступени; edge 42+ — порог ступени «готовиться». */
+  const cleanAB=all.filter(x=>x.st.q.grade==="A"||x.st.q.grade==="B");
+  const noVeto=cleanAB.filter(x=>!hasVeto(x.c));
+  const edgePass=noVeto.filter(x=>x.st.e.v>=42);
+  const fstep=(n,l,last)=>'<div class="dec-fstep'+(last?" last":"")+'"><div class="n num">'+n
+    +'</div><div class="l">'+l+'</div></div>';
+  fEl.innerHTML='<div class="dec-funnel">'
+    +fstep(COINS.length,"монет в скане")
+    +'<span class="dec-farr">→</span>'+fstep(cleanAB.length,"чистых A/B")
+    +'<span class="dec-farr">→</span>'+fstep(noVeto.length,"без вето")
+    +'<span class="dec-farr">→</span>'+fstep(edgePass.length,"edge 42+")
+    +'<span class="dec-farr">→</span>'+fstep(zone.length,"в зоне входа",true)
+    +'</div>'
+    +'<p class="dec-legend">Лестница: НЕТ СИГНАЛА → СЛЕДИТЬ (ранняя 62+ или edge 35+) → '
+    +'ГОТОВИТЬСЯ (edge 42+, ранняя 65+, ловушек максимум 1, Unlock Pressure ниже 70, '
+    +'Liquidity Trap ниже 50) → ЗОНА ВХОДА (edge 55+, ранняя 72+, без вето, guard без красных '
+    +'ловушек и максимум 1 слабая, Unlock Pressure ниже 70, Liquidity Trap ниже 50, рост 7д ниже 15%). '
+    +'НЕ ВХОДИТЬ — вето или ловушек 3+; УЖЕ ПОШЛА — рост 7д 15%+. Чистые A/B — качество A/B '
+    +'(ранняя 62+, вето у A/B нет по определению качества). Триггер — дневное закрытие выше верхней '
+    +'трети базы снимка; инвалидация — закрытие ниже её минимума.</p>';
   const cards=[];
-  if(bestEdge) cards.push(impCardHTML("Лучший edge без вето",bestEdge));
-  if(bestEarly&&(!bestEdge||bestEarly.b!==bestEdge.b))
-    cards.push(impCardHTML("Лучший ранний",bestEarly));
-  if(bestWeak&&(!bestEdge||bestWeak.b!==bestEdge.b)&&(!bestEarly||bestWeak.b!==bestEarly.b))
-    cards.push(impCardHTML("Лучшая слабая · тир C",bestWeak,
-      "оценка слабых "+bestWeak.wk.toFixed(1).replace(".",decSep())+"; "+impWhy(bestWeak)));
-  if(trap) cards.push(impCardHTML("Главная ловушка",trap,
-    isGone(trap)?"ранняя "+trap.ea.toFixed(1).replace(".",decSep())+", но цена уже ушла "
-        +fmtPct(trap.r7)+" за 7д — красивая оценка после движения"
-      :"ранняя "+trap.ea.toFixed(1).replace(".",decSep())+", но вето: "+vetoText(trap)));
-  if(nextUnlock&&(!trap||nextUnlock.b!==trap.b))
-    cards.push(impCardHTML("Ближайшее событие · разлок",nextUnlock,
-      "разлок "+KNOWN_UNLOCKS[nextUnlock.b].label+" ("+KNOWN_UNLOCKS[nextUnlock.b].detail
-      +"), через "+unlockDays(nextUnlock)+" дн. — вето раннего сигнала до события"));
-  cEl.innerHTML=cards.slice(0,5).join("")
-    ||'<div class="card empty"><div class="big">Актуальных карточек в снимке нет</div>Следующий скан пересчитает оценки.</div>';
+  if(nearest) cards.push(decCardHTML(
+    zone.length?"Ближайшая к входу · уже в зоне":"Ближайшая к входу",nearest.c,nearest.st));
+  if(bestEdge) cards.push(decCardHTML("Следующий по edge",bestEdge.c,bestEdge.st,
+    "edge "+decNum(bestEdge.st.e.v)+" — оценка переживает качество и выход, но состояние "
+    +"«"+bestEdge.st.label.toLowerCase()+"»: "+decNext(bestEdge.c,bestEdge.st)));
+  if(trap) cards.push(decCardHTML("Главная ловушка",trap.c,trap.st,
+    "ранняя "+decNum(trap.c.ea)+" выглядит сильно, но состояние — «"
+    +trap.st.label.toLowerCase()+"»: "
+    +(trap.st.idx===5?"цена уже пошла "+fmtPct(trap.c.r7)+" за 7д"
+      :hasVeto(trap.c)?"вето — "+vetoText(trap.c)
+      :"ловушек guard "+trap.st.g.total+" из 7")
+    +". Edge после качества, ликвидности и вето — "+decNum(trap.st.e.v)+"."));
+  cEl.innerHTML=cards.join("")
+    ||'<div class="card empty"><div class="big">Монет для решения в снимке нет</div>Следующий скан пересчитает состояния.</div>';
   bindRows(cEl);
-  const f=futureLines();
-  const goneN=COINS.filter(c=>c.ea>=58&&isGone(c)).length;
-  rEl.innerHTML=
-    '<div class="imp-rec do"><h3>Что делать сейчас</h3><ul>'
-    +(bestEdge?'<li>Держать в поле зрения <b>'+esc(bestEdge.b)+'</b> (edge '
-      +edgeScore(bestEdge).v.toFixed(1).replace(".",decSep())+', статус '+impStatus(bestEdge)[0]
-      +'): вход — только при условии из его карточки выше.</li>':"")
-    +'<li>Смотреть watchlist из карточек выше и «Мои монеты»: статус важнее голой оценки.</li>'
-    +'<li>Перед любым входом — pre-trade checklist и цена выхода в карточке монеты.</li></ul></div>'
-    +'<div class="imp-rec dont"><h3>Чего не делать</h3><ul>'
-    +(trap?'<li>Не входить в <b>'+esc(trap.b)+'</b> по красивой ранней оценке '
-      +trap.ea.toFixed(1).replace(".",decSep())+': '+(isGone(trap)?"цена уже пошла "+fmtPct(trap.r7)+" за 7д"
-        :"вето — "+esc(vetoText(trap)))+'.</li>':"")
-    +'<li>Не гнаться за уже выросшими: монет с ранней 58+ и движением 20%+ за 7д в снимке '+goneN+'.</li>'
-    +'<li>Не брать размер больше, чем позволяет выход: тонкий оборот съедает edge при продаже.</li></ul></div>'
-    +'<div class="imp-rec"><h3>Что агент проверит следующим</h3><ul><li>'+esc(f.nextLine)+'</li>'
-    +'<li>Главная ловушка рынка по снимку: '+esc(f.trapLine)+'</li></ul></div>';
+  const followSyms=[...new Set([...zone,nearest,bestEdge].filter(Boolean).map(x=>x.c.b))];
+  const allFollowed=followSyms.length&&followSyms.every(s=>watch.has(s));
+  aEl.innerHTML='<ul class="dec-agent-grid">'
+    +'<li><b>Смена состояния:</b> монета перейдёт СЛЕДИТЬ → ГОТОВИТЬСЯ → ЗОНА ВХОДА.</li>'
+    +'<li><b>Вход в зону и инвалидация:</b> пороги зоны выполнены или идея сломана закрытием ниже базы.</li>'
+    +'<li><b>Разлок:</b> известное событие календаря по монете из слежения приблизится.</li>'
+    +'<li><b>Движение watchlist:</b> цена или оценка «Моих монет» пробьёт твои пороги.</li></ul>'
+    +'<p class="dec-legend">Анти-спам одной строкой: push только ранняя 75+ без вето '
+    +'(72–74 с подтверждением), слабая 72+, общая 80+, открытый интерес +15%+; максимум один алерт '
+    +'за запуск, повтор по монете не раньше 12 часов. Слабые и средние сигналы живут в приложении '
+    +'и журнале, без push.</p>'
+    +'<div style="display:flex;gap:9px;margin-top:13px;flex-wrap:wrap">'
+    +'<button class="btn primary" id="decFollowBtn">'
+    +(allFollowed?"✓ Слежение включено — открыть «Мои монеты»"
+      :"Включить слежение за состоянием: "+followSyms.join(" + "))
+    +'</button></div>'
+    +'<p class="dec-legend">Слежение и пороги цены живут в «Моих монетах»: там видно, какой порог '
+    +'сработал, какой близко, а где тихо.</p>';
+  const fb=$("decFollowBtn");
+  if(fb) fb.addEventListener("click",()=>{
+    if(allFollowed){ goto("my"); return; }
+    followSyms.forEach(sym=>{
+      if(!watch.has(sym)){
+        watch.add(sym);
+        if(!watchSettings[sym]) watchSettings[sym]=defaultSettings(byBase[sym]);
+      }
+    });
+    haptic(); saveState(); refreshLists(); updateNavBadges();
+    toast("Слежение за состоянием включено: "+followSyms.join(", "));
+    goto("my");
+  });
 }
 /* «Ещё»: рынок и дайджест живут в свёрнутом блоке первого экрана */
 document.querySelectorAll("[data-more]").forEach(b=>b.addEventListener("click",()=>{
@@ -4323,7 +4908,7 @@ applyDensity();
 applyAppearance();
 renderSettings();
 renderHome();
-renderImportant();
+renderDecisions();
 renderPresetChips();
 renderScreener();
 renderCandidates();
