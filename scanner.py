@@ -285,7 +285,7 @@ def metrics(row, klines, btc_ret):
         row["quote_volume_24h"] = klines[-1]["quote_volume"] if klines else 0.0
     def ret(days):
         return pct(closes[-1], closes[-1-days]) if len(closes) > days else 0.0
-    r7, r14, r30, r90 = ret(7), ret(14), ret(30), ret(min(90, len(closes)-1))
+    r7, r14, r30, r60, r90 = ret(7), ret(14), ret(30), ret(60), ret(min(90, len(closes)-1))
     def window(n, offset=0):
         end = max(0, len(k) - offset)
         return k[max(0, end-n):end]
@@ -526,12 +526,16 @@ def metrics(row, klines, btc_ret):
         e = min(e, 55)
     if pos30 > 0.92:
         e = min(e, 55)
+    if r90 > 30:
+        e -= 5; warnings.append(f"длинный рост 90д {r90:+.0f}% — монета уже выросла, ранний потенциал ниже")
+    if r60 > 20:
+        e -= 3; warnings.append(f"рост 60д {r60:+.0f}% — тренд уже идёт")
     score_early = clamp(e, 0, 100)
     total = clamp(total, 0, 100)
     score_weak = clamp(score_weak, 0, 100)
     return {
         **row,
-        "ret_7d": r7, "ret_14d": r14, "ret_30d": r30, "ret_90d": r90,
+        "ret_7d": r7, "ret_14d": r14, "ret_30d": r30, "ret_60d": r60, "ret_90d": r90,
         "excess_14d_vs_btc": excess14, "excess_30d_vs_btc": excess30,
         "taker_buy_7d": tr7, "taker_buy_14d": tr14, "taker_buy_30d": tr30,
         "taker_buy_delta": tr14 - tr_prev14, "cvd_ratio_14d": cvd_ratio(14),
