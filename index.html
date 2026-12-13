@@ -1321,6 +1321,58 @@ header.top .top-in{flex-wrap:wrap;min-height:0;gap:8px 10px;
 .top3-l2{display:flex;gap:3px 12px;flex-wrap:wrap;color:var(--muted);font-size:13px;line-height:1.45}
 .top3-l2 b{color:var(--text)}
 .big-score .l{font-size:12.5px;letter-spacing:.2px;text-transform:none}
+
+/* ---------- v4.4.1: аудит «Кандидатов» ----------
+   Список больше не сортируется по сырой ранней оценке: сначала
+   состояние лестницы (зона → готовиться → следить → нет сигнала),
+   внутри состояния — edge, затем ранняя и качество данных.
+   Вето, ловушки guard 3+ и «уже пошла» — отдельным блоком ниже
+   с явным «не входить», а не в топе за счёт высокой ранней оценки.
+   У каждой строки: состояние иконкой и словом, тир, качество,
+   цена с источником (live/снимок), edge, ранняя, комбо, данные,
+   прокси-поток и причина блокировки, если она есть. */
+.cand-audit{background:var(--panel);border:1px solid var(--border);
+  border-radius:14px;padding:11px 13px;margin-top:11px}
+.cand-audit .cand-sort{font-size:13.5px;font-weight:750;line-height:1.45}
+.cand-audit .cand-sort .mut{font-weight:600}
+.cand-audit-stats{display:flex;gap:5px 14px;flex-wrap:wrap;margin-top:6px;
+  font-size:12.5px;color:var(--muted);line-height:1.5}
+.cand-audit-stats b{color:var(--text)}
+.cand-group-head{grid-column:1/-1;display:flex;align-items:baseline;
+  gap:9px;flex-wrap:wrap;margin-top:8px}
+.cand-group-head:first-child{margin-top:0}
+.cand-group-head h3{margin:0;font-size:15px;font-weight:850}
+.cand-group-head .n{font-size:12.5px;color:var(--muted);font-weight:700}
+.cand-group-head.blocked h3{color:var(--red-text)}
+.cand-row{align-items:flex-start}
+.cand-row .line1{gap:6px}
+/* у строки кандидата нет отдельного pxbox: цена и её источник
+   видны на любой ширине, а не только на мобильной */
+.cand-row .row-px-inline{display:inline}
+.cand-state-label{font-size:12px;font-weight:800;color:var(--muted);
+  white-space:nowrap}
+.cand-row .cand-meta{display:flex;gap:4px 11px;flex-wrap:wrap;
+  font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}
+.cand-row .cand-meta b{color:var(--text);font-weight:700}
+.cand-row .cand-meta .combo-yes{color:var(--green-text);font-weight:800}
+.cand-row .cand-meta .combo-no{color:var(--muted);font-weight:700}
+.cand-row .cand-meta .proxy{color:var(--amber-text);font-weight:750}
+.cand-pxsrc{font-size:11.5px;font-weight:750;color:var(--muted);
+  white-space:nowrap}
+.cand-block-reason{margin-top:6px;font-size:12.5px;font-weight:850;
+  color:var(--red-text);line-height:1.45;overflow-wrap:anywhere}
+.cand-row.blocked{border-color:rgba(246,70,93,.38)}
+.cand-row.blocked .sym{color:var(--muted)}
+.cand-row .score-pill .l{display:block}
+.cand-row.blocked .score-pill{background:var(--red-dim);color:var(--red-text)}
+@media(max-width:560px){
+  .cand-row .icon-btn{width:32px;height:32px}
+  /* edge уже подписан в строке метаданных, сравнение доступно
+     в детали монеты — на телефоне строка не раздувается в карточку */
+  .cand-row [data-cmp],.cand-row .score-pill{display:none}
+  .cand-audit{padding:10px 11px}
+  .cand-audit-stats{gap:2px 10px;font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -1338,7 +1390,7 @@ header.top .top-in{flex-wrap:wrap;min-height:0;gap:8px 10px;
     </div>
     <div class="head-actions">
       <span class="scan-chip"><span class="dot" id="liveDot"></span><span id="scanChip">Скан …</span></span>
-      <span class="ver-chip" title="Версия">v4.4.0</span>
+      <span class="ver-chip" title="Версия">v4.4.1</span>
       <span class="dev-chip">Разработчик:<b>Parliament1303</b></span>
       <button class="head-btn" id="bellBtn" aria-label="Центр уведомлений" title="Уведомления по моим монетам">🔔<span class="count-badge" id="bellBadge" style="display:none">0</span></button>
     </div>
@@ -1551,7 +1603,8 @@ header.top .top-in{flex-wrap:wrap;min-height:0;gap:8px 10px;
     <section>
       <div class="sec-head"><h2>◎ Кандидаты</h2><span class="hint" id="candCount"></span></div>
       <div class="quick-nav"><button class="chip" data-goto="screener">Все</button><button class="chip on" data-goto="cand" aria-label="Кандидаты" title="Кандидаты">◎</button><button class="chip" data-goto="my" aria-label="Мои монеты" title="Мои монеты">★</button></div>
-      <div class="chips" id="candChips"></div>
+      <div class="cand-audit" id="candAudit"></div>
+      <div class="chips" id="candChips" style="margin-top:11px"></div>
       <div id="candList" style="display:flex;flex-direction:column;gap:11px;margin-top:13px"></div>
     </section>
   </div>
@@ -1865,6 +1918,7 @@ function vetoShort(c){
     const d=u.label.match(/^(\d+(?:–\d+)?)/);
     const mm=u.date.slice(5,7);
     return "✕ вето · разлок "+(d?d[1]+"."+mm:u.label); }
+  if(KNOWN_VETOES[c.b]) return "✕ вето · аудит снимка · риск раздачи";
   const full=vetoText(c);
   const head=full.split(" — ")[0].split(",")[0].trim();
   return "✕ вето"+(head&&head.length<=34?" · "+head:"");
@@ -2329,7 +2383,7 @@ function falseSignalGuard(c){
    ФИРМЕННЫЕ МЕХАНИЗМЫ: уникальные индексы поверх снимка скана.
    Каждый — одна строка объяснения и честные факторы из полей снимка.
    ================================================================ */
-const APP_VERSION="4.4.0";
+const APP_VERSION="4.4.1";
 const clamp100=v=>Math.max(0,Math.min(100,v));
 const scale100=(v,lo,hi)=>clamp100((v-lo)/(hi-lo)*100);
 /* 1. Signal DNA: отпечаток сигнала — поток, база, CVD, сила к BTC,
@@ -3006,6 +3060,9 @@ function liveOf(c){ return livePx[c.b]||null; }
 function c24NowOf(c){ const l=liveOf(c); return l&&l.c24!=null?l.c24:c.c24; }
 function pxSrcOf(c){ return liveOf(c)?"live":"снимок"; }
 function pxSrcIconOf(c){ return liveOf(c)?"●":"◷"; }
+/* v4.4.1: источник цены словами, а не только иконкой — в кандидатах
+   должно быть видно, live это цена или снимок и какого времени. */
+function pxSrcTextOf(c){ return liveOf(c)?"● live":"◷ снимок "+snapshotTimeStr(); }
 function chgTextOf(c){ return fmtPct(c24NowOf(c),2)+" "+pxSrcIconOf(c); }
 function snapshotTimeStr(){
   return new Date(SNAPSHOT_GENERATED_AT_UTC).toLocaleTimeString("ru-RU",
@@ -3547,18 +3604,108 @@ const CAND_FILTERS=[
   {id:"vol",label:"Объём ↑"}
 ];
 let candFilter="all";
+/* v4.4.1 аудит кандидатов. Раньше список сортировался по сырой ранней
+   оценке, поэтому NOT 74,8 / ID 71,3 / WAL 71,2 с вето выглядели
+   лучшими кандидатами, хотя входить в них нельзя. Теперь порядок
+   трейдерский: сначала состояние лестницы (зона входа → готовиться →
+   следить → нет сигнала), внутри состояния — edge (ранняя после
+   качества, ликвидности выхода и вето), затем ранняя оценка и
+   качество данных. Вето, ловушки guard 3+ и «уже пошла» (состояния
+   4–5) никогда не попадают в верхний блок: они отдельным блоком
+   «не входить» ниже с причиной у каждой строки. Отбор по фильтрам
+   прежний (58+, чистые, без вето, тир C, 65+, слабые C, объём),
+   меняется только порядок и подача; обрезки топ-30 до сортировки
+   больше нет — иначе вето-монеты занимали места в выборке. */
+const CAND_STATE_RANK={3:0,2:1,1:2,0:3,4:4,5:5};
+function candSort(a,b){
+  const sa=decState(a), sb=decState(b);
+  return CAND_STATE_RANK[sa.idx]-CAND_STATE_RANK[sb.idx]
+    || sb.e.v-sa.e.v
+    || b.ea-a.ea
+    || dataQuality(b).v-dataQuality(a).v
+    || a.b.localeCompare(b.b);
+}
+function candBlocked(c){
+  const st=decState(c);
+  return hasVeto(c)||st.idx>=4;
+}
 function candList(){
+  let list;
   if(candFilter==="weak")
-    return COINS.filter(c=>c.t==="C"&&c.wk>=50&&!isGone(c)).sort((a,b)=>b.wk-a.wk).slice(0,30);
-  if(candFilter==="vol")
-    return COINS.filter(c=>c.vol>=1.4&&c.vol<=4&&c.tb14>0.51&&!isGone(c))
-      .sort((a,b)=>b.vol-a.vol).slice(0,30);
-  let list=COINS.filter(c=>c.ea>=58&&!isGone(c)).sort((a,b)=>b.ea-a.ea);
-  if(candFilter==="clean") list=list.filter(c=>signalQuality(c).status==="clean");
-  if(candFilter==="noveto") list=list.filter(c=>!hasVeto(c));
-  if(candFilter==="tierc") list=list.filter(c=>c.t==="C");
-  if(candFilter==="strong") list=list.filter(c=>c.ea>=65);
-  return list;
+    list=COINS.filter(c=>c.t==="C"&&c.wk>=50&&!isGone(c));
+  else if(candFilter==="vol")
+    list=COINS.filter(c=>c.vol>=1.4&&c.vol<=4&&c.tb14>0.51&&!isGone(c));
+  else{
+    list=COINS.filter(c=>c.ea>=58&&!isGone(c));
+    if(candFilter==="clean") list=list.filter(c=>signalQuality(c).status==="clean");
+    if(candFilter==="noveto") list=list.filter(c=>!hasVeto(c));
+    if(candFilter==="tierc") list=list.filter(c=>c.t==="C");
+    if(candFilter==="strong") list=list.filter(c=>c.ea>=65);
+  }
+  return list.sort(candSort);
+}
+function candRowHTML(c){
+  const st=decState(c), q=st.q, blocked=candBlocked(c);
+  const inCmp=compare.includes(c.b), inWatch=watch.has(c.b);
+  const combo=st.combo, comboQ=st.comboQ;
+  const comboTxt=combo.ok
+    ?"⚭ комбо да"+(comboQ.falseRisk?" · ⚠ слабое, ложное?"
+      :comboQ.weak?" · слабое":" · сильное")+" ("+comboQ.score+"/6)"
+    :"⚭ комбо нет";
+  const extra=candFilter==="weak"
+    ?'<span>слабые <b>'+c.wk.toFixed(1).replace(".",decSep())+'</b></span>'
+    :candFilter==="vol"
+    ?'<span>объём <b>×'+c.vol.toFixed(2).replace(".",decSep())+'</b></span>' :"";
+  let reason="";
+  if(st.idx===5)
+    reason="↗ УЖЕ ПОШЛА · "+fmtPct(c.r7)+" за 7д — не догонять";
+  else if(hasVeto(c))
+    reason="✕ НЕ ВХОДИТЬ · "+vetoShort(c).replace(/^✕ /,"");
+  else if(st.idx===4)
+    reason="✕ НЕ ВХОДИТЬ · ловушки guard "+st.g.total+"/7"
+      +(decTrapNames(st)?" ("+decTrapNames(st)+")":"");
+  return '<div class="row cand-row'+(blocked?" blocked":"")
+    +'" role="button" tabindex="0" data-open="'+esc(c.b)
+    +'" aria-label="'+esc(c.b)+' · '+esc(st.label)
+    +(blocked?" · не входить":"")+'">'
+    +'<div class="main"><div class="line1"><span class="sym">'+esc(c.b)+'</span>'
+    +'<span class="dec-state s'+st.idx+'" title="'+esc(st.label)+'">'
+    +ROW_STATE_ICONS[st.idx]+'</span>'
+    +'<span class="cand-state-label">'+esc(st.label.toLowerCase())+'</span>'
+    +'<span class="badge tier'+c.t+'" title="тир '+c.t+'">тир '+c.t+'</span>'
+    +'<span class="badge q'+q.grade+'" title="Качество '+q.grade+' · '
+    +esc(q.statusLabel)+'">кач. '+q.grade+'</span></div>'
+    +'<div class="line2 num">'
+    +'<span class="row-px-inline"><b data-px-for="'+esc(c.b)+'">'
+    +fmtPx(pxNowOf(c))+'</b> '
+    +'<b class="'+pctCls(c24NowOf(c))+'" data-chg-inline-for="'+esc(c.b)+'">'
+    +fmtPct(c24NowOf(c),2)+'</b> '
+    +'<span class="cand-pxsrc" data-pxsrc-text-for="'+esc(c.b)+'">'
+    +esc(pxSrcTextOf(c))+'</span></span>'
+    +'<span title="7д, снимок">'+(c.r7>=0?"↗":"↘")+' <b class="'
+    +pctCls(c.r7)+'">'+fmtPct(c.r7)+'</b> 7д</span></div>'
+    +'<div class="cand-meta num">'
+    +'<span>edge <b>'+st.e.v.toFixed(1).replace(".",decSep())+'</b></span>'
+    +'<span>ранняя <b>'+c.ea.toFixed(1).replace(".",decSep())+'</b></span>'
+    +extra
+    +'<span class="'+(combo.ok?"combo-yes":"combo-no")+'">'+esc(comboTxt)+'</span>'
+    +'<span>качество <b>'+q.grade+' · '+esc(q.statusLabel)+'</b></span>'
+    +'<span>данные <b>'+dataQuality(c).v+'</b></span>'
+    +(c.proxy?'<span class="proxy">⚠ прокси-поток · '+esc(c.ven)+'</span>'
+      :'<span>поток точный · '+esc(c.ven)+'</span>')
+    +'</div>'
+    +(reason?'<div class="cand-block-reason">'+esc(reason)+'</div>':"")
+    +'</div>'
+    +'<button class="icon-btn'+(inWatch?" on":"")+'" data-watch="'+esc(c.b)
+    +'" aria-label="'+(inWatch?"Не следить за ":"Следить за ")+esc(c.b)
+    +'" title="'+(inWatch?"Отслеживается":"Следить")+'">'
+    +(inWatch?"★":"☆")+'</button>'
+    +'<button class="icon-btn'+(inCmp?" cmp-on":"")+'" data-cmp="'+esc(c.b)
+    +'" aria-label="Сравнить" title="Сравнить">⊕</button>'
+    +'<div class="score-pill '+scoreCls(st.e.v)+'" title="edge: ранняя × качество × ликвидность выхода × вето">'
+    +'<div class="v num">'+st.e.v.toFixed(1).replace(".",decSep())+'</div>'
+    +'<div class="l">edge</div></div>'
+    +'</div>';
 }
 function mbar(label,v){
   return '<div class="mbar"><div class="l"><span>'+label+'</span><b class="num">'+v.toFixed(1).replace(".",decSep())+'</b></div>'
@@ -3571,18 +3718,45 @@ function renderCandidates(){
     candFilter=b.dataset.cf; renderCandidates(); haptic();
   }));
   const list=candList();
+  const watchable=list.filter(c=>!candBlocked(c));
+  const blocked=list.filter(c=>candBlocked(c));
+  const vetoN=blocked.filter(c=>hasVeto(c)).length;
+  const proxyN=COINS.filter(c=>c.proxy).length;
+  const age=snapshotAgeInfo();
   $("candCount").textContent=list.length+" монет · "
-    +(candFilter==="weak"?"тир C, оценка слабых 50+, без «уже пошла»"
+    +(candFilter==="weak"?"тир C, оценка слабых 50+"
       :candFilter==="vol"?"объём ×1,4–4 и taker-buy выше 51%"
+      :candFilter==="clean"?"ранняя 58+, качество чистое"
+      :candFilter==="noveto"?"ранняя 58+, без вето"
+      :candFilter==="tierc"?"ранняя 58+, тир C"
+      :candFilter==="strong"?"ранняя 65+"
       :"ранняя оценка 58+");
+  /* аудит одной плашкой: как сортируем, свежесть оценок, тиры и
+     прокси-поток по всей вселенной, разбивка текущего фильтра */
+  const auditEl=$("candAudit");
+  if(auditEl) auditEl.innerHTML=
+    '<div class="cand-sort">Сортировка: состояние → edge → ранняя. '
+    +'<span class="mut">Вето и ловушки — отдельным блоком ниже, не в топе.</span></div>'
+    +'<div class="cand-audit-stats num">'
+    +'<span>оценки <b>◷ '+esc(snapshotTimeStr())+'</b> · '+esc(age.ageTxt)
+    +(age.stale?' · <b>⚠ устарел</b>':"")+'</span>'
+    +'<span>вселенная <b>'+COINS.length+'</b> · тиры A <b>'+META.tiers.A
+    +'</b> / B <b>'+META.tiers.B+'</b> / C <b>'+META.tiers.C+'</b></span>'
+    +'<span>прокси-поток <b>'+proxyN+'/'+COINS.length+'</b></span>'
+    +'<span>в фильтре: без вето <b>'+watchable.length+'</b> · не входить <b>'
+    +blocked.length+'</b>'+(vetoN?' (вето '+vetoN+')':"")+'</span>'
+    +'</div>';
   if(!list.length){
     $("candList").innerHTML='<div class="card empty"><div class="big">—</div></div>';
     return;
   }
-  $("candList").innerHTML=list.map((c,i)=>
-    rowHTML(c,i+1,candFilter==="weak"?"wk":candFilter==="vol"?"vol":"ea",
-      candFilter==="weak"?"слабые":candFilter==="vol"?"объём ×":"ранняя")
-  ).join("");
+  const group=(title,rows,cls)=>rows.length
+    ?'<div class="cand-group-head'+(cls?" "+cls:"")+'"><h3>'+title
+      +'</h3><span class="n num">'+rows.length+'</span></div>'
+      +rows.map(c=>candRowHTML(c)).join("") :"";
+  $("candList").innerHTML=
+    group("◎ Без вето · смотреть",watchable,"")
+    +group("✕ Не входить · вето и ловушки",blocked,"blocked");
   bindRows($("candList"));
 }
 
@@ -5622,6 +5796,9 @@ function applyAllPricesToDOM(){
   document.querySelectorAll("[data-pxsrc-for]").forEach(el=>{
     const c=byBase[el.dataset.pxsrcFor]; if(c) el.textContent=pxSrcIconOf(c);
   });
+  document.querySelectorAll("[data-pxsrc-text-for]").forEach(el=>{
+    const c=byBase[el.dataset.pxsrcTextFor]; if(c) el.textContent=pxSrcTextOf(c);
+  });
   document.querySelectorAll("[data-live-delta]").forEach(el=>{
     const c=byBase[el.dataset.liveDelta]; if(!c) return;
     const d=deltaVsScan(c);
@@ -5953,6 +6130,7 @@ function renderSettings(){
     +(liveState==="live"&&lastLiveTs?"● live "+liveTimeStr(lastLiveTs)
       :"◷ снимок "+snapshotTimeStr()+" · live ✕")+'</span></div>'
     +'<div class="kv"><span class="k">✕ live</span><span class="v">◷ снимок · ⟳10с</span></div>'
+    +'<div class="kv"><span class="k">4.4.1</span><span class="v">кандидаты: сортировка состояние → edge, вето отдельным блоком «не входить»</span></div>'
     +'<div class="kv"><span class="k">4.4.0</span><span class="v">ничего не закреплено кроме навигации · топ-3 на главной · вето коротко, детали за ⓘ</span></div>'
     +'<div class="kv"><span class="k">4.3.2</span><span class="v">шапка детали монеты не перекрывает текст при прокрутке</span></div>'
     +'<div class="kv"><span class="k">4.3.1</span><span class="v">пустая полоса сверху ≈1 см · всё ниже</span></div>'
@@ -6005,6 +6183,17 @@ function renderSettings(){
 
 
 /* ================================================================
+   v4.4.1: аудит раздела «Кандидаты». Сортировка по состоянию
+   лестницы и edge, а не по сырой ранней оценке; монеты с вето
+   (NOT, ID, WAL), ловушками guard 3+ и «уже пошла» — отдельным
+   блоком «не входить» ниже чистых, с причиной у каждой строки.
+   У строки: состояние иконкой и словом, тир, качество, цена
+   live/снимок словами, edge, ранняя, комбо, качество данных,
+   прокси-поток. Плашка аудита: свежесть оценок, тиры вселенной,
+   доля прокси-потока, разбивка фильтра. Главная топ-3, полоса
+   ≈1 см, Parliament1303 рядом с v4.4.1, отсутствие sticky,
+   live-цены и алерты сохранены; снимок синхронизирован со свежим
+   сканом 17:58 МСК из render-копии.
    v4.3.2: шапка детали монеты (.sheet-top) — обычный блок сверху
    страницы детали, не липкий: при прокрутке уезжает вместе с
    контентом и не перекрывает информацию (Монеты/NOT, События,
