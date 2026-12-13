@@ -532,6 +532,10 @@ def metrics(row, klines, btc_ret):
         reasons.append(f"длинный рост 90д {r90:+.0f}% с потоком покупок — тренд может продолжаться, вход только на откате")
     if r60 > 20 and tr14 < 0.52:
         e -= 3; warnings.append(f"рост 60д {r60:+.0f}% без потока — риск отката")
+    if tr7 < tr14 - 0.03 and r7 > 5:
+        e -= 4; warnings.append("поток покупок иссякает на росте — ранний признак отката до цены")
+    elif tr7 > tr14 + 0.02 and r7 > 0:
+        reasons.append("поток покупок усиливается на росте — тренд подтверждён")
     score_early = clamp(e, 0, 100)
     total = clamp(total, 0, 100)
     score_weak = clamp(score_weak, 0, 100)
