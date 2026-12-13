@@ -1118,6 +1118,42 @@ details.fold>summary{min-height:52px;padding:9px 12px;font-size:15px}
 footer{font-size:12px}
 .fold-body .kv{padding:5px 0}
 @media(max-width:560px){.imp-card{padding:13px}.v4-sym{font-size:23px}.v4-px{font-size:21px}}
+/* ---------- v4.2.0: главная — только вердикт, всё остальное за ⓘ ---------- */
+.ver-chip{flex:none;font-size:12px;font-weight:800;color:var(--cyan-text,var(--cyan));
+  border:1px solid var(--border2);border-radius:999px;padding:5px 9px;background:var(--panel)}
+.live-status{gap:8px}
+#liveRetryBtn{flex:none;min-width:40px;min-height:36px;padding:4px 10px;font-size:17px;
+  border:1px solid var(--border2);border-radius:10px;background:var(--panel);color:var(--text)}
+#liveRetryBtn:disabled,#refreshBtn:disabled{opacity:.55}
+@keyframes v42spin{to{transform:rotate(360deg)}}
+#liveRetryBtn.spin,#refreshBtn.spin{animation:v42spin .9s linear infinite}
+@media (prefers-reduced-motion: reduce){#liveRetryBtn.spin,#refreshBtn.spin{animation:none}}
+.v42-title{font-size:34px;font-weight:850;line-height:1.05;letter-spacing:-.02em}
+.dec-verdict.zone .v42-title{color:var(--green-text)}
+.dec-verdict.prep .v42-title{color:var(--amber-text)}
+@media(max-width:560px){.v42-title{font-size:30px}}
+@media(min-width:1024px){.v42-title{font-size:40px}}
+.v42-watch{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:13px;
+  font-size:19px;font-weight:750}
+.v42-watch .px{font-size:21px;font-weight:850}
+.v42-watch .edge{color:var(--muted);font-weight:650;font-size:16px}
+.v42-next{margin-top:11px;font-size:15px;color:var(--muted)}
+.v42-regime{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:13px;
+  font-size:14.5px;color:var(--muted)}
+.v42-regime b{color:var(--text)}
+details.home-more{margin-top:14px}
+details.home-more>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;
+  min-height:54px;padding:11px 15px;font-size:16px;font-weight:800;
+  background:var(--panel);border:1px solid var(--border);border-radius:16px}
+details.home-more>summary::-webkit-details-marker{display:none}
+details.home-more>summary:active{background:var(--panel2)}
+details.home-more>summary .chev{margin-left:auto;color:var(--faint);font-size:22px;
+  line-height:1;transition:transform .18s}
+details.home-more[open]>summary .chev{transform:rotate(90deg)}
+.home-more-body{margin-top:12px}
+.dec-explain p{margin:12px 0 0}
+.dec-explain p:first-of-type{margin-top:12px}
+.dec-explain .corr-warn{margin-top:12px}
 </style>
 </head>
 <body>
@@ -1133,11 +1169,12 @@ footer{font-size:12px}
     </div>
     <div class="head-actions">
       <span class="scan-chip"><span class="dot" id="liveDot"></span><span id="scanChip">Скан …</span></span>
-      <button class="btn live-btn" id="refreshBtn" aria-label="Обновить live-цены" title="Обновить live-цены">↻</button>
+      <span class="ver-chip" title="Версия">v4.2.0</span>
+      <button class="btn live-btn" id="refreshBtn" aria-label="Обновить live-цены" title="Обновить live-цены">⟳</button>
       <button class="head-btn" id="bellBtn" aria-label="Центр уведомлений" title="Уведомления по моим монетам">🔔<span class="count-badge" id="bellBadge" style="display:none">0</span></button>
     </div>
   </div>
-  <div class="wrap"><div class="live-status" id="liveStatus" role="status" aria-live="polite"><span class="dot" id="liveDot2"></span><span id="liveStatusText">live…</span></div></div>
+  <div class="wrap"><div class="live-status" id="liveStatus"><span class="dot" id="liveDot2"></span><span id="liveStatusText" role="status" aria-live="polite">◐ live…</span><button class="btn" id="liveRetryBtn" aria-label="Обновить live-цены" title="Обновить live-цены">⟳</button></div></div>
 </header>
 
 <div class="offline-bar" id="offlineBar">⚠ нет сети · цены — снимок</div>
@@ -1147,10 +1184,14 @@ footer{font-size:12px}
     <section style="margin-top:14px">
       <div class="card dec-verdict" id="decVerdict"></div>
     </section>
-    <section style="margin-top:14px" aria-label="Монеты">
-      <div class="imp-cards" id="decCards"></div>
-    </section>
-    <div class="fold-stack">
+    <details class="home-more" id="homeMore">
+      <summary><span aria-hidden="true">ⓘ</span><span>Подробнее</span><span class="chev" aria-hidden="true">›</span></summary>
+      <div class="home-more-body">
+        <div class="card dec-explain" id="decExplain"></div>
+        <section style="margin-top:14px" aria-label="Монеты">
+          <div class="imp-cards" id="decCards"></div>
+        </section>
+        <div class="fold-stack">
       <details class="fold" data-fold="why"><summary><span class="fold-ic" aria-hidden="true">◉</span><span class="fold-t">Почему</span><span class="fold-chev" aria-hidden="true">›</span></summary><div class="fold-body"><div class="dec-sticky" id="decSticky"></div><div id="decWhyBody"></div></div></details>
       <details class="fold" data-fold="funnel"><summary><span class="fold-ic" aria-hidden="true">▽</span><span class="fold-t">Воронка</span><span class="fold-chev" aria-hidden="true">›</span></summary><div class="fold-body"><div id="decFunnel"></div></div></details>
       <details class="fold" data-fold="combo"><summary><span class="fold-ic" aria-hidden="true">⚭</span><span class="fold-t">Комбо</span><span class="fold-chev" aria-hidden="true">›</span></summary><div class="fold-body"><div id="decCombo"></div></div></details>
@@ -1270,7 +1311,9 @@ footer{font-size:12px}
       <details class="fold" data-fold="coins"><summary><span class="fold-ic" aria-hidden="true">☰</span><span class="fold-t">Монеты</span><span class="fold-chev" aria-hidden="true">›</span></summary><div class="fold-body"><div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" data-goto="screener" aria-label="Все монеты" title="Все монеты">☰ ›</button><button class="btn" data-goto="cand" aria-label="Кандидаты" title="Кандидаты">◎ ›</button><button class="btn" data-goto="my" aria-label="Мои монеты" title="Мои монеты">★ ›</button></div></div></details>
       <details class="fold" data-fold="journal"><summary><span class="fold-ic" aria-hidden="true">▤</span><span class="fold-t">Журнал</span><span class="fold-chev" aria-hidden="true">›</span></summary><div class="fold-body"><div><button class="btn primary" data-goto="journal" aria-label="Журнал и метод" title="Журнал и метод">▤ ›</button></div></div></details>
       <details class="fold" data-fold="settings"><summary><span class="fold-ic" aria-hidden="true">⚙</span><span class="fold-t">Настройки</span><span class="fold-chev" aria-hidden="true">›</span></summary><div class="fold-body"><div class="v4-symline">Масштаб</div><div class="seg" id="quickScale"><button data-quick="scale:90">90%</button><button data-quick="scale:100">100%</button><button data-quick="scale:110">110%</button><button data-quick="scale:125">125%</button></div><div class="v4-symline">Тема</div><div class="seg" id="quickTheme"><button data-quick="theme:dark">Тёмная</button><button data-quick="theme:light">Светлая</button><button data-quick="theme:auto">Авто</button></div><div style="margin-top:14px"><button class="btn" data-goto="settings" aria-label="Все настройки" title="Все настройки">⚙ ›</button></div></div></details>
-    </div>
+        </div>
+      </div>
+    </details>
   </div>
 
   <!-- ================= EVENTS ================= -->
@@ -2041,7 +2084,7 @@ function falseSignalGuard(c){
    ФИРМЕННЫЕ МЕХАНИЗМЫ: уникальные индексы поверх снимка скана.
    Каждый — одна строка объяснения и честные факторы из полей снимка.
    ================================================================ */
-const APP_VERSION="4.1.0";
+const APP_VERSION="4.2.0";
 const clamp100=v=>Math.max(0,Math.min(100,v));
 const scale100=(v,lo,hi)=>clamp100((v-lo)/(hi-lo)*100);
 /* 1. Signal DNA: отпечаток сигнала — поток, база, CVD, сила к BTC,
@@ -3050,7 +3093,7 @@ function renderHome(){
   renderHomeLists();
   renderTape();
   if(typeof renderHomeExtras==="function") renderHomeExtras();
-  $("foot").innerHTML="4.1.0 · ◷ "+snapshotTimeStr()+(snapshotAgeInfo().stale?" · ⚠":"");
+  $("foot").innerHTML="v"+APP_VERSION;
 }
 function stat(v,l){ return '<div class="stat"><div class="v num">'+v+'</div><div class="l">'+l+'</div></div>'; }
 function renderHomeLists(){
@@ -3802,21 +3845,23 @@ function loadState(){
     }
   }catch(e){}
 }
-/* v4: раскрытие блоков запоминается в prefs (облако Telegram / сессия) */
+/* v4.2.0: главная всегда открывается свёрнутой — ⓘ «Подробнее» и все
+   разделы за иконками закрыты при загрузке; сохранённое раскрытие
+   прошлых версий не восстанавливается, иначе абзацы снова на главной.
+   Внутри сессии раскрытие вручную не сбрасывается. */
+let foldsBootDone=false;
 function applyFolds(){
-  document.querySelectorAll("details.fold[data-fold]").forEach(d=>{
-    if(prefs.folds&&Object.prototype.hasOwnProperty.call(prefs.folds,d.dataset.fold))
-      d.open=!!prefs.folds[d.dataset.fold];
-  });
+  if(!foldsBootDone){
+    foldsBootDone=true;
+    document.querySelectorAll("details.fold, #homeMore").forEach(d=>{ d.open=false; });
+    if(prefs.folds) prefs.folds={};
+  }
   document.querySelectorAll("[data-quick]").forEach(b=>{
     const [k,v]=b.dataset.quick.split(":");
     b.classList.toggle("on",String(prefs[k])===v);
   });
 }
-function saveFoldState(d){
-  if(!prefs.folds) prefs.folds={};
-  prefs.folds[d.dataset.fold]=d.open; saveState();
-}
+function saveFoldState(d){ /* раскрытие не запоминаем: см. выше */ }
 function initFolds(){
   document.querySelectorAll("details.fold[data-fold]").forEach(d=>{
     if(d.dataset.foldBound) return; d.dataset.foldBound="1";
@@ -4545,6 +4590,7 @@ $("checkNowBtn").addEventListener("click",()=>{
 });
 $("bellBtn").addEventListener("click",()=>goto("my"));
 $("refreshBtn").addEventListener("click",()=>refreshLivePrices(true));
+$("liveRetryBtn").addEventListener("click",()=>refreshLivePrices(true));
 
 /* ---------- copy / share ---------- */
 function cardText(c){
@@ -5023,7 +5069,20 @@ function exportWatchCSV(){
    live-цена за актуальную не выдаётся. Монеты других площадок
    (gate/mexc/bitget/okx) live не получают и помечены «снимок». */
 let liveBusy=false, liveLastAttemptTs=0, fgLastTs=0;
-const LIVE_REFRESH_MS=30000;
+let liveRetryTimer=null, liveErrorReason="", liveAttempt=0;
+const LIVE_REFRESH_MS=30000, LIVE_RETRY_MS=10000, LIVE_MAX_ATTEMPTS=3;
+/* v4.2.0: повторные попытки по разным хостам Binance — один хост может
+   быть недоступен в сети/вебвью, другой отвечает. */
+const LIVE_HOSTS=["https://data-api.binance.vision",
+  "https://api.binance.com","https://api1.binance.com"];
+function setLiveBusyUI(busy){
+  [$("refreshBtn"),$("liveRetryBtn")].forEach(b=>{
+    if(!b) return;
+    b.disabled=busy;
+    b.classList.toggle("spin",busy);
+    b.title=busy?"Обновляю live-цены…":"Обновить live-цены";
+  });
+}
 function updateLiveStatus(){
   const txt=$("liveStatusText"), dot=$("liveDot"), dot2=$("liveDot2"),
         chip=$("scanChip");
@@ -5031,28 +5090,31 @@ function updateLiveStatus(){
   let html;
   if(liveState==="live"&&lastLiveTs){
     html='<span class="ok">● live</span> <b>'+liveTimeStr(lastLiveTs)
-      +'</b> · '+liveUpdatedCount+'/'+COINS.length+' · ◷ '+snapshotTimeStr();
+      +'</b> · '+liveUpdatedCount+'/'+COINS.length;
   } else if(liveState==="loading"){
-    html='<span class="warn">◷ '+snapshotTimeStr()+'</span> · live…';
+    html='<span class="warn">◐ live…</span>'
+      +(liveAttempt>1?' ⟳'+liveAttempt+'/'+LIVE_MAX_ATTEMPTS:'');
   } else {
-    html='<span class="warn">◷ снимок '+snapshotTimeStr()
-      +' · live ✕</span> · ↻30с';
+    /* причина коротко иконкой и 1–2 словами, без длинного текста ошибки */
+    html='<span class="warn">⚠ live ✕ · '+esc(liveErrorReason||"сеть")
+      +'</span> · ◷ '+snapshotTimeStr();
   }
   if(txt) txt.innerHTML=html;
   const sl=$("settingsLiveStatus");
   if(sl) sl.textContent=(liveState==="live"&&lastLiveTs)
     ?"● live "+liveTimeStr(lastLiveTs)+" · "+liveUpdatedCount+"/"+COINS.length
-    :"◷ снимок "+snapshotTimeStr()+" · live ✕";
+    :"⚠ live ✕ · "+(liveErrorReason||"сеть")+" · ◷ "+snapshotTimeStr();
   [dot,dot2].forEach(d=>{ if(d) d.classList.toggle("live",liveState==="live"); });
 }
 function updateLiveBar(){ updateLiveStatus(); } /* совместимость вызовов */
-function fetchTickerChunk(symbols,acc){
+function fetchTickerChunk(symbols,acc,host){
   /* symbols: пары Binance; одна битая пара роняет весь батч в 400,
      поэтому делим пополам до одиночных — успешные всё равно лягут.
-     Возвращает true, если хоть один запрос батча прошёл. */
+     Возвращает true, если хоть один запрос батча прошёл. Причина
+     отказа — коротко в liveErrorReason для статуса одной строкой. */
   const ctrl=("AbortController" in window)?new AbortController():null;
-  const timer=ctrl?setTimeout(()=>ctrl.abort(),12000):null;
-  return fetch("https://data-api.binance.vision/api/v3/ticker/24hr?symbols="
+  const timer=ctrl?setTimeout(()=>ctrl.abort(),8000):null;
+  return fetch((host||LIVE_HOSTS[0])+"/api/v3/ticker/24hr?symbols="
       +encodeURIComponent(JSON.stringify(symbols)),
       ctrl?{signal:ctrl.signal}:undefined)
     .then(r=>{ if(timer) clearTimeout(timer);
@@ -5061,12 +5123,18 @@ function fetchTickerChunk(symbols,acc){
     .then(arr=>{ if(Array.isArray(arr)) arr.forEach(t=>acc.push(t)); return true; })
     .catch(err=>{
       if(timer) clearTimeout(timer);
-      if(!err||err.httpStatus!==400||symbols.length<=1) return false;
-      const mid=Math.ceil(symbols.length/2);
-      return Promise.all([
-        fetchTickerChunk(symbols.slice(0,mid),acc),
-        fetchTickerChunk(symbols.slice(mid),acc)
-      ]).then(([a,b])=>a||b);
+      if(err&&err.httpStatus===400&&symbols.length>1){
+        const mid=Math.ceil(symbols.length/2);
+        return Promise.all([
+          fetchTickerChunk(symbols.slice(0,mid),acc,host),
+          fetchTickerChunk(symbols.slice(mid),acc,host)
+        ]).then(([a,b])=>a||b);
+      }
+      liveErrorReason=!navigator.onLine?"нет сети"
+        :err&&err.name==="AbortError"?"таймаут"
+        :err&&err.httpStatus?"HTTP "+err.httpStatus
+        :"сеть";
+      return false;
     });
 }
 /* Один проход по DOM: все цены/24ч/источники во всех разделах и
@@ -5148,6 +5216,28 @@ function rerenderPriceBlocks(){
     } else horizonPaint();
   }
 }
+function scheduleLiveRetry(){
+  /* авто-повтор через 10 секунд при ошибке; без сети ждём событие online */
+  clearTimeout(liveRetryTimer);
+  if(!navigator.onLine) return;
+  liveRetryTimer=setTimeout(()=>refreshLivePrices(false),LIVE_RETRY_MS);
+}
+function attemptLiveOnce(symbols,wanted,host){
+  const acc=[], chunks=[];
+  for(let i=0;i<symbols.length;i+=100) chunks.push(symbols.slice(i,i+100));
+  return Promise.all(chunks.map(ch=>fetchTickerChunk(ch,acc,host))).then(()=>{
+    const now=Date.now(), fresh={};
+    acc.forEach(t=>{
+      const sym=wanted.get(t.symbol); if(!sym||fresh[sym]) return;
+      const c=byBase[sym];
+      const px=normalizeLivePx(c,parseFloat(t.lastPrice));
+      const c24=parseFloat(t.priceChangePercent);
+      if(!px||!isFinite(c24)) return;
+      fresh[sym]={px,c24,ts:now};
+    });
+    return fresh;
+  });
+}
 function refreshLivePrices(manual){
   if(liveBusy) return Promise.resolve(0); /* защита от повторных запросов */
   const wanted=new Map(); /* пара Binance -> тикер снимка */
@@ -5158,30 +5248,35 @@ function refreshLivePrices(manual){
   });
   const symbols=[...wanted.keys()];
   if(!symbols.length) return Promise.resolve(0);
-  liveBusy=true; liveLastAttemptTs=Date.now();
-  const btn=$("refreshBtn");
-  if(btn){ btn.disabled=true; btn.textContent="↻"; btn.title="Обновляю live-цены…"; }
-  const acc=[], chunks=[];
-  for(let i=0;i<symbols.length;i+=100) chunks.push(symbols.slice(i,i+100));
-  return Promise.all(chunks.map(ch=>fetchTickerChunk(ch,acc))).then(results=>{
-    const now=Date.now(), fresh={};
-    acc.forEach(t=>{
-      const sym=wanted.get(t.symbol); if(!sym||fresh[sym]) return;
-      const c=byBase[sym];
-      const px=normalizeLivePx(c,parseFloat(t.lastPrice));
-      const c24=parseFloat(t.priceChangePercent);
-      if(!px||!isFinite(c24)) return;
-      fresh[sym]={px,c24,ts:now};
+  liveBusy=true; liveLastAttemptTs=Date.now(); liveAttempt=0;
+  clearTimeout(liveRetryTimer);
+  setLiveBusyUI(true);
+  if(liveState!=="live"){ liveState="loading"; updateLiveStatus(); }
+  /* до 3 попыток: хосты по очереди, паузы 1,2с и 3с; частичный ответ
+     (хоть одна монета) считается успехом, как раньше. */
+  const run=()=>{
+    liveAttempt++;
+    liveErrorReason="";
+    if(liveState!=="live") updateLiveStatus();
+    return attemptLiveOnce(symbols,wanted,
+      LIVE_HOSTS[(liveAttempt-1)%LIVE_HOSTS.length]).then(fresh=>{
+      const updated=Object.keys(fresh).length;
+      if(updated>0||liveAttempt>=LIVE_MAX_ATTEMPTS||!navigator.onLine)
+        return fresh;
+      return new Promise(res=>setTimeout(res,liveAttempt===1?1200:3000))
+        .then(run);
     });
+  };
+  return run().then(fresh=>{
     const updated=Object.keys(fresh).length;
-    liveBusy=false;
-    if(btn){ btn.disabled=false; btn.title="Обновить live-цены"; }
+    liveBusy=false; setLiveBusyUI(false);
     if(updated>0){
       /* полная замена: монета, выпавшая из ответа, возвращается
          к снимку с пометкой, а не держит старую live-цену */
       Object.keys(livePx).forEach(k=>delete livePx[k]);
       Object.assign(livePx,fresh);
-      lastLiveTs=now; liveState="live"; liveUpdatedCount=updated;
+      lastLiveTs=Date.now(); liveState="live"; liveUpdatedCount=updated;
+      liveErrorReason=""; clearTimeout(liveRetryTimer);
       updateLiveStatus();
       rerenderPriceBlocks();
       applyAllPricesToDOM();
@@ -5191,21 +5286,26 @@ function refreshLivePrices(manual){
     } else {
       Object.keys(livePx).forEach(k=>delete livePx[k]);
       lastLiveTs=null; liveState="snapshot"; liveUpdatedCount=0;
+      if(!liveErrorReason)
+        liveErrorReason=!navigator.onLine?"нет сети":"пустой ответ";
       updateLiveStatus();
       rerenderPriceBlocks();
       applyAllPricesToDOM();
-      if(manual) toast("◷ снимок "+snapshotTimeStr()+" · live ✕");
+      if(manual) toast("⚠ live ✕ · "+liveErrorReason+" · ◷ "+snapshotTimeStr());
+      scheduleLiveRetry();
     }
     return updated;
   }).catch(()=>{
-    liveBusy=false;
-    if(btn){ btn.disabled=false; btn.title="Обновить live-цены"; }
+    liveBusy=false; setLiveBusyUI(false);
     Object.keys(livePx).forEach(k=>delete livePx[k]);
     lastLiveTs=null; liveState="snapshot"; liveUpdatedCount=0;
+    if(!liveErrorReason)
+      liveErrorReason=!navigator.onLine?"нет сети":"сеть";
     updateLiveStatus();
     rerenderPriceBlocks();
     applyAllPricesToDOM();
-    if(manual) toast("◷ снимок "+snapshotTimeStr()+" · live ✕");
+    if(manual) toast("⚠ live ✕ · "+liveErrorReason+" · ◷ "+snapshotTimeStr());
+    scheduleLiveRetry();
     return 0;
   }).then(updated=>{
     /* Fear & Greed — не цена: обновляем не чаще раза в 5 минут */
@@ -5226,11 +5326,15 @@ function refreshLivePrices(manual){
 function updateOnline(){
   const off=!navigator.onLine;
   $("offlineBar").classList.toggle("show",off);
-  if(off&&liveState==="live"){
-    /* сеть пропала: live-цены больше не актуальны — честно снимок */
-    Object.keys(livePx).forEach(k=>delete livePx[k]);
-    lastLiveTs=null; liveState="snapshot"; liveUpdatedCount=0;
-    updateLiveStatus(); rerenderPriceBlocks(); applyAllPricesToDOM();
+  if(off){
+    clearTimeout(liveRetryTimer);
+    liveErrorReason="нет сети";
+    if(liveState==="live"){
+      /* сеть пропала: live-цены больше не актуальны — честно снимок */
+      Object.keys(livePx).forEach(k=>delete livePx[k]);
+      lastLiveTs=null; liveState="snapshot"; liveUpdatedCount=0;
+      updateLiveStatus(); rerenderPriceBlocks(); applyAllPricesToDOM();
+    } else if(liveState==="snapshot") updateLiveStatus();
   }
 }
 window.addEventListener("online",()=>{ updateOnline(); refreshLivePrices(false); });
@@ -5371,11 +5475,12 @@ function renderSettings(){
     +'<div class="card set-group"><h3>Версия</h3>'
     +'<div class="kv"><span class="k">Версия</span><span class="v num">'+APP_VERSION+'</span></div>'
     +'<div class="kv"><span class="k">◷ Снимок</span><span class="v num">'+snapshotTimeStr()+' · '+snapshotAgeInfo().ageTxt+(snapshotAgeInfo().stale?' ⚠':'')+' · '+COINS.length+'</span></div>'
-    +'<div class="kv"><span class="k">● Live</span><span class="v num">Binance '+LIVE_BINANCE_TOTAL+' · ↻30с</span></div>'
+    +'<div class="kv"><span class="k">● Live</span><span class="v num">Binance '+LIVE_BINANCE_TOTAL+' · ⟳30с · повтор 10с</span></div>'
     +'<div class="kv"><span class="k">Цены</span><span class="v num" id="settingsLiveStatus">'
     +(liveState==="live"&&lastLiveTs?"● live "+liveTimeStr(lastLiveTs)
       :"◷ снимок "+snapshotTimeStr()+" · live ✕")+'</span></div>'
-    +'<div class="kv"><span class="k">✕ live</span><span class="v">◷ снимок</span></div>'
+    +'<div class="kv"><span class="k">✕ live</span><span class="v">◷ снимок · ⟳10с</span></div>'
+    +'<div class="kv"><span class="k">4.2.0</span><span class="v">главная: вердикт · ⓘ · live ⟳</span></div>'
     +'<div class="kv"><span class="k">4.1.0</span><span class="v">ⓘ текст → иконки/цифры</span></div>'
     +'<div class="kv"><span class="k">4.0.1</span><span class="v">● live Binance ↻30с</span></div>'
     +'<div class="kv"><span class="k">4.0.0</span><span class="v">вердикт + 3 карточки</span></div>'
@@ -5423,6 +5528,14 @@ function renderSettings(){
 
 
 /* ================================================================
+   v4.2.0: главная по умолчанию только «Входа нет» крупно, «Следить: JST»
+   с live-ценой/стрелкой/edge, «Далее: алерт при смене состояния», режим
+   одной строкой и статус live одной строкой (<30 видимых слов). Всё
+   объяснение, пороги, комбо, корреляция, рынок, снимок и возраст, карточки
+   и разделы — только за ⓘ «Подробнее», закрыто при загрузке, сохранённое
+   раскрытие не восстанавливается. Live: до 3 попыток ticker/24hr по хостам
+   data-api.binance.vision / api.binance.com / api1.binance.com, причина
+   отказа коротко иконкой, кнопка ⟳, авто-повтор через 10 секунд.
    v4.1.0: минимум слов — вердикт, режим цифрами, карточки тикер/цена/
    состояние иконкой/edge, детали за ⓘ и шевронами, строки монет и
    событий компактные, статус live одной строкой. Логика и live 30с — как 4.0.1.
@@ -5623,7 +5736,7 @@ function renderDecisions(){
   const coinBtn=x=>'<button class="link-btn" data-open="'+esc(x.c.b)+'">'+esc(x.c.b)+'</button>';
   let kind,title,dir,reason;
   if(zone.length){
-    kind="zone"; title="● Вход: "+nearest.c.b;
+    kind="zone"; title="Вход: "+nearest.c.b;
     dir=decDirection(nearest.c,nearest.st);
     const zt=decTrigger(nearest.c);
     reason=zone.map(x=>coinBtn(x)+" (edge "+decNum(x.st.e.v)+", ранняя "+decNum(x.c.ea)
@@ -5640,7 +5753,7 @@ function renderDecisions(){
     /* зоны нет — главный вердикт всегда «входа нет», даже если кто-то
        на ступени «готовиться»: готовиться не значит покупать */
     kind=prep.length?"prep":"none";
-    title="Входа нет · "+nearest.c.b+": "+nearest.st.label.toLowerCase();
+    title="Входа нет";
     dir=decDirection(nearest.c,nearest.st);
     const t=decTrigger(nearest.c);
     reason="Ни одна монета из "+COINS.length+" не прошла действующие пороги зоны входа "
@@ -5658,20 +5771,42 @@ function renderDecisions(){
   const snapAge=snapshotAgeInfo();
   const regimeIcon=rt.kind==="falling"?"📉":rt.kind==="rising"?"📈":"➖";
   vEl.className="card dec-verdict "+kind;
-  vEl.innerHTML='<div class="v4-title">'+esc(title)+'</div>'
-    +'<div class="v4-regime">'
-    +'<span class="v4-chip">'+regimeIcon+' BTC <b>'+fmtPct(rt.btc30)+'</b> · F&amp;G <b>'+rt.fg+'</b></span>'
-    +'<span class="v4-chip">edge <b>≥'+rt.edgeZone+'</b></span>'
-    +'<span class="v4-chip">◎ <b>≥'+rt.eaZone+'</b></span>'
-    +'<span class="v4-chip">⚠ <b>'+esc(rt.riskLabel)+'</b></span>'
-    +'<span class="v4-chip'+(snapAge.stale?" warn":"")+'">◷ <b>'
-    +esc(snapshotTimeStr())+'</b>'+(snapAge.stale?" ⚠":"")+'</span></div>';
+  /* v4.2.0: на главной только вердикт, монета, далее и режим — по одной
+     короткой строке; объяснение, пороги, комбо, корреляция, рынок,
+     снимок и возраст — в #decExplain за кнопкой ⓘ «Подробнее». */
+  const watchLabel=zone.length?esc(nearest.c.b):"Следить: "+esc(nearest.c.b);
+  const nextLine=zone.length
+    ?"Далее: триггер "+fmtPx(decTrigger(nearest.c).px)
+    :"Далее: алерт при смене состояния";
+  vEl.innerHTML='<div class="v42-title">'+esc(title)+'</div>'
+    +'<div class="v42-watch"><span>'+watchLabel+'</span>'
+    +'<span class="px num" data-px-for="'+esc(nearest.c.b)+'">'+fmtPx(pxNowOf(nearest.c))+'</span>'
+    +'<span aria-hidden="true">'+dir[0]+'</span>'
+    +'<span class="num '+pctCls(c24NowOf(nearest.c))+'" data-chg-for="'+esc(nearest.c.b)+'">'+chgTextOf(nearest.c)+'</span>'
+    +'<span class="edge num">edge '+decNum(nearest.st.e.v)+'</span></div>'
+    +'<div class="v42-next">'+esc(nextLine)+'</div>'
+    +'<div class="v42-regime num"><span>'+regimeIcon+' BTC <b>'+fmtPct(rt.btc30)+'</b></span>'
+    +'<span>F&amp;G <b>'+rt.fg+'</b></span>'
+    +'<span>edge <b>≥'+rt.edgeZone+'</b></span>'
+    +'<span>◎ <b>≥'+rt.eaZone+'</b></span>'
+    +'<span>⚠ <b>'+esc(rt.riskLabel)+'</b></span></div>';
+  const exEl=$("decExplain");
+  if(exEl){
+    exEl.innerHTML=snapshotStampHTML()
+      +'<p class="dec-reason">'+reason+'</p>'
+      +correlationWarnHTML(topCorr,rt)
+      +'<p class="dec-reason"><b>'+esc(rt.label)+'</b> · '+esc(rt.note)+'. '+esc(rt.why)+'</p>'
+      +'<p class="dec-reason">Рынок: '+esc(r.label)+' · BTC '+fmtPx(pxNowOf(btc))
+      +' '+fmtPct(btc.r7)+' за 7д · ETH '+fmtPct(eth.r7)+' за 7д · Fear &amp; Greed '
+      +r.fg+' · ширина рынка '+r.breadth+'% монет в плюсе за 7д · снимок '
+      +esc(snapshotTimeStr())+'.</p>';
+    bindRows(exEl);
+  }
   const whyEl=$("decWhyBody");
   const kv=(k,v)=>'<div class="kv"><span class="k">'+k+'</span><span class="v num">'+v+'</span></div>';
   if(whyEl){
     const t=decTrigger(nearest.c), nst=nearest.st;
-    whyEl.innerHTML=snapshotStampHTML()
-      +kv("● зона",zone.length+" / "+COINS.length)
+    whyEl.innerHTML=kv("● зона",zone.length+" / "+COINS.length)
       +kv(esc(nearest.c.b)+" · edge",decNum(nst.e.v)+" / "+rt.edgeZone
         +(nst.e.v<rt.edgeZone?" · +"+decNum(rt.edgeZone-nst.e.v):" ✓"))
       +kv(esc(nearest.c.b)+" · ◎",decNum(nearest.c.ea)+" / "+rt.eaZone
@@ -5802,7 +5937,8 @@ document.querySelectorAll("[data-more]").forEach(b=>b.addEventListener("click",(
   const k=b.dataset.more;
   if(k==="journal"||k==="settings"||k==="cand"||k==="my"){ goto(k); return; }
   goto("home");
-  const det=$("moreMarket"); if(det){ det.open=true; if(typeof saveFoldState==="function") saveFoldState(det); }
+  const hm=$("homeMore"); if(hm) hm.open=true;
+  const det=$("moreMarket"); if(det) det.open=true;
   setTimeout(()=>{
     const target=k==="digest"?$("digestRegime"):det;
     if(target) target.scrollIntoView({behavior:"smooth",block:"start"});
