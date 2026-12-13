@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: kripto-agent
+    runtime: static
+    buildCommand: echo "static mini app"
+    staticPublishPath: .
