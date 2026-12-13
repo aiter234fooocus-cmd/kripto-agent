@@ -1154,10 +1154,127 @@ details.home-more[open]>summary .chev{transform:rotate(90deg)}
 .dec-explain p{margin:12px 0 0}
 .dec-explain p:first-of-type{margin-top:12px}
 .dec-explain .corr-warn{margin-top:12px}
+
+/* ---------- v4.3.0: мобильная вёрстка, safe-area Telegram ----------
+   В fullscreen шапка Telegram (Закрыть / меню) лежит поверх вебвью,
+   поэтому весь контент начинается ниже неё: отступ сверху — сумма
+   device safe-area и content safe-area Telegram (CSS-переменные
+   telegram-web-app.js; JS дублирует их из WebApp API и ставит
+   fallback, если клиент инсеты не сообщил). Статус live больше не
+   липкий под шапкой: компактная строка внутри контента, с переносом,
+   справа ничего не обрезается. Снизу — тот же принцип для навигации. */
+:root{
+  /* без деления в calc и без env() внутри max(): старые вебвью Telegram
+     такие декларации отбрасывают целиком и отступ сбрасывается в 0 */
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  --top-inset:max(var(--safe-top),
+    calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px)),
+    var(--top-fallback,0px));
+  --bottom-padding:max(var(--safe-bottom),
+    calc(var(--tg-safe-area-inset-bottom,0px) + var(--tg-content-safe-area-inset-bottom,0px)));
+  --nav-h:68px;
+}
+#appRoot{overflow-x:hidden}
+/* заметная полоса-отступ сверху на мобильной ширине: колокольчик, ⟳,
+   статус live и «оценки» всегда ниже шапки Telegram и полностью видны,
+   даже если клиент инсеты не сообщил; в Telegram JS доводит суммарный
+   отступ минимум до 92px (статус-бар + шапка Telegram) */
+@media(max-width:760px){:root{--top-fallback:60px}}
+header.top{position:static;position:relative;z-index:1}
+header.top .top-in{flex-wrap:wrap;min-height:0;gap:8px 10px;
+  padding-top:calc(var(--top-inset) + 10px);padding-bottom:4px}
+.head-actions{flex-wrap:wrap;justify-content:flex-end}
+.live-status{flex-wrap:wrap;white-space:normal;overflow:visible;
+  align-items:center;gap:3px 8px;padding-bottom:9px}
+#liveStatusText{flex:0 1 auto;min-width:0;overflow:visible;
+  text-overflow:clip;white-space:normal;overflow-wrap:anywhere}
+.live-snap{flex:none;font-size:11.5px;font-weight:600;color:var(--faint);white-space:nowrap}
+.live-status .dot{margin-top:0}
+#liveRetryBtn{margin-left:auto}
+/* карточка вердикта компактнее: режим — чипами в одну-две строки,
+   плашки снимка на главной нет (она за ⓘ «Подробнее») */
+.dec-verdict{padding:15px 16px 14px}
+.v42-watch{margin-top:9px;font-size:17.5px}
+.v42-watch .px{font-size:19.5px}
+.v42-next{margin-top:7px;font-size:14.5px}
+.v42-regime{margin-top:10px;gap:6px}
+.v42-regime>span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
+  font-size:12.5px;font-weight:650;padding:4px 9px;border-radius:999px;
+  background:var(--panel2);border:1px solid var(--border);color:var(--muted)}
+.v42-regime>span b{color:var(--text)}
+/* карточка монеты тоже не уходит под шапку Telegram */
+.sheet{padding-top:calc(var(--host-strip) + var(--top-inset))}
+.sheet-top{top:calc(var(--host-strip) + var(--top-inset))}
+@media(max-width:430px){
+  .v42-title{font-size:28px}
+  .live-status{font-size:12.5px}
+  .head-btn{width:40px;height:40px}
+  #refreshBtn{min-width:40px;min-height:40px}
+}
+@media(max-width:390px){
+  /* только бока: shorthand padding затирал верхний отступ шапки */
+  .wrap{padding-left:12px;padding-right:12px}
+  .dec-verdict{padding:14px 14px 13px}
+  .v42-watch{font-size:16.5px;gap:3px 8px}
+  .v42-watch .px{font-size:18.5px}
+  .v42-watch .edge{font-size:15px}
+}
+@media(max-width:360px){
+  .v42-title{font-size:26px}
+  .v42-regime>span{font-size:12px;padding:4px 8px}
+  .ver-chip{padding:5px 7px}
+  .logo{width:32px;height:32px}
+}
+
+/* ---------- v4.3.0: ценовые алерты (компактно, иконки) ---------- */
+.pa-card{padding:14px}
+.pa-head{display:flex;align-items:baseline;gap:9px;margin-bottom:10px}
+.pa-head h3{margin:0;font-size:15.5px}
+.pa-head .mut{margin-left:auto;font-size:12.5px;white-space:nowrap}
+.pa-form{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+.pa-form+.pa-form{margin-top:8px}
+.pa-search{flex:1 1 170px;min-width:0;min-height:46px}
+.pa-search input{min-height:44px}
+.pa-star{flex:none;width:52px;min-height:46px;font-size:19px;padding:0}
+.pa-star.on{border-color:rgba(240,185,11,.6);background:var(--amber-dim)}
+.pa-sel{display:flex;gap:7px;flex-wrap:wrap;align-items:center;min-height:30px;
+  margin-top:7px;font-size:13px;color:var(--muted)}
+.pa-sel b{color:var(--text)}
+.pa-dir{flex:none}
+.pa-dir button{min-height:46px;padding:9px 9px;font-size:13px}
+.pa-price{flex:1 1 82px;min-width:0;background:var(--panel2);border:1px solid var(--border);
+  border-radius:11px;padding:10px 11px;min-height:46px;font-size:15px;color:var(--text)}
+.pa-add{flex:none;min-height:46px;padding:10px 12px}
+.pa-list{display:flex;flex-direction:column;gap:7px;margin-top:11px}
+.pa-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;background:var(--panel2);
+  border:1px solid var(--border);border-radius:12px;padding:9px 11px}
+.pa-row.hit{border-color:rgba(46,189,133,.65);background:var(--green-dim)}
+.pa-main{flex:1 1 168px;min-width:0}
+.pa-line1{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-weight:800;font-size:15px}
+.pa-line1 .dir{font-size:12.5px;font-weight:750;color:var(--muted)}
+.pa-line2{font-size:12.5px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+.pa-line2 b{color:var(--text)}
+.pa-hit{font-size:11.5px;font-weight:850;color:var(--green-text);white-space:nowrap}
+.pa-row .btn.small{min-height:40px;padding:8px 11px;flex:none}
+.pa-note{margin:10px 0 0;font-size:12px;color:var(--faint)}
+.pa-empty{font-size:13px;color:var(--muted);padding:4px 0 2px}
+.pa-banner{position:fixed;left:12px;right:12px;z-index:95;display:none;gap:10px;
+  align-items:center;top:calc(var(--top-inset) + 10px);
+  background:var(--panel3);border:1px solid rgba(46,189,133,.7);border-radius:14px;
+  padding:12px 13px;box-shadow:0 14px 36px rgba(0,0,0,.55);font-size:14.5px}
+.pa-banner.show{display:flex}
+.pa-banner .grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.pa-banner b{color:var(--green-text)}
+.pa-banner .x{flex:none;width:38px;height:38px;border-radius:10px;border:1px solid var(--border2);
+  background:var(--panel2);font-size:15px}
+@media(min-width:760px){.pa-banner{left:50%;right:auto;transform:translateX(-50%);min-width:420px;max-width:620px}}
+@media(min-width:1024px){.pa-banner{left:calc(50% + 49px)}}
 </style>
 </head>
 <body>
 <div id="appRoot">
+<div class="pa-banner" id="paBanner" role="alert"></div>
 <header class="top">
   <div class="wrap top-in">
     <div class="logo" aria-hidden="true">
@@ -1169,12 +1286,11 @@ details.home-more[open]>summary .chev{transform:rotate(90deg)}
     </div>
     <div class="head-actions">
       <span class="scan-chip"><span class="dot" id="liveDot"></span><span id="scanChip">Скан …</span></span>
-      <span class="ver-chip" title="Версия">v4.2.0</span>
-      <button class="btn live-btn" id="refreshBtn" aria-label="Обновить live-цены" title="Обновить live-цены">⟳</button>
+      <span class="ver-chip" title="Версия">v4.3.0</span>
       <button class="head-btn" id="bellBtn" aria-label="Центр уведомлений" title="Уведомления по моим монетам">🔔<span class="count-badge" id="bellBadge" style="display:none">0</span></button>
     </div>
   </div>
-  <div class="wrap"><div class="live-status" id="liveStatus"><span class="dot" id="liveDot2"></span><span id="liveStatusText" role="status" aria-live="polite">◐ live…</span><button class="btn" id="liveRetryBtn" aria-label="Обновить live-цены" title="Обновить live-цены">⟳</button></div></div>
+  <div class="wrap"><div class="live-status" id="liveStatus"><span class="dot" id="liveDot2"></span><span id="liveStatusText" role="status" aria-live="polite">◐ live…</span><span class="live-snap" id="liveSnapText"></span><button class="btn" id="liveRetryBtn" aria-label="Обновить live-цены" title="Обновить live-цены">⟳</button></div></div>
 </header>
 
 <div class="offline-bar" id="offlineBar">⚠ нет сети · цены — снимок</div>
@@ -1397,6 +1513,27 @@ details.home-more[open]>summary .chev{transform:rotate(90deg)}
         <datalist id="coinList"></datalist>
       </div>
       <div class="recent-row" id="quickAdd"></div>
+      <div class="card pa-card" id="priceAlertsCard" style="margin-top:13px">
+        <div class="pa-head"><h3>🔔 Ценовые алерты</h3><span class="mut num" id="paCount"></span></div>
+        <div class="pa-form">
+          <div class="searchbox pa-search">
+            <span aria-hidden="true">🔍</span>
+            <input id="paCoin" type="search" placeholder="Монета из 494" autocomplete="off" list="coinList" aria-label="Монета для алерта">
+          </div>
+          <button class="btn pa-star" id="paWatchBtn" aria-label="Следить за монетой" title="Следить">☆</button>
+        </div>
+        <div class="pa-sel" id="paSel"></div>
+        <div class="pa-form">
+          <div class="seg pa-dir" role="group" aria-label="Направление алерта">
+            <button id="paDirUp" class="on" aria-label="Алерт, когда цена выше">↗ выше</button>
+            <button id="paDirDown" aria-label="Алерт, когда цена ниже">↘ ниже</button>
+          </div>
+          <input class="pa-price num" id="paPrice" type="number" inputmode="decimal" step="any" min="0" placeholder="Цена $" aria-label="Цена алерта, доллары">
+          <button class="btn primary pa-add" id="paAddBtn" aria-label="Добавить алерт">🔔 +</button>
+        </div>
+        <div class="pa-list" id="paList"></div>
+        <p class="pa-note">🤖 push при закрытом приложении — бот · кнопка 🤖 копирует команду боту</p>
+      </div>
       <div class="card" id="stateWatch" style="margin-top:13px"></div>
       <div id="myList" style="display:flex;flex-direction:column;gap:11px;margin-top:13px"></div>
     </section>
@@ -1576,6 +1713,47 @@ if (tg) {
   try { if (tg.setBackgroundColor) tg.setBackgroundColor("#0a0d12"); } catch(e){}
   try { if (tg.setBottomBarColor) tg.setBottomBarColor("#0d1118"); } catch(e){}
   try { if (tg.BackButton) tg.BackButton.onClick(()=>closeSheet()); } catch(e){}
+}
+/* v4.3.0: safe-area Telegram. В fullscreen кнопки Telegram лежат поверх
+   вебвью; контент обязан начинаться ниже них. Инсеты берём из WebApp API
+   (safeAreaInset — устройство, contentSafeAreaInset — элементы Telegram)
+   и пишем в те же CSS-переменные, что ставит telegram-web-app.js.
+   Если клиент в fullscreen инсеты не сообщил (сумма сверху < 40px),
+   ставим fallback-отступ под статус-бар и шапку Telegram, чтобы статус
+   live и версия никогда не терялись под шапкой. */
+function applyTelegramInsets(){
+  if(!tg) return;
+  const root=document.documentElement;
+  const setVar=(name,val)=>{
+    if(typeof val==="number"&&isFinite(val)&&val>=0)
+      root.style.setProperty(name,Math.round(val)+"px");
+  };
+  try{
+    const sa=tg.safeAreaInset||{}, ca=tg.contentSafeAreaInset||{};
+    setVar("--tg-safe-area-inset-top",sa.top);
+    setVar("--tg-safe-area-inset-bottom",sa.bottom);
+    setVar("--tg-content-safe-area-inset-top",ca.top);
+    setVar("--tg-content-safe-area-inset-bottom",ca.bottom);
+    const top=(typeof sa.top==="number"?sa.top:0)
+      +(typeof ca.top==="number"?ca.top:0);
+    /* мобильный Telegram / fullscreen: суммарный отступ сверху минимум
+       92px, чтобы колокольчик, ⟳, статус live и время оценок были ниже
+       шапки Telegram и нажимаемы, даже если инсеты пришли нулевые */
+    const plat=String(tg.platform||"").toLowerCase();
+    const mobileTg=plat.includes("android")||plat.includes("ios")||!!tg.isFullscreen;
+    if(mobileTg&&top<92) root.style.setProperty("--top-fallback",(92-top)+"px");
+    else root.style.removeProperty("--top-fallback");
+  }catch(e){}
+}
+if(tg){
+  applyTelegramInsets();
+  if(tg.onEvent){
+    ["fullscreenChanged","safeAreaChanged","contentSafeAreaChanged","viewportChanged"]
+      .forEach(ev=>{ try{ tg.onEvent(ev,applyTelegramInsets); }catch(e){} });
+  }
+  /* fullscreen включается асинхронно — перепроверить инсеты после входа */
+  setTimeout(applyTelegramInsets,350);
+  setTimeout(applyTelegramInsets,1200);
 }
 function haptic(){ try{ if(tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred("light"); }catch(e){} }
 
@@ -2084,7 +2262,7 @@ function falseSignalGuard(c){
    ФИРМЕННЫЕ МЕХАНИЗМЫ: уникальные индексы поверх снимка скана.
    Каждый — одна строка объяснения и честные факторы из полей снимка.
    ================================================================ */
-const APP_VERSION="4.2.0";
+const APP_VERSION="4.3.0";
 const clamp100=v=>Math.max(0,Math.min(100,v));
 const scale100=(v,lo,hi)=>clamp100((v-lo)/(hi-lo)*100);
 /* 1. Signal DNA: отпечаток сигнала — поток, база, CVD, сила к BTC,
@@ -2773,6 +2951,11 @@ function deltaVsScan(c){
 function liveTimeStr(ts){
   return new Date(ts).toLocaleTimeString("ru-RU",
     {hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:"Europe/Moscow"});
+}
+/* v4.3.0: короткое время для статуса одной строкой — без секунд */
+function liveTimeShortStr(ts){
+  return new Date(ts).toLocaleTimeString("ru-RU",
+    {hour:"2-digit",minute:"2-digit",timeZone:"Europe/Moscow"});
 }
 function scanDateStr(){
   const d=new Date(SNAPSHOT_GENERATED_AT_UTC);
@@ -3775,6 +3958,11 @@ function liveMajors(){ if(typeof refreshLivePrices==="function") refreshLivePric
    Mini App); вне Telegram — только на время сессии.
    ================================================================ */
 let watchSettings = {};
+/* v4.3.0: ценовые алерты {id,sym,price,dir:"up"|"down",hit,hits};
+   хранятся в том же состоянии CloudStorage, что watchlist */
+let priceAlerts = [];
+let paSelSym = null, paDir = "up";
+let paBannerQueue = [];
 let notifEvents = [];
 let recentViewed = [];
 let searchHistory = [];
@@ -3790,7 +3978,8 @@ function defaultSettings(c){
           basePx:c?c.px:null, addedAt:new Date().toISOString()};
 }
 function stateJSON(){
-  return JSON.stringify({watch:[...watch], watchSettings, notifEvents:notifEvents.slice(0,80),
+  return JSON.stringify({watch:[...watch], watchSettings, priceAlerts:priceAlerts.slice(0,30),
+    notifEvents:notifEvents.slice(0,80),
     recentViewed, searchHistory, prefs, globalNotif, preTrade, heatPos});
 }
 let saveTimer=null;
@@ -3818,6 +4007,9 @@ function applyState(raw){
     (st.watch||[]).forEach(sym=>{ if(byBase[sym]) watch.add(sym); });
     watchSettings=st.watchSettings||{};
     watch.forEach(sym=>{ if(!watchSettings[sym]) watchSettings[sym]=defaultSettings(byBase[sym]); });
+    priceAlerts=(Array.isArray(st.priceAlerts)?st.priceAlerts:[])
+      .filter(a=>a&&byBase[a.sym]&&isFinite(a.price)&&a.price>0&&(a.dir==="up"||a.dir==="down"))
+      .slice(0,30);
     notifEvents=Array.isArray(st.notifEvents)?st.notifEvents:[];
     recentViewed=st.recentViewed||[]; searchHistory=st.searchHistory||[];
     if(st.prefs) prefs=Object.assign(prefs,st.prefs);
@@ -3840,6 +4032,8 @@ function loadState(){
         if(!err && vals && vals.ca_state_v2){
           applyState(vals.ca_state_v2+(vals.ca_state_v2b||"")+(vals.ca_state_v2c||"")+(vals.ca_state_v2d||""));
           refreshLists(); evaluateAlerts("load");
+          if(typeof renderPriceAlerts==="function") renderPriceAlerts();
+          if(typeof checkPriceAlerts==="function") checkPriceAlerts();
         }
       });
     }
@@ -4428,6 +4622,163 @@ function renderStateWatch(watched){
   bindRows(el);
 }
 /* ---------- MY COINS view ---------- */
+/* ---------- v4.3.0: ценовые алерты ----------
+   Монета поиском из всех 494, ⭐ следить, цена + направление выше/ниже,
+   список с live-ценой и расстоянием до алерта в %. Проверка — по
+   live-ценам Binance каждые 30с: при достижении заметный баннер в
+   приложении и событие в ленте. Push при закрытом приложении даёт бот:
+   кнопка 🤖 копирует готовую команду «алерт JST 0.1619». Монеты без
+   live в Mini App (не Binance) честно помечены ◷: в приложении такой
+   алерт не сработает, его место — бот. */
+function paCmdPrice(p){
+  return String(Number(Number(p).toFixed(8)));
+}
+function paResolveCoin(q){
+  q=String(q||"").trim(); if(!q) return null;
+  return byBase[q.toUpperCase()]
+    || COINS.find(x=>x.n.toLowerCase()===q.toLowerCase()) || null;
+}
+function paSelectCoin(sym,fillPrice){
+  const c=byBase[sym]; if(!c) return;
+  paSelSym=sym;
+  const inp=$("paCoin"); if(inp&&inp.value!==sym) inp.value=sym;
+  if(fillPrice){
+    const px=$("paPrice");
+    if(px) px.value=paCmdPrice(pxNowOf(c));
+  }
+  renderPriceAlerts();
+}
+function paSyncDir(){
+  const up=$("paDirUp"), down=$("paDirDown");
+  if(up) up.classList.toggle("on",paDir==="up");
+  if(down) down.classList.toggle("on",paDir==="down");
+}
+function renderPriceAlerts(){
+  const list=$("paList"), sel=$("paSel"), cnt=$("paCount"), star=$("paWatchBtn");
+  if(!list||!sel) return;
+  const dl=$("coinList");
+  if(dl&&!dl.children.length)
+    dl.innerHTML=COINS.map(c=>'<option value="'+esc(c.b)+'">'+esc(c.n)+'</option>').join("");
+  if(cnt) cnt.textContent=priceAlerts.length?priceAlerts.length+" 🔔":"";
+  paSyncDir();
+  const c=paSelSym?byBase[paSelSym]:null;
+  if(star){
+    const on=!!(c&&watch.has(c.b));
+    star.textContent=on?"⭐":"☆";
+    star.classList.toggle("on",on);
+    star.title=c?(on?"Следишь: "+c.b:"Следить: "+c.b):"Следить";
+    star.setAttribute("aria-label",star.title);
+  }
+  if(c){
+    const live=liveOf(c);
+    sel.innerHTML='<b>'+esc(c.b)+'</b><span class="num">'+fmtPx(pxNowOf(c))
+      +(live?' <span class="pos">● live</span>':' ◷ снимок')+'</span>'
+      +(c.ven!=="binance"?'<span>◷ нет live · push — 🤖</span>':"");
+  } else {
+    const q=($("paCoin")?$("paCoin").value:"").trim().toLowerCase();
+    const matches=q?COINS.filter(x=>x.b.toLowerCase().includes(q)
+      ||x.n.toLowerCase().includes(q)).slice(0,4):[];
+    sel.innerHTML=matches.length
+      ? matches.map(x=>'<button class="mini-chip" data-pa-pick="'+esc(x.b)+'">'
+          +esc(x.b)+' · '+fmtPx(pxNowOf(x))+'</button>').join("")
+      : '<span>🔍 тикер или название · ⭐ следить</span>';
+    sel.querySelectorAll("[data-pa-pick]").forEach(b=>
+      b.addEventListener("click",()=>paSelectCoin(b.dataset.paPick,true)));
+  }
+  if(!priceAlerts.length){
+    list.innerHTML='<div class="pa-empty">🔔 — пока нет алертов</div>';
+    return;
+  }
+  list.innerHTML=priceAlerts.map(a=>{
+    const coin=byBase[a.sym]; if(!coin) return "";
+    const live=liveOf(coin), px=pxNowOf(coin);
+    const dist=(a.price/px-1)*100;
+    const cond=a.dir==="up"?px>=a.price:px<=a.price;
+    return '<div class="pa-row'+(a.hit&&cond?" hit":"")+'">'
+      +'<div class="pa-main"><div class="pa-line1">'
+      +'<button data-open="'+esc(a.sym)+'" aria-label="Открыть '+esc(a.sym)+'">'+esc(a.sym)+'</button>'
+      +'<span class="dir">'+(a.dir==="up"?"↗ выше":"↘ ниже")+'</span>'
+      +'<span class="num">'+fmtPx(a.price)+'</span>'
+      +(a.hit&&cond?'<span class="pa-hit">🔔 достигнута</span>':"")
+      +'</div><div class="pa-line2 num">сейчас <b>'+fmtPx(px)+'</b> '
+      +(live?'<span class="pos">● live</span>':'◷ снимок')
+      +' · до алерта <b>'+fmtPct(dist,2)+'</b>'
+      +(coin.ven!=="binance"?' · push — 🤖':"")
+      +'</div></div>'
+      +'<button class="btn small" data-pa-bot="'+esc(a.id)+'" aria-label="Алерт в боте: команда для '+esc(a.sym)+'" title="Алерт в боте">🤖</button>'
+      +'<button class="btn small danger" data-pa-del="'+esc(a.id)+'" aria-label="Удалить алерт '+esc(a.sym)+'" title="Удалить">✕</button>'
+      +'</div>';
+  }).join("");
+  bindRows(list);
+  list.querySelectorAll("[data-pa-del]").forEach(b=>b.addEventListener("click",()=>{
+    const a=priceAlerts.find(x=>x.id===b.dataset.paDel);
+    priceAlerts=priceAlerts.filter(x=>x.id!==b.dataset.paDel);
+    saveState(); renderPriceAlerts(); haptic();
+    toast("🔔 ✕ "+(a?a.sym:""));
+  }));
+  list.querySelectorAll("[data-pa-bot]").forEach(b=>b.addEventListener("click",()=>{
+    const a=priceAlerts.find(x=>x.id===b.dataset.paBot); if(!a) return;
+    const cmd="алерт "+a.sym+" "+paCmdPrice(a.price);
+    copyText(cmd,"🤖 ⧉ «"+cmd+"» — отправь боту");
+  }));
+}
+function paShowBanner(a,px){
+  paBannerQueue.push({a,px});
+  paPaintBanner();
+}
+function paPaintBanner(){
+  const el=$("paBanner"); if(!el) return;
+  const item=paBannerQueue[0];
+  if(!item){ el.className="pa-banner"; el.innerHTML=""; return; }
+  const a=item.a;
+  el.className="pa-banner show";
+  el.innerHTML='<span aria-hidden="true">🔔</span><div class="grow"><b>'+esc(a.sym)
+    +'</b> '+(a.dir==="up"?"↗ выше":"↘ ниже")+' '+fmtPx(a.price)
+    +' · сейчас <span class="num">'+fmtPx(item.px)+'</span></div>'
+    +'<button class="x" id="paBannerX" aria-label="Закрыть">✕</button>';
+  $("paBannerX").addEventListener("click",e=>{
+    e.stopPropagation(); paBannerQueue.shift(); paPaintBanner();
+  });
+  el.onclick=()=>{ paBannerQueue.shift(); paPaintBanner(); goto("my"); };
+  try{ if(tg&&tg.HapticFeedback&&tg.HapticFeedback.notificationOccurred)
+    tg.HapticFeedback.notificationOccurred("success"); }catch(e){}
+}
+/* проверка только по live-цене: снимок за достижение не выдаём */
+function checkPriceAlerts(){
+  let changed=false;
+  priceAlerts.forEach(a=>{
+    const c=byBase[a.sym]; if(!c) return;
+    const live=liveOf(c); if(!live) return;
+    const cond=a.dir==="up"?live.px>=a.price:live.px<=a.price;
+    if(cond&&!a.hit){
+      a.hit=true; a.hits=(a.hits||0)+1; changed=true;
+      paShowBanner(a,live.px);
+      pushEvent(a.sym,"price-"+a.id+"-"+a.hits,"important",
+        "🔔 "+a.sym+" "+(a.dir==="up"?"↗ выше":"↘ ниже")+" "+fmtPx(a.price),
+        "Цена live "+fmtPx(live.px)+" достигла алерта "+fmtPx(a.price)+".");
+      updateNavBadges();
+    } else if(!cond&&a.hit){
+      a.hit=false; changed=true; /* цена ушла обратно — следующий переход снова баннер */
+    }
+  });
+  if(changed){ saveState(); renderPriceAlerts(); }
+}
+function paAddAlert(){
+  const c=paSelSym?byBase[paSelSym]:paResolveCoin($("paCoin").value);
+  if(!c){ toast("🔍 выбери монету из 494"); return; }
+  paSelSym=c.b;
+  const price=parseFloat(String($("paPrice").value).replace(",","."));
+  if(!isFinite(price)||price<=0){ toast("🔔 укажи цену алерта"); return; }
+  if(priceAlerts.length>=30){ toast("🔔 максимум 30 алертов"); return; }
+  if(priceAlerts.some(a=>a.sym===c.b&&a.dir===paDir&&Math.abs(a.price/price-1)<1e-9)){
+    toast("🔔 такой алерт уже есть"); return;
+  }
+  priceAlerts.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+    sym:c.b,price,dir:paDir,hit:false,hits:0});
+  saveState(); renderPriceAlerts(); haptic();
+  toast("🔔 "+c.b+" "+(paDir==="up"?"↗":"↘")+" "+fmtPx(price));
+  checkPriceAlerts();
+}
 function renderMy(){
   $("coinList").innerHTML=COINS.map(c=>'<option value="'+esc(c.b)+'">'+esc(c.n)+'</option>').join("");
   const quick=COINS.filter(c=>c.ea>=62&&!isGone(c)&&!watch.has(c.b)).sort((a,b)=>b.ea-a.ea).slice(0,6);
@@ -4500,6 +4851,7 @@ function renderMy(){
       copyText(cardText(byBase[b.dataset.copy]),"Карточка "+b.dataset.copy+" скопирована");
     }));
   }
+  renderPriceAlerts();
   renderAlertBudget(); renderHeat();
   renderNotifs(); renderGlobalSettings();
   $("storageNote").textContent=(tg&&tg.CloudStorage)
@@ -4578,6 +4930,37 @@ $("addCoin").addEventListener("keydown",e=>{
   if(!watch.has(c.b)) toggleWatch(c.b); else toast(c.b+" уже отслеживается");
   $("addCoin").value="";
 });
+/* v4.3.0: форма ценовых алертов */
+$("paCoin").addEventListener("input",()=>{
+  const c=paResolveCoin($("paCoin").value);
+  if(c&&c.b!==paSelSym){ paSelectCoin(c.b,true); return; }
+  if(!c) paSelSym=null;
+  renderPriceAlerts();
+});
+$("paCoin").addEventListener("keydown",e=>{
+  if(e.key!=="Enter") return;
+  const c=paResolveCoin($("paCoin").value);
+  if(c){ paSelectCoin(c.b,true); $("paPrice").focus(); }
+  else toast("🔍 монеты нет в 494");
+});
+$("paWatchBtn").addEventListener("click",()=>{
+  const c=paSelSym?byBase[paSelSym]:paResolveCoin($("paCoin").value);
+  if(!c){ toast("🔍 сначала выбери монету"); return; }
+  paSelSym=c.b;
+  toggleWatch(c.b);
+  renderPriceAlerts();
+});
+$("paDirUp").addEventListener("click",()=>{ paDir="up"; paSyncDir(); });
+$("paDirDown").addEventListener("click",()=>{ paDir="down"; paSyncDir(); });
+$("paPrice").addEventListener("input",()=>{
+  const c=paSelSym?byBase[paSelSym]:null;
+  const price=parseFloat(String($("paPrice").value).replace(",","."));
+  if(c&&isFinite(price)&&price>0){
+    paDir=price>=pxNowOf(c)?"up":"down"; paSyncDir();
+  }
+});
+$("paPrice").addEventListener("keydown",e=>{ if(e.key==="Enter") paAddAlert(); });
+$("paAddBtn").addEventListener("click",paAddAlert);
 $("markReadBtn").addEventListener("click",()=>{
   notifEvents.forEach(e=>e.read=true); saveState(); updateNavBadges(); renderMy(); toast("Лента отмечена прочитанной");
 });
@@ -4589,7 +4972,8 @@ $("checkNowBtn").addEventListener("click",()=>{
   refreshLivePrices(true);
 });
 $("bellBtn").addEventListener("click",()=>goto("my"));
-$("refreshBtn").addEventListener("click",()=>refreshLivePrices(true));
+/* v4.3.0: одна кнопка ⟳ — в строке статуса; дубль из шапки убран */
+if($("refreshBtn")) $("refreshBtn").addEventListener("click",()=>refreshLivePrices(true));
 $("liveRetryBtn").addEventListener("click",()=>refreshLivePrices(true));
 
 /* ---------- copy / share ---------- */
@@ -5087,17 +5471,20 @@ function updateLiveStatus(){
   const txt=$("liveStatusText"), dot=$("liveDot"), dot2=$("liveDot2"),
         chip=$("scanChip");
   if(chip) chip.textContent="◷ "+snapshotTimeStr();
+  /* v4.3.0: статус одной короткой строкой «● live 17:20 · 330/494»,
+     время оценок — отдельно мелко рядом, без длинных слов */
+  const snap=$("liveSnapText");
+  if(snap) snap.textContent="оценки "+snapshotTimeStr();
   let html;
   if(liveState==="live"&&lastLiveTs){
-    html='<span class="ok">● live</span> <b>'+liveTimeStr(lastLiveTs)
+    html='<span class="ok">● live</span> <b>'+liveTimeShortStr(lastLiveTs)
       +'</b> · '+liveUpdatedCount+'/'+COINS.length;
   } else if(liveState==="loading"){
     html='<span class="warn">◐ live…</span>'
       +(liveAttempt>1?' ⟳'+liveAttempt+'/'+LIVE_MAX_ATTEMPTS:'');
   } else {
     /* причина коротко иконкой и 1–2 словами, без длинного текста ошибки */
-    html='<span class="warn">⚠ live ✕ · '+esc(liveErrorReason||"сеть")
-      +'</span> · ◷ '+snapshotTimeStr();
+    html='<span class="warn">⚠ live ✕ · '+esc(liveErrorReason||"сеть")+'</span>';
   }
   if(txt) txt.innerHTML=html;
   const sl=$("settingsLiveStatus");
@@ -5203,6 +5590,9 @@ function applyAllPricesToDOM(){
    поэтому поиск и фокус не теряются. */
 function rerenderPriceBlocks(){
   if(typeof renderDecisions==="function") renderDecisions();
+  if(currentView==="my"&&typeof renderPriceAlerts==="function"
+     &&document.activeElement!==$("paCoin")&&document.activeElement!==$("paPrice"))
+    renderPriceAlerts();
   if(typeof renderEventRadar==="function") renderEventRadar();
   if(typeof renderTape==="function") renderTape();
   if(typeof renderHomeExtras==="function") renderHomeExtras();
@@ -5281,6 +5671,11 @@ function refreshLivePrices(manual){
       rerenderPriceBlocks();
       applyAllPricesToDOM();
       const added=evaluateAlerts("live");
+      /* v4.3.0: ценовые алерты проверяются по свежим live-ценам */
+      if(typeof checkPriceAlerts==="function") checkPriceAlerts();
+      if(currentView==="my"&&typeof renderPriceAlerts==="function"
+         &&document.activeElement!==$("paCoin")&&document.activeElement!==$("paPrice"))
+        renderPriceAlerts();
       if(manual) toast("● live "+liveTimeStr(lastLiveTs)+" · "+updated+"/"+COINS.length
         +(added?" · новых событий: "+added:""));
     } else {
@@ -5480,6 +5875,7 @@ function renderSettings(){
     +(liveState==="live"&&lastLiveTs?"● live "+liveTimeStr(lastLiveTs)
       :"◷ снимок "+snapshotTimeStr()+" · live ✕")+'</span></div>'
     +'<div class="kv"><span class="k">✕ live</span><span class="v">◷ снимок · ⟳10с</span></div>'
+    +'<div class="kv"><span class="k">4.3.0</span><span class="v">safe-area · статус коротко · 🔔 алерты</span></div>'
     +'<div class="kv"><span class="k">4.2.0</span><span class="v">главная: вердикт · ⓘ · live ⟳</span></div>'
     +'<div class="kv"><span class="k">4.1.0</span><span class="v">ⓘ текст → иконки/цифры</span></div>'
     +'<div class="kv"><span class="k">4.0.1</span><span class="v">● live Binance ↻30с</span></div>'
@@ -5528,6 +5924,21 @@ function renderSettings(){
 
 
 /* ================================================================
+   v4.3.0: мобильная вёрстка по скриншоту из Telegram. Safe-area сверху
+   под шапку Telegram в fullscreen (safeAreaInset + contentSafeAreaInset,
+   заметная полоса-отступ сверху: минимум 60px на мобильной ширине и
+   суммарно ≥92px в мобильном Telegram, колокольчик/⟳/статус/оценки
+   ниже шапки Telegram), статус live не липкий
+   под шапкой, а компактная строка внутри контента с переносом:
+   «● live 17:20 · 330/494» и отдельно мелко «оценки 16:26». Карточка
+   вердикта компактнее, режим чипами в одну-две строки, плашка снимка
+   только за ⓘ. Safe-area снизу у навигации, версия v4.3.0 в шапке
+   контента. Главная 4.2, live-цены, разделы и настройки сохранены.
+   В той же 4.3.0 — ценовые алерты в «Моих»: поиск монеты из 494,
+   ⭐ следить, цена и направление выше/ниже, список с live-ценой и
+   расстоянием в %, удаление, хранение в CloudStorage, баннер при
+   достижении по live-цене; push при закрытом приложении — бот,
+   кнопка 🤖 копирует команду «алерт JST 0.1619».
    v4.2.0: главная по умолчанию только «Входа нет» крупно, «Следить: JST»
    с live-ценой/стрелкой/edge, «Далее: алерт при смене состояния», режим
    одной строкой и статус live одной строкой (<30 видимых слов). Всё
@@ -5956,6 +6367,7 @@ renderPresetChips();
 renderScreener();
 renderCandidates();
 renderJournal();
+renderPriceAlerts();
 renderRecent();
 updateCmpBar();
 updateNavBadges();
