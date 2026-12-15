@@ -1450,7 +1450,7 @@ header.top .top-in{flex-wrap:wrap;min-height:0;gap:8px 10px;
     </div>
     <div class="head-actions">
       <span class="scan-chip"><span class="dot" id="liveDot"></span><span id="scanChip">Скан …</span></span>
-      <span class="ver-chip" title="Версия">v24.5.0</span>
+      <span class="ver-chip" title="Версия">v24.6.0</span>
       <span class="dev-chip">Разработчик:<b>Parliament1303</b></span>
       <button class="head-btn" id="bellBtn" aria-label="Центр уведомлений" title="Уведомления по моим монетам">🔔<span class="count-badge" id="bellBadge" style="display:none">0</span></button>
     </div>
@@ -1473,13 +1473,13 @@ header.top .top-in{flex-wrap:wrap;min-height:0;gap:8px 10px;
     <section style="margin-top:14px">
       <div class="card dec-verdict" id="decVerdict"></div>
     </section>
+        <section style="margin-top:14px" aria-label="Монеты">
+          <div class="imp-cards" id="decCards"></div>
+        </section>
     <details class="home-more" id="homeMore">
       <summary><span aria-hidden="true">ⓘ</span><span>Подробнее</span><span class="chev" aria-hidden="true">›</span></summary>
       <div class="home-more-body">
         <div class="card dec-explain" id="decExplain"></div>
-        <section style="margin-top:14px" aria-label="Монеты">
-          <div class="imp-cards" id="decCards"></div>
-        </section>
         <div class="fold-stack">
       <details class="fold" data-fold="why"><summary><span class="fold-ic" aria-hidden="true">◉</span><span class="fold-t">Почему</span><span class="fold-chev" aria-hidden="true">›</span></summary><div class="fold-body"><div class="dec-horizon" id="decHorizon"></div><div id="decWhyBody"></div></div></details>
       <details class="fold" data-fold="funnel"><summary><span class="fold-ic" aria-hidden="true">▽</span><span class="fold-t">Воронка</span><span class="fold-chev" aria-hidden="true">›</span></summary><div class="fold-body"><div id="decFunnel"></div></div></details>
@@ -2814,7 +2814,7 @@ function falseSignalGuard(c){
    ФИРМЕННЫЕ МЕХАНИЗМЫ: уникальные индексы поверх снимка скана.
    Каждый — одна строка объяснения и честные факторы из полей снимка.
    ================================================================ */
-const APP_VERSION="24.5.0";
+const APP_VERSION="24.6.0";
 const clamp100=v=>Math.max(0,Math.min(100,v));
 const scale100=(v,lo,hi)=>clamp100((v-lo)/(hi-lo)*100);
 /* 1. Signal DNA: отпечаток сигнала — поток, база, CVD, сила к BTC,
