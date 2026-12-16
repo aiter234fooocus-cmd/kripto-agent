@@ -1,0 +1,18 @@
+{
+ "ts": "2026-12-16T20:03:11.049410+00:00",
+ "paper_start_usd": 10000,
+ "paper_equity_usd": 10000.0,
+ "paper_curve": [
+  10000.0
+ ],
+ "tickets_total": 0,
+ "tickets_filled": 0,
+ "tickets_expired_unfilled": 0,
+ "tickets_closed": 0,
+ "win_rate": null,
+ "expectancy_r": null,
+ "silence_open_rejected": null,
+ "silence_value_pct_vs_btc": null,
+ "missed_moves_top": [],
+ "note": "Статистика молодая: закрытых билетов пока нет, цифры появятся по журналу, а не по обещаниям."
+}

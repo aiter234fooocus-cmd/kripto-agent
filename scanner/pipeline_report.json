@@ -1,0 +1,59 @@
+{
+ "ts": "2026-12-16T20:01:51.910203+00:00",
+ "steps": [
+  {
+   "step": "scanner",
+   "ok": true,
+   "seconds": 79.0,
+   "tail": "}"
+  },
+  {
+   "step": "unlock_calendar",
+   "ok": true,
+   "seconds": 0.0,
+   "tail": "}"
+  },
+  {
+   "step": "ticket_outcomes",
+   "ok": true,
+   "seconds": 0.0,
+   "tail": "}"
+  },
+  {
+   "step": "pump_journal",
+   "ok": true,
+   "seconds": 0.0,
+   "tail": "{}"
+  },
+  {
+   "step": "silence_tracker",
+   "ok": false,
+   "seconds": 0.0,
+   "tail": "ModuleNotFoundError: No module named 'telegram_bot_service'"
+  },
+  {
+   "step": "public_stats",
+   "ok": true,
+   "seconds": 0.0,
+   "tail": "}"
+  },
+  {
+   "step": "calibration",
+   "ok": true,
+   "seconds": 0.0,
+   "tail": "}"
+  },
+  {
+   "step": "exchange_flow",
+   "ok": true,
+   "seconds": 13.8,
+   "tail": "}"
+  },
+  {
+   "step": "publish_local",
+   "ok": false,
+   "seconds": 0.0,
+   "tail": "FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/workspace/goals/goal/files/render-mini-app/index.html'"
+  }
+ ]
+}

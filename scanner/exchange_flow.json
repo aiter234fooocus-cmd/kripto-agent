@@ -1,0 +1,69 @@
+{
+ "ts": "2026-12-16T20:03:24.816394+00:00",
+ "wallets": {
+  "Binance": {
+   "stable_inflow_usd": 0,
+   "stable_outflow_usd": 0,
+   "net_usd": 0,
+   "big_transfers": []
+  },
+  "Binance 2": {
+   "stable_inflow_usd": 0,
+   "stable_outflow_usd": 10000000,
+   "net_usd": -10000000,
+   "big_transfers": [
+    {
+     "token": "FDUSD",
+     "usd": 10000000,
+     "dir": "out",
+     "ts": "2026-12-10T18:57:35.000000Z"
+    }
+   ]
+  },
+  "Binance 3": {
+   "stable_inflow_usd": 0,
+   "stable_outflow_usd": 0,
+   "net_usd": 0,
+   "big_transfers": []
+  },
+  "OKX": {
+   "stable_inflow_usd": 26754,
+   "stable_outflow_usd": 22917,
+   "net_usd": 3837,
+   "big_transfers": [
+    {
+     "token": "USDC",
+     "usd": 26754,
+     "dir": "in",
+     "ts": "2026-12-16T19:59:23.000000Z"
+    },
+    {
+     "token": "USDC",
+     "usd": 22917,
+     "dir": "out",
+     "ts": "2026-12-16T19:59:23.000000Z"
+    }
+   ]
+  },
+  "Bybit": {
+   "stable_inflow_usd": 0,
+   "stable_outflow_usd": 0,
+   "net_usd": 0,
+   "big_transfers": []
+  },
+  "Binance Tron": {
+   "stable_inflow_usd": 14214,
+   "stable_outflow_usd": 0,
+   "net_usd": 14214,
+   "big_transfers": [
+    {
+     "token": "USDT",
+     "usd": 14214,
+     "dir": "in",
+     "ts": 1768645596000
+    }
+   ]
+  }
+ },
+ "note": "крупные стейбл-переводы $10k+ по публичным горячим кошелькам Ethereum; внутренние перемещения бирж шумят"
+}

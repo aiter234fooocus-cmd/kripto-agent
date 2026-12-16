@@ -1,0 +1,11 @@
+{
+ "ts": "2026-12-16T20:03:11.062314+00:00",
+ "tickets_total": 0,
+ "tickets_filled": 0,
+ "tickets_closed": 0,
+ "expectancy_r": null,
+ "silence_evaluated": 0,
+ "silence_value_pct_vs_btc": null,
+ "ready_to_calibrate": false,
+ "verdict": "калибровать рано: закрытых билетов 0 из 20, оценённых отклонённых 0 из 20; пороги не трогаем, копим журнал"
+}
