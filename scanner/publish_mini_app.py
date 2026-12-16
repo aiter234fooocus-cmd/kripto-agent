@@ -14,7 +14,7 @@ from collections import Counter
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 LATEST = os.path.join(BASE, "latest.json")
-INDEX = os.path.expanduser("~/workspace/goals/goal/files/render-mini-app/index.html")
+INDEX = os.environ.get("MINI_APP_INDEX") or (os.path.join(os.path.dirname(BASE), "index.html") if os.path.exists(os.path.join(os.path.dirname(BASE), "index.html")) else os.path.expanduser("~/workspace/goals/goal/files/render-mini-app/index.html"))
 
 
 def compact(r):
