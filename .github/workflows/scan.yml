@@ -1,29 +1,25 @@
 name: scan
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
   scan:
     runs-on: ubuntu-latest
+    timeout-minutes: 14
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run scanner
-        run: |
-          mkdir -p hidden_files files
-          cp scanner.py hidden_files/scanner.py
-          cp data.json hidden_files/latest.json || true
-          python3 hidden_files/scanner.py --journal || exit 0
-          cp hidden_files/latest.json data.json
-      - name: Commit fresh data
+      - name: Run scanner pipeline
+        run: python3 scanner/pipeline.py || python3 scanner/scanner.py
+      - name: Publish snapshot
         run: |
           git config user.name "kripto-agent"
           git config user.email "actions@github.com"
-          git add data.json
-          git diff --cached --quiet || git commit -m "fresh scan data"
+          git add -A
+          git diff --cached --quiet || git commit -m "Update Mini App scan snapshot"
           git push
