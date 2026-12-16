@@ -960,6 +960,10 @@ def main():
         fund=r.get("funding_bybit") or 0
         parts["squeeze_fuel"]=round(clamp(-fund/0.001,0,1)*25,1) if fund<0 else 0
         if fund<=-0.0005: reasons.append(f"фандинг {fund*100:.2f}%/8ч — шорты перегружены")
+        # фандинг-тренд (урок ARK): скорость ухудшения за скан, не только уровень
+        fd=r.get("funding_delta")
+        parts["funding_trend"]=round(clamp(-fd/0.0005,0,1)*5,1) if (fd is not None and fd<0 and fund<0) else 0
+        if fd is not None and fd<=-0.0001 and fund<0: reasons.append(f"фандинг ухудшается: {fd*100:+.3f} п.п. за скан")
         parts["vol_wake"]=round(clamp(((r.get("vol_ratio_14d") or 0)-1)/2,0,1)*20,1)
         if 1.8<=(r.get("vol_ratio_14d") or 0)<=6: reasons.append(f"объём x{r['vol_ratio_14d']:.1f} при плоской цене")
         parts["hidden_buyer"]=round(clamp((r.get("hidden_buyer") or 0)/80,0,1)*20,1)
@@ -1085,17 +1089,33 @@ def main():
                             r["reasons"].append(f"4ч: объём x{conf['vol_accel_4h']:.1f} за 2 дня при цене {conf['ret_2d']:+.1f}% и taker-buy {conf['taker_buy_4h_2d']*100:.0f}% — пробуждение до движения")
                         elif conf["ret_2d"] > 18:
                             r["warnings"].append(f"4ч: уже +{conf['ret_2d']:.0f}% за 2 дня — движение началось, ранним входом это уже не назвать")
-    # v8: глубина стакана и проскальзывание для топ-80 кандидатов (Binance spot)
+    # Глубина стакана и проскальзывание по ВСЕМ монетам скана, каждая на своей спот-площадке
     def depth_of(r):
-        if r.get("venue") != "binance":
-            return r["base"], None
         sb = r.get("spot_base") or r["base"]
+        venue = r.get("venue") or "binance"
         try:
-            d = fetch_json(f"https://data-api.binance.vision/api/v3/depth?symbol={sb}USDT&limit=1000", timeout=10, retries=1)
+            if venue == "binance":
+                d = fetch_json(f"https://data-api.binance.vision/api/v3/depth?symbol={sb}USDT&limit=1000", timeout=10, retries=1)
+                raw_bids, raw_asks = d.get("bids", []), d.get("asks", [])
+            elif venue == "mexc":
+                d = fetch_json(f"https://api.mexc.com/api/v3/depth?symbol={sb}USDT&limit=1000", timeout=10, retries=1)
+                raw_bids, raw_asks = d.get("bids", []), d.get("asks", [])
+            elif venue == "gate":
+                d = fetch_json(f"https://api.gateio.ws/api/v4/spot/order_book?currency_pair={sb}_USDT&limit=1000", timeout=10, retries=1)
+                raw_bids, raw_asks = d.get("bids", []), d.get("asks", [])
+            elif venue == "bitget":
+                d = fetch_json(f"https://api.bitget.com/api/v2/spot/market/orderbook?symbol={sb}USDT&limit=150", timeout=10, retries=1).get("data", {})
+                raw_bids, raw_asks = d.get("bids", []), d.get("asks", [])
+            elif venue == "okx":
+                data = fetch_json(f"https://www.okx.com/api/v5/market/books?instId={sb}-USDT&sz=400", timeout=10, retries=1).get("data", [])
+                d = data[0] if data else {}
+                raw_bids, raw_asks = d.get("bids", []), d.get("asks", [])
+            else:
+                return r["base"], None
         except Exception:
             return r["base"], None
-        bids = [(float(a), float(b)) for a, b in d.get("bids", [])]
-        asks = [(float(a), float(b)) for a, b in d.get("asks", [])]
+        bids = [(float(x[0]), float(x[1])) for x in raw_bids if len(x) >= 2]
+        asks = [(float(x[0]), float(x[1])) for x in raw_asks if len(x) >= 2]
         if not bids or not asks:
             return r["base"], None
         mid = (bids[0][0] + asks[0][0]) / 2
@@ -1112,6 +1132,7 @@ def main():
                 return None
             return round(abs((spent/got)/mid - 1) * 100, 3)
         return r["base"], {
+            "venue": venue,
             "spread_bps": round((asks[0][0]-bids[0][0])/mid*10000, 1),
             "depth_bid_1pct": round(depth_usd(bids, 0.01)),
             "depth_ask_1pct": round(depth_usd(asks, 0.01)),
@@ -1122,7 +1143,7 @@ def main():
             "slip_sell_25k_pct": slippage(bids, 25000),
         }
     with ThreadPoolExecutor(max_workers=12) as ex:
-        for base_sym, dep in ex.map(depth_of, early_rows[:80]):
+        for base_sym, dep in ex.map(depth_of, rows):
             if dep:
                 for r in rows:
                     if r["base"] == base_sym:
@@ -1137,7 +1158,7 @@ def main():
             pass
         return r["base"], None
     with ThreadPoolExecutor(max_workers=12) as ex:
-        for base_sym, ls in ex.map(ls_of, early_rows[:80]):
+        for base_sym, ls in ex.map(ls_of, rows):
             if ls:
                 for r in rows:
                     if r["base"] == base_sym:
@@ -1168,7 +1189,7 @@ def main():
         except Exception:
             return r["base"], None
     with ThreadPoolExecutor(max_workers=12) as ex:
-        for base_sym, gs in ex.map(gate_stats, early_rows[:80]):
+        for base_sym, gs in ex.map(gate_stats, rows):
             if gs:
                 for r in rows:
                     if r["base"] == base_sym:
@@ -1200,7 +1221,7 @@ def main():
                            "window_min": window_min,
                            "net_per_hour_usd": round((big_buy - big_sell) / window_min * 60) if window_min else None}
     with ThreadPoolExecutor(max_workers=12) as ex:
-        for base_sym, wf in ex.map(whale_flow, early_rows[:80]):
+        for base_sym, wf in ex.map(whale_flow, rows):
             if wf:
                 for r in rows:
                     if r["base"] == base_sym:
