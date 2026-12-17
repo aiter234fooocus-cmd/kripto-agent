@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-17T07:34:56.984318+00:00",
+ "ts": "2026-12-17T14:40:23.207079+00:00",
  "wallets": {
   "Binance": {
    "stable_inflow_usd": 0,
@@ -27,15 +27,21 @@
    "big_transfers": []
   },
   "OKX": {
-   "stable_inflow_usd": 0,
-   "stable_outflow_usd": 11776,
-   "net_usd": -11776,
+   "stable_inflow_usd": 40381,
+   "stable_outflow_usd": 0,
+   "net_usd": 40381,
    "big_transfers": [
     {
      "token": "USDC",
-     "usd": 11776,
-     "dir": "out",
-     "ts": "2026-12-17T07:30:23.000000Z"
+     "usd": 12044,
+     "dir": "in",
+     "ts": "2026-12-17T14:37:23.000000Z"
+    },
+    {
+     "token": "USDC",
+     "usd": 28337,
+     "dir": "in",
+     "ts": "2026-12-17T14:36:35.000000Z"
     }
    ]
   },
