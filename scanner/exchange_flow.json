@@ -1,20 +1,17 @@
 {
- "ts": "2026-12-19T20:34:29.495000+00:00",
+ "ts": "2026-12-19T23:36:15.893851+00:00",
  "wallets": {
   "Binance": {
    "error": "HTTP Error 500: Internal Server Error"
   },
   "Binance 2": {
-   "error": "HTTP Error 500: Internal Server Error"
+   "error": "The read operation timed out"
   },
   "Binance 3": {
    "error": "HTTP Error 500: Internal Server Error"
   },
   "OKX": {
-   "stable_inflow_usd": 0,
-   "stable_outflow_usd": 0,
-   "net_usd": 0,
-   "big_transfers": []
+   "error": "HTTP Error 500: Internal Server Error"
   },
   "Bybit": {
    "stable_inflow_usd": 0,
