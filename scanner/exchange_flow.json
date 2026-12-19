@@ -1,82 +1,17 @@
 {
- "ts": "2026-12-18T22:49:15.518823+00:00",
+ "ts": "2026-12-19T01:46:11.226824+00:00",
  "wallets": {
   "Binance": {
-   "stable_inflow_usd": 0,
-   "stable_outflow_usd": 0,
-   "net_usd": 0,
-   "big_transfers": []
+   "error": "HTTP Error 500: Internal Server Error"
   },
   "Binance 2": {
-   "stable_inflow_usd": 0,
-   "stable_outflow_usd": 10000000,
-   "net_usd": -10000000,
-   "big_transfers": [
-    {
-     "token": "FDUSD",
-     "usd": 10000000,
-     "dir": "out",
-     "ts": "2026-12-10T18:57:35.000000Z"
-    }
-   ]
+   "error": "HTTP Error 500: Internal Server Error"
   },
   "Binance 3": {
    "error": "HTTP Error 500: Internal Server Error"
   },
   "OKX": {
-   "stable_inflow_usd": 116070,
-   "stable_outflow_usd": 61255,
-   "net_usd": 54814,
-   "big_transfers": [
-    {
-     "token": "USDC",
-     "usd": 21122,
-     "dir": "out",
-     "ts": "2026-12-18T22:47:23.000000Z"
-    },
-    {
-     "token": "USDC",
-     "usd": 10690,
-     "dir": "out",
-     "ts": "2026-12-18T22:47:11.000000Z"
-    },
-    {
-     "token": "USDC",
-     "usd": 44727,
-     "dir": "in",
-     "ts": "2026-12-18T22:46:35.000000Z"
-    },
-    {
-     "token": "USDC",
-     "usd": 18107,
-     "dir": "out",
-     "ts": "2026-12-18T22:45:47.000000Z"
-    },
-    {
-     "token": "USDC",
-     "usd": 11336,
-     "dir": "out",
-     "ts": "2026-12-18T22:45:47.000000Z"
-    },
-    {
-     "token": "USDC",
-     "usd": 31036,
-     "dir": "in",
-     "ts": "2026-12-18T22:45:23.000000Z"
-    },
-    {
-     "token": "USDC",
-     "usd": 23484,
-     "dir": "in",
-     "ts": "2026-12-18T22:45:11.000000Z"
-    },
-    {
-     "token": "USDC",
-     "usd": 16823,
-     "dir": "in",
-     "ts": "2026-12-18T22:43:59.000000Z"
-    }
-   ]
+   "error": "HTTP Error 500: Internal Server Error"
   },
   "Bybit": {
    "stable_inflow_usd": 0,
