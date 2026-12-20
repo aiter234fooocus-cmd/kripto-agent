@@ -1,17 +1,49 @@
 {
- "ts": "2026-12-19T23:36:15.893851+00:00",
+ "ts": "2026-12-20T02:26:56.334886+00:00",
  "wallets": {
   "Binance": {
-   "error": "HTTP Error 500: Internal Server Error"
+   "stable_inflow_usd": 0,
+   "stable_outflow_usd": 0,
+   "net_usd": 0,
+   "big_transfers": []
   },
   "Binance 2": {
-   "error": "The read operation timed out"
+   "stable_inflow_usd": 0,
+   "stable_outflow_usd": 10000000,
+   "net_usd": -10000000,
+   "big_transfers": [
+    {
+     "token": "FDUSD",
+     "usd": 10000000,
+     "dir": "out",
+     "ts": "2026-12-10T18:57:35.000000Z"
+    }
+   ]
   },
   "Binance 3": {
-   "error": "HTTP Error 500: Internal Server Error"
+   "stable_inflow_usd": 0,
+   "stable_outflow_usd": 0,
+   "net_usd": 0,
+   "big_transfers": []
   },
   "OKX": {
-   "error": "HTTP Error 500: Internal Server Error"
+   "stable_inflow_usd": 43468,
+   "stable_outflow_usd": 16081,
+   "net_usd": 27386,
+   "big_transfers": [
+    {
+     "token": "USDC",
+     "usd": 16081,
+     "dir": "out",
+     "ts": "2026-12-20T02:19:23.000000Z"
+    },
+    {
+     "token": "USDC",
+     "usd": 43468,
+     "dir": "in",
+     "ts": "2026-12-20T02:19:23.000000Z"
+    }
+   ]
   },
   "Bybit": {
    "stable_inflow_usd": 0,
