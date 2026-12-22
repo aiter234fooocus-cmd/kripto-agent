@@ -1,10 +1,10 @@
 {
- "ts": "2026-12-21T23:35:01.574730+00:00",
+ "ts": "2026-12-22T04:14:07.919096+00:00",
  "steps": [
   {
    "step": "scanner",
    "ok": true,
-   "seconds": 184.4,
+   "seconds": 187.2,
    "tail": "}"
   },
   {
@@ -46,14 +46,14 @@
   {
    "step": "exchange_flow",
    "ok": true,
-   "seconds": 0.5,
+   "seconds": 0.3,
    "tail": "}"
   },
   {
    "step": "publish_local",
    "ok": true,
    "seconds": 0.1,
-   "tail": "index.html updated: 486 coins, scan 2026-12-21T23:38:05.883165+00:00, 1551572 bytes"
+   "tail": "index.html updated: 487 coins, scan 2026-12-22T04:17:15.070656+00:00, 1564957 bytes"
   }
  ]
 }
