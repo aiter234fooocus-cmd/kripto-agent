@@ -1,28 +1,28 @@
 {
- "ts": "2026-12-24T09:22:16.875682+00:00",
+ "ts": "2026-12-24T16:41:52.572933+00:00",
  "steps": [
   {
    "step": "scanner",
    "ok": true,
-   "seconds": 179.6,
+   "seconds": 232.9,
    "tail": "}"
   },
   {
    "step": "unlock_calendar",
    "ok": true,
-   "seconds": 0.0,
+   "seconds": 0.1,
    "tail": "}"
   },
   {
    "step": "ticket_outcomes",
    "ok": true,
-   "seconds": 0.0,
+   "seconds": 0.1,
    "tail": "}"
   },
   {
    "step": "pump_journal",
    "ok": true,
-   "seconds": 0.0,
+   "seconds": 0.1,
    "tail": "{}"
   },
   {
@@ -53,7 +53,7 @@
    "step": "publish_local",
    "ok": true,
    "seconds": 0.1,
-   "tail": "index.html updated: 484 coins, scan 2026-12-24T09:25:16.436606+00:00, 1562785 bytes"
+   "tail": "index.html updated: 484 coins, scan 2026-12-24T16:45:45.364481+00:00, 1568756 bytes"
   }
  ]
 }
