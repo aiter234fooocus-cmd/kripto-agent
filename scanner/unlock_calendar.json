@@ -1,110 +1,96 @@
 {
- "ts": "2026-12-27T15:22:07.526455+00:00",
- "supply_snapshots": 51,
- "coins_tracked": 475,
+ "ts": "2026-12-27T19:58:40.862255+00:00",
+ "supply_snapshots": 52,
+ "coins_tracked": 432,
  "calendar": {
   "HYPE": {
    "locked_share_pct": 75.2,
-   "fdv_ratio": 4.0334834352551185,
-   "emission_pct_month": -3.66,
+   "fdv_ratio": 4.033519565090782,
+   "emission_pct_month": -3.63,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "B2": {
    "locked_share_pct": 80.2,
-   "fdv_ratio": 5.054653583743664,
-   "emission_pct_month": 1.35,
+   "fdv_ratio": 5.0546533814016295,
+   "emission_pct_month": 1.24,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "VVV": {
    "locked_share_pct": 38.8,
-   "fdv_ratio": 1.633347369994763,
-   "emission_pct_month": 0.6,
+   "fdv_ratio": 1.633236946639141,
+   "emission_pct_month": 0.66,
    "pressure": "среднее",
    "events": []
   },
   "XVS": {
    "locked_share_pct": 43.1,
-   "fdv_ratio": 1.7573095307784463,
-   "emission_pct_month": 0.02,
+   "fdv_ratio": 1.7573095222120652,
+   "emission_pct_month": 1.15,
    "pressure": "среднее",
+   "events": []
+  },
+  "INIT": {
+   "locked_share_pct": 77.8,
+   "fdv_ratio": 4.51098956971632,
+   "emission_pct_month": 73.72,
+   "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "BASED": {
    "locked_share_pct": 76.5,
-   "fdv_ratio": 4.25531915048561,
-   "emission_pct_month": 0.69,
+   "fdv_ratio": 4.255319215920103,
+   "emission_pct_month": 1.08,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "BREV": {
    "locked_share_pct": 75.0,
-   "fdv_ratio": 3.9999998792519245,
-   "emission_pct_month": -0.36,
+   "fdv_ratio": 4.0,
+   "emission_pct_month": -0.29,
+   "pressure": "высокое: в обращении меньшинство предложения",
+   "events": []
+  },
+  "EDGE": {
+   "locked_share_pct": 65.0,
+   "fdv_ratio": 2.8571428695430847,
+   "emission_pct_month": 1.53,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "CT": {
    "locked_share_pct": 81.0,
-   "fdv_ratio": 5.263157801577902,
-   "emission_pct_month": 1.37,
+   "fdv_ratio": 5.2631578382578335,
+   "emission_pct_month": -0.3,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
-  "INIT": {
-   "locked_share_pct": 77.8,
-   "fdv_ratio": 4.510989618897632,
-   "emission_pct_month": 53.83,
+  "FOLKS": {
+   "locked_share_pct": 62.8,
+   "fdv_ratio": 2.685405875281484,
+   "emission_pct_month": 2.88,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "LA": {
    "locked_share_pct": 62.6,
-   "fdv_ratio": 2.6731800250143074,
-   "emission_pct_month": -0.18,
+   "fdv_ratio": 2.6731799765324804,
+   "emission_pct_month": -0.03,
    "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "XPIN": {
-   "locked_share_pct": 52.0,
-   "fdv_ratio": 2.0814920270195243,
-   "emission_pct_month": 1.72,
-   "pressure": "среднее",
    "events": []
   },
   "IDOL": {
    "locked_share_pct": 52.3,
-   "fdv_ratio": 2.094249242891668,
-   "emission_pct_month": 0.64,
+   "fdv_ratio": 2.094249237608763,
+   "emission_pct_month": 0.74,
    "pressure": "среднее",
-   "events": []
-  },
-  "GMT": {
-   "locked_share_pct": 38.7,
-   "fdv_ratio": 1.6307289437693353,
-   "emission_pct_month": 1.17,
-   "pressure": "среднее",
-   "events": []
-  },
-  "FOLKS": {
-   "locked_share_pct": 62.8,
-   "fdv_ratio": 2.6854059002430644,
-   "emission_pct_month": 2.31,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "OPEN": {
-   "locked_share_pct": 64.3,
-   "fdv_ratio": 2.8040943677446832,
-   "emission_pct_month": -0.75,
-   "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "ARB": {
    "locked_share_pct": 27.9,
-   "fdv_ratio": 1.387892486440777,
-   "emission_pct_month": 8.24,
+   "fdv_ratio": 1.3878924858833965,
+   "emission_pct_month": 7.55,
    "pressure": "умеренное",
    "events": [
     {
@@ -114,79 +100,93 @@
      "note": "ежемесячный разлок команды и инвесторов",
      "source": "tokenomist/defillama via search 2026-12-14",
      "days_left": -11,
-     "usd": 9578873,
-     "volume_days": 2.8,
+     "usd": 9653116,
+     "volume_days": 2.7,
      "tier": "passed"
     }
    ]
   },
-  "ME": {
-   "locked_share_pct": 36.3,
-   "fdv_ratio": 1.5701695211856919,
-   "emission_pct_month": -0.33,
+  "XPIN": {
+   "locked_share_pct": 52.0,
+   "fdv_ratio": 2.0814920339427583,
+   "emission_pct_month": 1.58,
    "pressure": "среднее",
    "events": []
   },
-  "EDGE": {
-   "locked_share_pct": 65.0,
-   "fdv_ratio": 2.8571428588852372,
-   "emission_pct_month": 1.62,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "RED": {
-   "locked_share_pct": 38.0,
-   "fdv_ratio": 1.6124252987430934,
-   "emission_pct_month": 3.44,
+  "GMT": {
+   "locked_share_pct": 38.7,
+   "fdv_ratio": 1.6307288973885126,
+   "emission_pct_month": -1.12,
    "pressure": "среднее",
    "events": []
   },
-  "DOLO": {
-   "locked_share_pct": 47.6,
-   "fdv_ratio": 1.9073587681998478,
-   "emission_pct_month": 1.36,
-   "pressure": "среднее",
-   "events": []
-  },
-  "GRVT": {
-   "locked_share_pct": 88.6,
-   "fdv_ratio": 8.74796284770398,
-   "emission_pct_month": -3.77,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "VANA": {
-   "locked_share_pct": 74.3,
-   "fdv_ratio": 3.8961039632638146,
-   "emission_pct_month": -0.89,
+  "OPEN": {
+   "locked_share_pct": 64.3,
+   "fdv_ratio": 2.8040944048072816,
+   "emission_pct_month": -0.44,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "BLUAI": {
    "locked_share_pct": 87.7,
-   "fdv_ratio": 8.143322712959861,
-   "emission_pct_month": -0.03,
+   "fdv_ratio": 8.143322890579775,
+   "emission_pct_month": 0.67,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
-  "COW": {
-   "locked_share_pct": 42.6,
-   "fdv_ratio": 1.7406798949651745,
-   "emission_pct_month": 0.99,
+  "ME": {
+   "locked_share_pct": 36.3,
+   "fdv_ratio": 1.5701695907858704,
+   "emission_pct_month": -0.54,
+   "pressure": "среднее",
+   "events": []
+  },
+  "RED": {
+   "locked_share_pct": 38.0,
+   "fdv_ratio": 1.6124253054520643,
+   "emission_pct_month": 3.75,
+   "pressure": "среднее",
+   "events": []
+  },
+  "DOLO": {
+   "locked_share_pct": 47.6,
+   "fdv_ratio": 1.9073589365640649,
+   "emission_pct_month": 0.23,
+   "pressure": "среднее",
+   "events": []
+  },
+  "GRVT": {
+   "locked_share_pct": 88.6,
+   "fdv_ratio": 8.747963122429027,
+   "emission_pct_month": -3.46,
+   "pressure": "высокое: в обращении меньшинство предложения",
+   "events": []
+  },
+  "VANA": {
+   "locked_share_pct": 74.3,
+   "fdv_ratio": 3.8961039927904553,
+   "emission_pct_month": -0.36,
+   "pressure": "высокое: в обращении меньшинство предложения",
+   "events": []
+  },
+  "HYPER": {
+   "locked_share_pct": 58.3,
+   "fdv_ratio": 2.3991593379571703,
+   "emission_pct_month": 0.76,
    "pressure": "среднее",
    "events": []
   },
   "LIGHT": {
    "locked_share_pct": 89.7,
-   "fdv_ratio": 9.7545174736523,
-   "emission_pct_month": -1.03,
+   "fdv_ratio": 9.754517724436724,
+   "emission_pct_month": -0.6,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "ID": {
    "locked_share_pct": 19.1,
-   "fdv_ratio": 1.2362102799463328,
-   "emission_pct_month": 15.29,
+   "fdv_ratio": 1.2362102960559342,
+   "emission_pct_month": 12.59,
    "pressure": "умеренное",
    "events": [
     {
@@ -196,226 +196,135 @@
      "note": "разлок 69.87M ID, ~4.4% обращения",
      "source": "coinglass vesting",
      "days_left": -5,
-     "usd": 1424490,
-     "volume_days": 0.3,
+     "usd": 1421023,
+     "volume_days": 0.4,
      "tier": "passed"
     }
    ]
   },
-  "HYPER": {
-   "locked_share_pct": 58.3,
-   "fdv_ratio": 2.3991594348980225,
-   "emission_pct_month": 1.77,
+  "COW": {
+   "locked_share_pct": 42.6,
+   "fdv_ratio": 1.7406798721148051,
+   "emission_pct_month": -0.44,
+   "pressure": "среднее",
+   "events": []
+  },
+  "RIVER": {
+   "locked_share_pct": 58.7,
+   "fdv_ratio": 2.4224479886733654,
+   "emission_pct_month": -0.24,
    "pressure": "среднее",
    "events": []
   },
   "POWR": {
    "locked_share_pct": 42.6,
-   "fdv_ratio": 1.7431032921577199,
-   "emission_pct_month": 0.38,
+   "fdv_ratio": 1.7431032525442063,
+   "emission_pct_month": 0.3,
    "pressure": "среднее",
    "events": []
   },
   "WLD": {
    "locked_share_pct": 61.4,
-   "fdv_ratio": 2.592861210995652,
-   "emission_pct_month": 1.12,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "BIRB": {
-   "locked_share_pct": 71.5,
-   "fdv_ratio": 3.5087719024498365,
-   "emission_pct_month": 0.17,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "GWEI": {
-   "locked_share_pct": 79.4,
-   "fdv_ratio": 4.853959511474584,
-   "emission_pct_month": -1.18,
+   "fdv_ratio": 2.592859604680312,
+   "emission_pct_month": 0.99,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "OPG": {
    "locked_share_pct": 74.3,
-   "fdv_ratio": 3.885381245938958,
+   "fdv_ratio": 3.8853812704187516,
    "emission_pct_month": 9.33,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "ZBT": {
    "locked_share_pct": 66.9,
-   "fdv_ratio": 3.0189895110910894,
-   "emission_pct_month": 0.9,
+   "fdv_ratio": 3.0189895667716224,
+   "emission_pct_month": 0.4,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "ANIME": {
    "locked_share_pct": 44.6,
-   "fdv_ratio": 1.8055088025324535,
-   "emission_pct_month": -0.43,
+   "fdv_ratio": 1.805508861200821,
+   "emission_pct_month": -0.62,
    "pressure": "среднее",
    "events": []
   },
   "FLOCK": {
    "locked_share_pct": 44.7,
-   "fdv_ratio": 1.8092877306464392,
-   "emission_pct_month": 10.06,
+   "fdv_ratio": 1.8092877225848119,
+   "emission_pct_month": 10.04,
    "pressure": "среднее",
-   "events": []
-  },
-  "PIEVERSE": {
-   "locked_share_pct": 72.4,
-   "fdv_ratio": 3.6185705339026457,
-   "emission_pct_month": 1.93,
-   "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "1000000BABYDOGE": {
    "locked_share_pct": 56.0,
-   "fdv_ratio": 2.2749142612251423,
-   "emission_pct_month": -0.01,
-   "pressure": "среднее",
-   "events": []
-  },
-  "CFG": {
-   "locked_share_pct": 44.1,
-   "fdv_ratio": 1.7876671643677462,
-   "emission_pct_month": -0.6,
+   "fdv_ratio": 2.274914229060761,
+   "emission_pct_month": 0.61,
    "pressure": "среднее",
    "events": []
   },
   "AERO": {
-   "locked_share_pct": 62.8,
-   "fdv_ratio": 2.6852725370305692,
-   "emission_pct_month": 0.46,
+   "locked_share_pct": 62.7,
+   "fdv_ratio": 2.683895470812036,
+   "emission_pct_month": 0.69,
    "pressure": "высокое: в обращении меньшинство предложения",
+   "events": []
+  },
+  "CFG": {
+   "locked_share_pct": 44.1,
+   "fdv_ratio": 1.7876671498906578,
+   "emission_pct_month": 0.98,
+   "pressure": "среднее",
+   "events": []
+  },
+  "PUMPFUN": {
+   "locked_share_pct": 57.4,
+   "fdv_ratio": 2.3479861004827742,
+   "emission_pct_month": -2.19,
+   "pressure": "среднее",
    "events": []
   },
   "SPK": {
    "locked_share_pct": 63.7,
-   "fdv_ratio": 2.75574031925589,
-   "emission_pct_month": 2.97,
+   "fdv_ratio": 2.755740331967728,
+   "emission_pct_month": 3.07,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "KERNEL": {
    "locked_share_pct": 70.7,
-   "fdv_ratio": 3.4169573815933583,
-   "emission_pct_month": -0.82,
+   "fdv_ratio": 3.416957536899896,
+   "emission_pct_month": -0.37,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "CELO": {
    "locked_share_pct": 38.8,
-   "fdv_ratio": 1.6352475789389673,
-   "emission_pct_month": 1.33,
+   "fdv_ratio": 1.6352475731772298,
+   "emission_pct_month": 0.62,
    "pressure": "среднее",
    "events": []
   },
   "F": {
    "locked_share_pct": 45.3,
-   "fdv_ratio": 1.828378661208069,
+   "fdv_ratio": 1.8283788274864436,
    "emission_pct_month": 1.89,
    "pressure": "среднее",
    "events": []
   },
   "SLX": {
    "locked_share_pct": 44.9,
-   "fdv_ratio": 1.8155919826861582,
-   "emission_pct_month": -0.29,
-   "pressure": "среднее",
-   "events": []
-  },
-  "TREE": {
-   "locked_share_pct": 84.4,
-   "fdv_ratio": 6.405228499457207,
-   "emission_pct_month": null,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "XDP": {
-   "locked_share_pct": 90.0,
-   "fdv_ratio": 9.9999999066933,
-   "emission_pct_month": -0.26,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "PUMPFUN": {
-   "locked_share_pct": 57.4,
-   "fdv_ratio": 2.3478805610491293,
-   "emission_pct_month": -1.63,
-   "pressure": "среднее",
-   "events": []
-  },
-  "XRP": {
-   "locked_share_pct": 36.2,
-   "fdv_ratio": 1.5684837870310975,
-   "emission_pct_month": 0.02,
-   "pressure": "среднее",
-   "events": []
-  },
-  "FOGO": {
-   "locked_share_pct": 42.8,
-   "fdv_ratio": 1.747279202739486,
-   "emission_pct_month": null,
-   "pressure": "среднее",
-   "events": []
-  },
-  "RIVER": {
-   "locked_share_pct": 58.7,
-   "fdv_ratio": 2.4224479939427757,
-   "emission_pct_month": -0.29,
-   "pressure": "среднее",
-   "events": []
-  },
-  "TURTLE": {
-   "locked_share_pct": 84.5,
-   "fdv_ratio": 6.464124659197198,
-   "emission_pct_month": null,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "ALLO": {
-   "locked_share_pct": 66.6,
-   "fdv_ratio": 2.998427640164879,
-   "emission_pct_month": 0.3,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "BP": {
-   "locked_share_pct": 75.0,
-   "fdv_ratio": 4.000019476267762,
-   "emission_pct_month": 1.73,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "RAYDIUM": {
-   "locked_share_pct": 51.3,
-   "fdv_ratio": 2.054834162099528,
-   "emission_pct_month": -0.01,
-   "pressure": "среднее",
-   "events": []
-  },
-  "B3": {
-   "locked_share_pct": 53.6,
-   "fdv_ratio": 2.15370643018182,
+   "fdv_ratio": 1.815591981055124,
    "emission_pct_month": 0.26,
    "pressure": "среднее",
    "events": []
   },
-  "ARX": {
-   "locked_share_pct": 79.1,
-   "fdv_ratio": 4.788553251801225,
-   "emission_pct_month": -0.05,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
   "STRK": {
    "locked_share_pct": 20.9,
-   "fdv_ratio": 1.263716603801612,
-   "emission_pct_month": 0.12,
+   "fdv_ratio": 1.2637166037619634,
+   "emission_pct_month": -0.14,
    "pressure": "умеренное",
    "events": [
     {
@@ -425,168 +334,191 @@
      "note": "ежемесячный разлок ранним участникам и инвесторам",
      "source": "tokenomist via tokentrace 2026-12-14",
      "days_left": -12,
-     "usd": 7713144,
+     "usd": 7795780,
      "volume_days": 0.4,
      "tier": "passed"
     }
    ]
   },
-  "SAPIEN": {
-   "locked_share_pct": 70.7,
-   "fdv_ratio": 3.4116097560825254,
-   "emission_pct_month": 25.57,
+  "PIEVERSE": {
+   "locked_share_pct": 72.4,
+   "fdv_ratio": 3.6185705321390067,
+   "emission_pct_month": 1.89,
+   "pressure": "высокое: в обращении меньшинство предложения",
+   "events": []
+  },
+  "XRP": {
+   "locked_share_pct": 36.2,
+   "fdv_ratio": 1.5684837870016275,
+   "emission_pct_month": -0.25,
+   "pressure": "среднее",
+   "events": []
+  },
+  "XDP": {
+   "locked_share_pct": 90.0,
+   "fdv_ratio": 10.000000357045021,
+   "emission_pct_month": 1.9,
+   "pressure": "высокое: в обращении меньшинство предложения",
+   "events": []
+  },
+  "ALLO": {
+   "locked_share_pct": 66.6,
+   "fdv_ratio": 2.99840803091679,
+   "emission_pct_month": 0.37,
+   "pressure": "высокое: в обращении меньшинство предложения",
+   "events": []
+  },
+  "BP": {
+   "locked_share_pct": 75.0,
+   "fdv_ratio": 4.0000194629273125,
+   "emission_pct_month": 3.7,
+   "pressure": "высокое: в обращении меньшинство предложения",
+   "events": []
+  },
+  "B3": {
+   "locked_share_pct": 53.6,
+   "fdv_ratio": 2.1537065024708886,
+   "emission_pct_month": 2.16,
+   "pressure": "среднее",
+   "events": []
+  },
+  "RAYDIUM": {
+   "locked_share_pct": 51.3,
+   "fdv_ratio": 2.0548341595884074,
+   "emission_pct_month": -0.05,
+   "pressure": "среднее",
+   "events": []
+  },
+  "ARX": {
+   "locked_share_pct": 79.1,
+   "fdv_ratio": 4.788553202028899,
+   "emission_pct_month": 2.17,
+   "pressure": "высокое: в обращении меньшинство предложения",
+   "events": []
+  },
+  "BIRB": {
+   "locked_share_pct": 71.5,
+   "fdv_ratio": 3.5087719026711364,
+   "emission_pct_month": 0.28,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "KMNO": {
    "locked_share_pct": 36.8,
-   "fdv_ratio": 1.5833350070283703,
-   "emission_pct_month": 4.02,
+   "fdv_ratio": 1.5833350167140903,
+   "emission_pct_month": 4.17,
    "pressure": "среднее",
    "events": []
   },
-  "AIGENSYN": {
-   "locked_share_pct": 87.0,
-   "fdv_ratio": 7.6647420305899185,
-   "emission_pct_month": 1.21,
+  "SAPIEN": {
+   "locked_share_pct": 70.7,
+   "fdv_ratio": 3.411609777274736,
+   "emission_pct_month": 24.81,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "BIO": {
    "locked_share_pct": 35.4,
-   "fdv_ratio": 1.5477645588396616,
-   "emission_pct_month": 0.77,
+   "fdv_ratio": 1.5477645540238327,
+   "emission_pct_month": -0.32,
    "pressure": "среднее",
+   "events": []
+  },
+  "AIGENSYN": {
+   "locked_share_pct": 87.0,
+   "fdv_ratio": 7.664742457109609,
+   "emission_pct_month": 0.27,
+   "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "KGEN": {
    "locked_share_pct": 72.8,
-   "fdv_ratio": 3.681415974832483,
-   "emission_pct_month": -0.92,
+   "fdv_ratio": 3.6814160139203915,
+   "emission_pct_month": 0.07,
    "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "THE": {
-   "locked_share_pct": 46.3,
-   "fdv_ratio": 1.8628542000108275,
-   "emission_pct_month": null,
-   "pressure": "среднее",
    "events": []
   },
   "TRUST": {
    "locked_share_pct": 82.0,
-   "fdv_ratio": 5.566446162186405,
-   "emission_pct_month": -1.18,
+   "fdv_ratio": 5.5664464472502395,
+   "emission_pct_month": -0.29,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "MEGA": {
    "locked_share_pct": 88.7,
-   "fdv_ratio": 8.851180513623284,
-   "emission_pct_month": -0.14,
+   "fdv_ratio": 8.851180692516836,
+   "emission_pct_month": 0.18,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "BARD": {
    "locked_share_pct": 55.8,
-   "fdv_ratio": 2.261484079714748,
-   "emission_pct_month": 6.15,
+   "fdv_ratio": 2.2614841211390564,
+   "emission_pct_month": 6.5,
    "pressure": "среднее",
    "events": []
   },
   "WET": {
    "locked_share_pct": 77.0,
-   "fdv_ratio": 4.347826327936781,
-   "emission_pct_month": 0.15,
+   "fdv_ratio": 4.347826310994217,
+   "emission_pct_month": -0.03,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "LUNA2": {
    "locked_share_pct": 40.2,
-   "fdv_ratio": 1.6714549925965958,
-   "emission_pct_month": 0.65,
+   "fdv_ratio": 1.671455008685228,
+   "emission_pct_month": 0.09,
    "pressure": "среднее",
    "events": []
   },
   "ZORA": {
    "locked_share_pct": 55.3,
-   "fdv_ratio": 2.2371363817471264,
-   "emission_pct_month": -0.02,
+   "fdv_ratio": 2.2371364913800296,
+   "emission_pct_month": 0.05,
    "pressure": "среднее",
    "events": []
   },
   "MANTA": {
    "locked_share_pct": 51.8,
-   "fdv_ratio": 2.074616110905112,
-   "emission_pct_month": 12.78,
+   "fdv_ratio": 2.0746161057943993,
+   "emission_pct_month": 0.17,
    "pressure": "среднее",
    "events": []
   },
   "AZTEC": {
    "locked_share_pct": 58.0,
-   "fdv_ratio": 2.3824018153427824,
-   "emission_pct_month": 18.04,
+   "fdv_ratio": 2.3814641831491463,
+   "emission_pct_month": 17.58,
    "pressure": "среднее",
    "events": []
   },
   "ZEST": {
    "locked_share_pct": 85.4,
-   "fdv_ratio": 6.8493152693513455,
-   "emission_pct_month": -0.61,
+   "fdv_ratio": 6.849314880675223,
+   "emission_pct_month": -0.79,
+   "pressure": "высокое: в обращении меньшинство предложения",
+   "events": []
+  },
+  "GWEI": {
+   "locked_share_pct": 79.4,
+   "fdv_ratio": 4.85395951481585,
+   "emission_pct_month": -0.11,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "SOMI": {
    "locked_share_pct": 84.0,
-   "fdv_ratio": 6.242197367733318,
-   "emission_pct_month": -0.14,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "TRIA": {
-   "locked_share_pct": 78.4,
-   "fdv_ratio": 4.634629092251503,
-   "emission_pct_month": null,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "ENS": {
-   "locked_share_pct": 57.7,
-   "fdv_ratio": 2.365275615617563,
-   "emission_pct_month": 0.18,
-   "pressure": "среднее",
-   "events": []
-  },
-  "ERA": {
-   "locked_share_pct": 82.5,
-   "fdv_ratio": 5.722460377399697,
-   "emission_pct_month": -0.97,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": [
-    {
-     "base": "ERA",
-     "date": "2026-12-17",
-     "tokens": 23470000,
-     "note": "разлок 6.21% обращения",
-     "source": "tokenomist via tokentrace 2026-12-14",
-     "days_left": -10,
-     "usd": 1129635,
-     "volume_days": 1.1,
-     "tier": "passed"
-    }
-   ]
-  },
-  "IRYS": {
-   "locked_share_pct": 80.0,
-   "fdv_ratio": 4.999999962931431,
-   "emission_pct_month": -0.62,
+   "fdv_ratio": 6.242197185537651,
+   "emission_pct_month": -0.24,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "BR": {
    "locked_share_pct": 70.3,
-   "fdv_ratio": 3.3707865265268757,
-   "emission_pct_month": -1.89,
+   "fdv_ratio": 3.370786541477832,
+   "emission_pct_month": -0.96,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": [
     {
@@ -596,93 +528,98 @@
      "note": "разлок Bedrock",
      "source": "tokenomist via tokentrace 2026-12-14",
      "days_left": -7,
-     "usd": 1601479,
-     "volume_days": 9.2,
+     "usd": 1578888,
+     "volume_days": 9.7,
      "tier": "passed"
     }
    ]
   },
+  "ENS": {
+   "locked_share_pct": 57.7,
+   "fdv_ratio": 2.365275629000676,
+   "emission_pct_month": 0.05,
+   "pressure": "среднее",
+   "events": []
+  },
+  "ERA": {
+   "locked_share_pct": 82.5,
+   "fdv_ratio": 5.722460956847744,
+   "emission_pct_month": -0.61,
+   "pressure": "высокое: в обращении меньшинство предложения",
+   "events": [
+    {
+     "base": "ERA",
+     "date": "2026-12-17",
+     "tokens": 23470000,
+     "note": "разлок 6.21% обращения",
+     "source": "tokenomist via tokentrace 2026-12-14",
+     "days_left": -10,
+     "usd": 1124729,
+     "volume_days": 1.1,
+     "tier": "passed"
+    }
+   ]
+  },
+  "IRYS": {
+   "locked_share_pct": 80.0,
+   "fdv_ratio": 4.999999926230626,
+   "emission_pct_month": -0.99,
+   "pressure": "высокое: в обращении меньшинство предложения",
+   "events": []
+  },
   "OP": {
    "locked_share_pct": 46.7,
-   "fdv_ratio": 1.8749002526293488,
-   "emission_pct_month": 0.21,
+   "fdv_ratio": 1.8749002492464666,
+   "emission_pct_month": -0.33,
    "pressure": "среднее",
-   "events": []
-  },
-  "MNT": {
-   "locked_share_pct": 46.7,
-   "fdv_ratio": 1.8778111236938275,
-   "emission_pct_month": -0.32,
-   "pressure": "среднее",
-   "events": []
-  },
-  "KII": {
-   "locked_share_pct": 80.2,
-   "fdv_ratio": 5.040091811057973,
-   "emission_pct_month": 0.78,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "CTR": {
-   "locked_share_pct": 85.0,
-   "fdv_ratio": 6.666666775963738,
-   "emission_pct_month": -0.17,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "BIGTIME": {
-   "locked_share_pct": 37.0,
-   "fdv_ratio": 1.588168459714352,
-   "emission_pct_month": 10.78,
-   "pressure": "среднее",
-   "events": []
-  },
-  "PIXEL": {
-   "locked_share_pct": 84.6,
-   "fdv_ratio": 6.484732316691121,
-   "emission_pct_month": null,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "BANK": {
-   "locked_share_pct": 61.5,
-   "fdv_ratio": 2.597469283291553,
-   "emission_pct_month": 10.6,
-   "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "POWER": {
    "locked_share_pct": 79.0,
-   "fdv_ratio": 4.761904782297548,
-   "emission_pct_month": 1.06,
+   "fdv_ratio": 4.761904804025375,
+   "emission_pct_month": 0.35,
+   "pressure": "высокое: в обращении меньшинство предложения",
+   "events": []
+  },
+  "MNT": {
+   "locked_share_pct": 46.7,
+   "fdv_ratio": 1.8778111246923526,
+   "emission_pct_month": -1.07,
+   "pressure": "среднее",
+   "events": []
+  },
+  "BIGTIME": {
+   "locked_share_pct": 37.0,
+   "fdv_ratio": 1.5869524647049897,
+   "emission_pct_month": 13.86,
+   "pressure": "среднее",
+   "events": []
+  },
+  "BANK": {
+   "locked_share_pct": 61.5,
+   "fdv_ratio": 2.5974691924839193,
+   "emission_pct_month": 10.08,
+   "pressure": "высокое: в обращении меньшинство предложения",
+   "events": []
+  },
+  "KII": {
+   "locked_share_pct": 80.2,
+   "fdv_ratio": 5.039903667103368,
+   "emission_pct_month": 0.95,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "IMX": {
    "locked_share_pct": 54.8,
-   "fdv_ratio": 2.2112347264081826,
-   "emission_pct_month": -1.28,
+   "fdv_ratio": 2.2112347090852205,
+   "emission_pct_month": -1.56,
    "pressure": "среднее",
-   "events": []
-  },
-  "HMSTR": {
-   "locked_share_pct": 35.6,
-   "fdv_ratio": 1.553397876678706,
-   "emission_pct_month": null,
-   "pressure": "среднее",
-   "events": []
-  },
-  "SONIC": {
-   "locked_share_pct": 85.0,
-   "fdv_ratio": 6.666667200763716,
-   "emission_pct_month": null,
-   "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "ZK": {
    "locked_share_pct": 25.9,
-   "fdv_ratio": 1.3494100646925857,
-   "emission_pct_month": 6.91,
+   "fdv_ratio": 1.3494100548009769,
+   "emission_pct_month": 7.62,
    "pressure": "умеренное",
    "events": [
     {
@@ -692,233 +629,205 @@
      "note": "ежемесячный разлок инвесторов и команды",
      "source": "defillama via klinescope 2026-12-14",
      "days_left": -9,
-     "usd": 1062964,
-     "volume_days": 2.3,
+     "usd": 1085978,
+     "volume_days": 2.2,
      "tier": "passed"
     }
    ]
   },
-  "CYS": {
-   "locked_share_pct": 83.9,
-   "fdv_ratio": 6.218905525091809,
-   "emission_pct_month": null,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "NEWT": {
-   "locked_share_pct": 78.5,
-   "fdv_ratio": 4.651162474251654,
-   "emission_pct_month": null,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
   "ONG": {
    "locked_share_pct": 38.8,
-   "fdv_ratio": 1.6349182810537446,
-   "emission_pct_month": 1.43,
+   "fdv_ratio": 1.6349182500739268,
+   "emission_pct_month": 0.75,
    "pressure": "среднее",
    "events": []
   },
-  "CHIP": {
-   "locked_share_pct": 80.0,
-   "fdv_ratio": 5.000000024790494,
-   "emission_pct_month": 0.42,
+  "CTR": {
+   "locked_share_pct": 85.0,
+   "fdv_ratio": 6.666666624778701,
+   "emission_pct_month": -0.48,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "SAHARA": {
    "locked_share_pct": 50.1,
-   "fdv_ratio": 2.0043846189453256,
-   "emission_pct_month": 37.24,
+   "fdv_ratio": 2.004384650707207,
+   "emission_pct_month": 31.62,
    "pressure": "среднее",
+   "events": []
+  },
+  "CHIP": {
+   "locked_share_pct": 80.0,
+   "fdv_ratio": 5.0,
+   "emission_pct_month": 0.09,
+   "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "BTR": {
    "locked_share_pct": 73.8,
-   "fdv_ratio": 3.822629974592069,
-   "emission_pct_month": -0.06,
+   "fdv_ratio": 3.8226300529795734,
+   "emission_pct_month": -0.23,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "Q": {
    "locked_share_pct": 48.8,
-   "fdv_ratio": 1.9520447657390354,
-   "emission_pct_month": -0.67,
-   "pressure": "среднее",
-   "events": []
-  },
-  "YB": {
-   "locked_share_pct": 57.0,
-   "fdv_ratio": 2.325951227768369,
-   "emission_pct_month": 9.55,
+   "fdv_ratio": 1.9520447680474335,
+   "emission_pct_month": -0.91,
    "pressure": "среднее",
    "events": []
   },
   "CROSS": {
    "locked_share_pct": 39.5,
-   "fdv_ratio": 1.6529906690762035,
-   "emission_pct_month": 4.93,
+   "fdv_ratio": 1.6525310199364367,
+   "emission_pct_month": 4.71,
    "pressure": "среднее",
+   "events": []
+  },
+  "YB": {
+   "locked_share_pct": 57.0,
+   "fdv_ratio": 2.3246526106155323,
+   "emission_pct_month": 9.68,
+   "pressure": "среднее",
+   "events": []
+  },
+  "CAP": {
+   "locked_share_pct": 87.5,
+   "fdv_ratio": 7.997214604914462,
+   "emission_pct_month": -53.67,
+   "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "JTO": {
    "locked_share_pct": 44.8,
-   "fdv_ratio": 1.8106105581561889,
-   "emission_pct_month": -0.38,
+   "fdv_ratio": 1.81061096018463,
+   "emission_pct_month": -0.79,
+   "pressure": "среднее",
+   "events": []
+  },
+  "HIVE": {
+   "locked_share_pct": 50.8,
+   "fdv_ratio": 2.0330177142041577,
+   "emission_pct_month": 0.17,
    "pressure": "среднее",
    "events": []
   },
   "SENT": {
    "locked_share_pct": 78.9,
-   "fdv_ratio": 4.7472089394799095,
-   "emission_pct_month": -0.72,
+   "fdv_ratio": 4.74720892604899,
+   "emission_pct_month": -1.29,
    "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "CAP": {
-   "locked_share_pct": 87.5,
-   "fdv_ratio": 7.997214601094729,
-   "emission_pct_month": -54.71,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "HIVE": {
-   "locked_share_pct": 50.8,
-   "fdv_ratio": 2.033017741524236,
-   "emission_pct_month": 1.93,
-   "pressure": "среднее",
-   "events": []
-  },
-  "XDC": {
-   "locked_share_pct": 40.8,
-   "fdv_ratio": 1.688728738168824,
-   "emission_pct_month": 37.13,
-   "pressure": "среднее",
-   "events": []
-  },
-  "APR": {
-   "locked_share_pct": 59.8,
-   "fdv_ratio": 2.4870465264075845,
-   "emission_pct_month": -0.36,
-   "pressure": "среднее",
    "events": []
   },
   "ASTER": {
    "locked_share_pct": 67.3,
-   "fdv_ratio": 3.0542640878000236,
-   "emission_pct_month": 0.13,
+   "fdv_ratio": 3.0542640877161857,
+   "emission_pct_month": 0.03,
    "pressure": "высокое: в обращении меньшинство предложения",
+   "events": []
+  },
+  "APR": {
+   "locked_share_pct": 59.8,
+   "fdv_ratio": 2.48704660203536,
+   "emission_pct_month": -0.37,
+   "pressure": "среднее",
    "events": []
   },
   "OGN": {
    "locked_share_pct": 46.9,
-   "fdv_ratio": 1.8831077921860866,
-   "emission_pct_month": -0.59,
+   "fdv_ratio": 1.883107767564688,
+   "emission_pct_month": -0.89,
    "pressure": "среднее",
    "events": []
   },
   "SIGN": {
    "locked_share_pct": 71.6,
-   "fdv_ratio": 3.516998783700554,
-   "emission_pct_month": 0.32,
+   "fdv_ratio": 3.5169988603732305,
+   "emission_pct_month": -0.55,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "BANANA": {
    "locked_share_pct": 52.2,
-   "fdv_ratio": 2.092329218946297,
-   "emission_pct_month": 0.0,
+   "fdv_ratio": 2.09232908565719,
+   "emission_pct_month": -0.23,
    "pressure": "среднее",
    "events": []
   },
   "TWT": {
    "locked_share_pct": 58.3,
-   "fdv_ratio": 2.400096581476089,
-   "emission_pct_month": -0.49,
+   "fdv_ratio": 2.4000965646258083,
+   "emission_pct_month": -0.24,
    "pressure": "среднее",
    "events": []
   },
   "CYBER": {
    "locked_share_pct": 38.9,
-   "fdv_ratio": 1.6373383439685356,
-   "emission_pct_month": -1.03,
+   "fdv_ratio": 1.6373383435641868,
+   "emission_pct_month": -0.73,
+   "pressure": "среднее",
+   "events": []
+  },
+  "XDC": {
+   "locked_share_pct": 40.8,
+   "fdv_ratio": 1.6887287399564215,
+   "emission_pct_month": 36.29,
    "pressure": "среднее",
    "events": []
   },
   "WCT": {
    "locked_share_pct": 47.6,
-   "fdv_ratio": 1.9072803900224355,
-   "emission_pct_month": 11.08,
-   "pressure": "среднее",
-   "events": []
-  },
-  "PROVE": {
-   "locked_share_pct": 80.5,
-   "fdv_ratio": 5.12820524221953,
-   "emission_pct_month": 0.27,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "ENSO": {
-   "locked_share_pct": 79.4,
-   "fdv_ratio": 4.856726387843894,
-   "emission_pct_month": null,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "FHE": {
-   "locked_share_pct": 75.1,
-   "fdv_ratio": 4.016064620600737,
-   "emission_pct_month": null,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "HOLO": {
-   "locked_share_pct": 57.9,
-   "fdv_ratio": 2.3750343919646575,
-   "emission_pct_month": 2.79,
+   "fdv_ratio": 1.907280334813539,
+   "emission_pct_month": 10.91,
    "pressure": "среднее",
    "events": []
   },
   "MOCA": {
    "locked_share_pct": 44.1,
-   "fdv_ratio": 1.7900446715087923,
-   "emission_pct_month": 8.1,
+   "fdv_ratio": 1.7900446795730622,
+   "emission_pct_month": 7.43,
+   "pressure": "среднее",
+   "events": []
+  },
+  "PROVE": {
+   "locked_share_pct": 80.5,
+   "fdv_ratio": 5.128205189813191,
+   "emission_pct_month": -0.12,
+   "pressure": "высокое: в обращении меньшинство предложения",
+   "events": []
+  },
+  "SUI": {
+   "locked_share_pct": 58.4,
+   "fdv_ratio": 2.40405385104092,
+   "emission_pct_month": -0.41,
    "pressure": "среднее",
    "events": []
   },
   "FIL": {
    "locked_share_pct": 55.9,
-   "fdv_ratio": 2.2668234206923588,
-   "emission_pct_month": 1.92,
-   "pressure": "среднее",
-   "events": []
-  },
-  "SUI": {
-   "locked_share_pct": 58.4,
-   "fdv_ratio": 2.40405385129462,
-   "emission_pct_month": 0.04,
+   "fdv_ratio": 2.266752010404859,
+   "emission_pct_month": 1.76,
    "pressure": "среднее",
    "events": []
   },
   "C": {
    "locked_share_pct": 84.0,
-   "fdv_ratio": 6.249999909688552,
-   "emission_pct_month": -1.01,
+   "fdv_ratio": 6.250000180217458,
+   "emission_pct_month": -0.65,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "GPS": {
    "locked_share_pct": 37.6,
-   "fdv_ratio": 1.6034834757164775,
-   "emission_pct_month": 0.22,
+   "fdv_ratio": 1.6034834802465696,
+   "emission_pct_month": 0.48,
    "pressure": "среднее",
    "events": []
   },
   "WAL": {
    "locked_share_pct": 45.5,
-   "fdv_ratio": 1.8352833277772553,
-   "emission_pct_month": 0.31,
+   "fdv_ratio": 1.8352833234101187,
+   "emission_pct_month": -0.46,
    "pressure": "среднее",
    "events": [
     {
@@ -928,23 +837,16 @@
      "note": "разлок ~53.5M WAL, ~2% обращения",
      "source": "defillama unlocks",
      "days_left": 0,
-     "usd": 1039414,
-     "volume_days": 8.9,
-     "tier": "veto"
+     "usd": 1024461,
+     "volume_days": 3.2,
+     "tier": "downgrade"
     }
    ]
   },
-  "INX": {
-   "locked_share_pct": 80.1,
-   "fdv_ratio": 5.01429096160482,
-   "emission_pct_month": null,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
   "KAITO": {
    "locked_share_pct": 75.9,
-   "fdv_ratio": 4.1426927717761215,
-   "emission_pct_month": 0.14,
+   "fdv_ratio": 4.142692811837213,
+   "emission_pct_month": -0.3,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": [
     {
@@ -954,16 +856,16 @@
      "note": "ежемесячный разлок экосистемы и команды",
      "source": "tokenomist/defillama via search 2026-12-14",
      "days_left": -7,
-     "usd": 1950665,
-     "volume_days": 9.5,
+     "usd": 1940145,
+     "volume_days": 8.9,
      "tier": "passed"
     }
    ]
   },
   "SEI": {
    "locked_share_pct": 27.4,
-   "fdv_ratio": 1.3777500431127592,
-   "emission_pct_month": 0.34,
+   "fdv_ratio": 1.3777500381692793,
+   "emission_pct_month": -0.13,
    "pressure": "умеренное",
    "events": [
     {
@@ -973,184 +875,16 @@
      "note": "ежемесячный разлок команды",
      "source": "tokenomist via tokentrace 2026-12-14",
      "days_left": -12,
-     "usd": 1677457,
-     "volume_days": 3.4,
+     "usd": 1685260,
+     "volume_days": 3.1,
      "tier": "passed"
     }
    ]
   },
-  "GENIUS": {
-   "locked_share_pct": 62.5,
-   "fdv_ratio": 2.6687974468079254,
-   "emission_pct_month": 0.36,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "IN": {
-   "locked_share_pct": 65.5,
-   "fdv_ratio": 2.8979740122566318,
-   "emission_pct_month": null,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "AVNT": {
-   "locked_share_pct": 60.0,
-   "fdv_ratio": 2.5002156931476645,
-   "emission_pct_month": 0.3,
-   "pressure": "среднее",
-   "events": []
-  },
-  "MOVE": {
-   "locked_share_pct": 50.1,
-   "fdv_ratio": 2.0041753604814403,
-   "emission_pct_month": 2.15,
-   "pressure": "среднее",
-   "events": []
-  },
-  "CP": {
-   "locked_share_pct": 71.1,
-   "fdv_ratio": 3.4554552039323694,
-   "emission_pct_month": null,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "1000TAG": {
-   "locked_share_pct": 73.1,
-   "fdv_ratio": 3.7237085182672724,
-   "emission_pct_month": -0.66,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "HANA": {
-   "locked_share_pct": 76.0,
-   "fdv_ratio": 4.166666382252075,
-   "emission_pct_month": null,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "UAI": {
-   "locked_share_pct": 76.1,
-   "fdv_ratio": 4.184100542418365,
-   "emission_pct_month": null,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "ZKP": {
-   "locked_share_pct": 79.8,
-   "fdv_ratio": 4.958677965550333,
-   "emission_pct_month": null,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "LINEA": {
-   "locked_share_pct": 65.7,
-   "fdv_ratio": 2.9189677031680086,
-   "emission_pct_month": 0.31,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "SHELL": {
-   "locked_share_pct": 73.0,
-   "fdv_ratio": 3.7037037491424014,
-   "emission_pct_month": -1.46,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "10000NEX": {
-   "locked_share_pct": 40.0,
-   "fdv_ratio": 1.666666678946373,
-   "emission_pct_month": -3.69,
-   "pressure": "среднее",
-   "events": []
-  },
-  "BLEND": {
-   "locked_share_pct": 80.0,
-   "fdv_ratio": 4.999999722328123,
-   "emission_pct_month": -0.53,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "ROBO": {
-   "locked_share_pct": 77.7,
-   "fdv_ratio": 4.482295110969701,
-   "emission_pct_month": null,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "ALPINE": {
-   "locked_share_pct": 71.6,
-   "fdv_ratio": 3.5211262812515822,
-   "emission_pct_month": null,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "ATH": {
-   "locked_share_pct": 52.1,
-   "fdv_ratio": 2.086566224354667,
-   "emission_pct_month": 0.37,
-   "pressure": "среднее",
-   "events": []
-  },
-  "MAGMA": {
-   "locked_share_pct": 81.0,
-   "fdv_ratio": 5.2631578849351275,
-   "emission_pct_month": 1.35,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "JUP": {
-   "locked_share_pct": 50.4,
-   "fdv_ratio": 2.0170058306954566,
-   "emission_pct_month": 6.31,
-   "pressure": "среднее",
-   "events": []
-  },
-  "PENDLE": {
-   "locked_share_pct": 38.1,
-   "fdv_ratio": 1.6151121403720126,
-   "emission_pct_month": 0.81,
-   "pressure": "среднее",
-   "events": []
-  },
-  "NXPC": {
-   "locked_share_pct": 77.2,
-   "fdv_ratio": 4.391786245696899,
-   "emission_pct_month": -0.77,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "HOME": {
-   "locked_share_pct": 56.1,
-   "fdv_ratio": 2.276100353893649,
-   "emission_pct_month": 1.01,
-   "pressure": "среднее",
-   "events": []
-  },
-  "COAI": {
-   "locked_share_pct": 81.2,
-   "fdv_ratio": 5.319146128671745,
-   "emission_pct_month": 0.3,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "AT": {
-   "locked_share_pct": 66.7,
-   "fdv_ratio": 2.999999884013459,
-   "emission_pct_month": 14.59,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "TRUMP": {
-   "locked_share_pct": 63.1,
-   "fdv_ratio": 2.713262860512486,
-   "emission_pct_month": 28.46,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
   "GRASS": {
    "locked_share_pct": 26.6,
-   "fdv_ratio": 1.3625435864897208,
-   "emission_pct_month": 0.15,
+   "fdv_ratio": 1.3625435850251306,
+   "emission_pct_month": 0.19,
    "pressure": "умеренное",
    "events": [
     {
@@ -1160,107 +894,226 @@
      "note": "ежемесячный разлок участников и фонда",
      "source": "defillama via klinescope 2026-12-14",
      "days_left": 2,
-     "usd": 2311608,
-     "volume_days": 22.1,
+     "usd": 2413588,
+     "volume_days": 19.3,
      "tier": "veto"
     }
    ]
   },
-  "MIRA": {
-   "locked_share_pct": 57.2,
-   "fdv_ratio": 2.335958244288983,
-   "emission_pct_month": 16.94,
+  "GENIUS": {
+   "locked_share_pct": 62.5,
+   "fdv_ratio": 2.668797413486677,
+   "emission_pct_month": -0.46,
+   "pressure": "высокое: в обращении меньшинство предложения",
+   "events": []
+  },
+  "AVNT": {
+   "locked_share_pct": 60.0,
+   "fdv_ratio": 2.50021573804514,
+   "emission_pct_month": 0.44,
    "pressure": "среднее",
    "events": []
   },
-  "MAV": {
-   "locked_share_pct": 37.6,
-   "fdv_ratio": 1.6037515966065876,
-   "emission_pct_month": null,
+  "HOLO": {
+   "locked_share_pct": 57.9,
+   "fdv_ratio": 2.37503434931016,
+   "emission_pct_month": -0.24,
    "pressure": "среднее",
    "events": []
   },
-  "DEEP": {
-   "locked_share_pct": 75.0,
-   "fdv_ratio": 4.0,
+  "1000TAG": {
+   "locked_share_pct": 73.1,
+   "fdv_ratio": 3.7237084940492835,
+   "emission_pct_month": -0.42,
+   "pressure": "высокое: в обращении меньшинство предложения",
+   "events": []
+  },
+  "MOVE": {
+   "locked_share_pct": 50.1,
+   "fdv_ratio": 2.0041753435798153,
+   "emission_pct_month": 1.81,
+   "pressure": "среднее",
+   "events": []
+  },
+  "LINEA": {
+   "locked_share_pct": 65.7,
+   "fdv_ratio": 2.9189676551437524,
+   "emission_pct_month": -0.53,
+   "pressure": "высокое: в обращении меньшинство предложения",
+   "events": []
+  },
+  "10000NEX": {
+   "locked_share_pct": 40.0,
+   "fdv_ratio": 1.6666666914942851,
+   "emission_pct_month": -3.57,
+   "pressure": "среднее",
+   "events": []
+  },
+  "BLEND": {
+   "locked_share_pct": 80.0,
+   "fdv_ratio": 5.000000137959388,
    "emission_pct_month": -0.3,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
-  "2Z": {
-   "locked_share_pct": 45.0,
-   "fdv_ratio": 1.8167057490462155,
-   "emission_pct_month": 2.56,
+  "SHELL": {
+   "locked_share_pct": 73.0,
+   "fdv_ratio": 3.7037037037037037,
+   "emission_pct_month": -2.44,
+   "pressure": "высокое: в обращении меньшинство предложения",
+   "events": []
+  },
+  "HOME": {
+   "locked_share_pct": 56.1,
+   "fdv_ratio": 2.275452949382588,
+   "emission_pct_month": 2.24,
    "pressure": "среднее",
+   "events": []
+  },
+  "ATH": {
+   "locked_share_pct": 52.1,
+   "fdv_ratio": 2.086566203764854,
+   "emission_pct_month": 0.1,
+   "pressure": "среднее",
+   "events": []
+  },
+  "JUP": {
+   "locked_share_pct": 50.4,
+   "fdv_ratio": 2.017005832002119,
+   "emission_pct_month": 6.33,
+   "pressure": "среднее",
+   "events": []
+  },
+  "PENDLE": {
+   "locked_share_pct": 38.1,
+   "fdv_ratio": 1.615068688137395,
+   "emission_pct_month": 0.98,
+   "pressure": "среднее",
+   "events": []
+  },
+  "NXPC": {
+   "locked_share_pct": 77.2,
+   "fdv_ratio": 4.391786214487818,
+   "emission_pct_month": -0.85,
+   "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "TAIKO": {
    "locked_share_pct": 72.4,
-   "fdv_ratio": 3.6180664423212767,
-   "emission_pct_month": -4.77,
+   "fdv_ratio": 3.618066526497825,
+   "emission_pct_month": -4.95,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
-  "MET": {
-   "locked_share_pct": 42.5,
-   "fdv_ratio": 1.7386431654838095,
-   "emission_pct_month": 0.68,
+  "COAI": {
+   "locked_share_pct": 81.2,
+   "fdv_ratio": 5.319146214580366,
+   "emission_pct_month": 0.15,
+   "pressure": "высокое: в обращении меньшинство предложения",
+   "events": []
+  },
+  "TRUMP": {
+   "locked_share_pct": 63.1,
+   "fdv_ratio": 2.713262865280909,
+   "emission_pct_month": 27.65,
+   "pressure": "высокое: в обращении меньшинство предложения",
+   "events": []
+  },
+  "MIRA": {
+   "locked_share_pct": 57.2,
+   "fdv_ratio": 2.3359583492279534,
+   "emission_pct_month": 16.56,
    "pressure": "среднее",
    "events": []
   },
   "BEAT": {
    "locked_share_pct": 62.4,
-   "fdv_ratio": 2.6629976139083755,
-   "emission_pct_month": 1.35,
+   "fdv_ratio": 2.6629976323578686,
+   "emission_pct_month": -0.22,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
-  "GRAM": {
-   "locked_share_pct": 44.8,
-   "fdv_ratio": 1.8102469463477018,
-   "emission_pct_month": 0.29,
+  "MAV": {
+   "locked_share_pct": 37.6,
+   "fdv_ratio": 1.6037515318706392,
+   "emission_pct_month": null,
+   "pressure": "среднее",
+   "events": []
+  },
+  "AT": {
+   "locked_share_pct": 66.7,
+   "fdv_ratio": 3.0,
+   "emission_pct_month": 14.61,
+   "pressure": "высокое: в обращении меньшинство предложения",
+   "events": []
+  },
+  "DEEP": {
+   "locked_share_pct": 75.0,
+   "fdv_ratio": 3.999999960816673,
+   "emission_pct_month": -0.39,
+   "pressure": "высокое: в обращении меньшинство предложения",
+   "events": []
+  },
+  "MET": {
+   "locked_share_pct": 42.5,
+   "fdv_ratio": 1.738643173979752,
+   "emission_pct_month": 1.21,
+   "pressure": "среднее",
+   "events": []
+  },
+  "2Z": {
+   "locked_share_pct": 45.0,
+   "fdv_ratio": 1.816705740949811,
+   "emission_pct_month": 2.58,
    "pressure": "среднее",
    "events": []
   },
   "KAT": {
    "locked_share_pct": 64.8,
-   "fdv_ratio": 2.840208699272301,
-   "emission_pct_month": 6.31,
+   "fdv_ratio": 2.840208646536542,
+   "emission_pct_month": 7.18,
    "pressure": "высокое: в обращении меньшинство предложения",
+   "events": []
+  },
+  "GRAM": {
+   "locked_share_pct": 44.8,
+   "fdv_ratio": 1.8102072411510064,
+   "emission_pct_month": -0.13,
+   "pressure": "среднее",
    "events": []
   },
   "APEX": {
    "locked_share_pct": 67.4,
-   "fdv_ratio": 3.0634623348078773,
-   "emission_pct_month": 8.34,
+   "fdv_ratio": 3.063462272129808,
+   "emission_pct_month": 8.83,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "IO": {
    "locked_share_pct": 44.1,
-   "fdv_ratio": 1.78995559375576,
-   "emission_pct_month": 0.03,
+   "fdv_ratio": 1.7899551033427132,
+   "emission_pct_month": 0.23,
    "pressure": "среднее",
    "events": []
   },
   "NIL": {
    "locked_share_pct": 44.1,
-   "fdv_ratio": 1.7883123948640207,
-   "emission_pct_month": 0.61,
+   "fdv_ratio": 1.7883123819011721,
+   "emission_pct_month": 1.4,
    "pressure": "среднее",
    "events": []
   },
   "MMT": {
    "locked_share_pct": 79.6,
-   "fdv_ratio": 4.899668802216385,
-   "emission_pct_month": -0.53,
+   "fdv_ratio": 4.899668952591456,
+   "emission_pct_month": -0.16,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "CRO": {
    "locked_share_pct": 46.3,
-   "fdv_ratio": 1.863593853954149,
-   "emission_pct_month": 6.2,
+   "fdv_ratio": 1.8635873695528604,
+   "emission_pct_month": 7.01,
    "pressure": "среднее",
    "events": [
     {
@@ -1270,219 +1123,191 @@
      "note": "разлок 2.25% обращения",
      "source": "tokenomist via tokentrace 2026-12-14",
      "days_left": -11,
-     "usd": 38528293,
-     "volume_days": 565.5,
+     "usd": 38505577,
+     "volume_days": 528.8,
      "tier": "passed"
     }
    ]
   },
   "UB": {
    "locked_share_pct": 83.8,
-   "fdv_ratio": 6.155415850279228,
-   "emission_pct_month": -94.87,
+   "fdv_ratio": 6.155415848568797,
+   "emission_pct_month": -95.26,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "DNA": {
    "locked_share_pct": 87.0,
-   "fdv_ratio": 7.692307705241806,
-   "emission_pct_month": -0.96,
+   "fdv_ratio": 7.692307512817473,
+   "emission_pct_month": 0.28,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "PEAQ": {
    "locked_share_pct": 40.4,
-   "fdv_ratio": 1.678587479717951,
-   "emission_pct_month": 1.05,
+   "fdv_ratio": 1.6785672436195378,
+   "emission_pct_month": 0.43,
    "pressure": "среднее",
    "events": []
   },
   "AXIS": {
    "locked_share_pct": 83.5,
-   "fdv_ratio": 6.060605795311926,
-   "emission_pct_month": 0.34,
+   "fdv_ratio": 6.060606153644618,
+   "emission_pct_month": -0.75,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "HUMA": {
    "locked_share_pct": 82.7,
-   "fdv_ratio": 5.769231014641924,
-   "emission_pct_month": 0.04,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "BSB": {
-   "locked_share_pct": 74.3,
-   "fdv_ratio": 3.8943337221605145,
-   "emission_pct_month": 0.21,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "ACU": {
-   "locked_share_pct": 52.9,
-   "fdv_ratio": 2.1212279545486585,
-   "emission_pct_month": 6.73,
-   "pressure": "среднее",
-   "events": []
-  },
-  "XNY": {
-   "locked_share_pct": 57.7,
-   "fdv_ratio": 2.3649980205429895,
-   "emission_pct_month": 44.32,
-   "pressure": "среднее",
-   "events": []
-  },
-  "LIT": {
-   "locked_share_pct": 74.5,
-   "fdv_ratio": 3.9260665963290946,
-   "emission_pct_month": -0.28,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "ESP": {
-   "locked_share_pct": 79.0,
-   "fdv_ratio": 4.761718144387335,
-   "emission_pct_month": 1.08,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "RECALL": {
-   "locked_share_pct": 71.4,
-   "fdv_ratio": 3.5008339236267627,
-   "emission_pct_month": null,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "RSR": {
-   "locked_share_pct": 37.4,
-   "fdv_ratio": 1.598639894330443,
-   "emission_pct_month": -0.31,
-   "pressure": "среднее",
-   "events": []
-  },
-  "STABLE": {
-   "locked_share_pct": 82.0,
-   "fdv_ratio": 5.555895073697477,
-   "emission_pct_month": -0.46,
+   "fdv_ratio": 5.769230608850768,
+   "emission_pct_month": -0.21,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "DGAI": {
    "locked_share_pct": 83.4,
-   "fdv_ratio": 6.019417465677618,
-   "emission_pct_month": -1.19,
+   "fdv_ratio": 6.019417494428715,
+   "emission_pct_month": -0.8,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
-  "CLO": {
-   "locked_share_pct": 60.1,
-   "fdv_ratio": 2.506614629678221,
-   "emission_pct_month": -1.74,
+  "BSB": {
+   "locked_share_pct": 74.3,
+   "fdv_ratio": 3.8943336603893184,
+   "emission_pct_month": -0.24,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
-  "AIO": {
-   "locked_share_pct": 77.0,
-   "fdv_ratio": 4.34310517725315,
-   "emission_pct_month": null,
+  "ACU": {
+   "locked_share_pct": 52.8,
+   "fdv_ratio": 2.120207293037548,
+   "emission_pct_month": 7.01,
+   "pressure": "среднее",
+   "events": []
+  },
+  "XNY": {
+   "locked_share_pct": 57.7,
+   "fdv_ratio": 2.36499807549074,
+   "emission_pct_month": 42.47,
+   "pressure": "среднее",
+   "events": []
+  },
+  "LIT": {
+   "locked_share_pct": 74.5,
+   "fdv_ratio": 3.92606659826966,
+   "emission_pct_month": -0.58,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
-  "PRL": {
-   "locked_share_pct": 82.5,
-   "fdv_ratio": 5.714285451233414,
-   "emission_pct_month": 0.08,
+  "ESP": {
+   "locked_share_pct": 79.0,
+   "fdv_ratio": 4.761598360388726,
+   "emission_pct_month": 0.98,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
-  "RAVE": {
-   "locked_share_pct": 70.5,
-   "fdv_ratio": 3.3907244536466767,
-   "emission_pct_month": -0.59,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "HAEDAL": {
-   "locked_share_pct": 80.5,
-   "fdv_ratio": 5.12820497847862,
-   "emission_pct_month": null,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "EIGEN": {
-   "locked_share_pct": 42.9,
-   "fdv_ratio": 1.7518065276786636,
-   "emission_pct_month": 0.4,
+  "RSR": {
+   "locked_share_pct": 37.4,
+   "fdv_ratio": 1.5986398981120138,
+   "emission_pct_month": -0.31,
    "pressure": "среднее",
    "events": []
   },
   "EDEN": {
    "locked_share_pct": 59.8,
-   "fdv_ratio": 2.4879462064233895,
-   "emission_pct_month": -2.34,
+   "fdv_ratio": 2.487946234442354,
+   "emission_pct_month": -2.27,
    "pressure": "среднее",
    "events": []
   },
-  "DYDX": {
-   "locked_share_pct": 93.8,
-   "fdv_ratio": 16.03965486472368,
-   "emission_pct_month": null,
+  "STABLE": {
+   "locked_share_pct": 82.0,
+   "fdv_ratio": 5.5558950765752,
+   "emission_pct_month": -0.03,
    "pressure": "высокое: в обращении меньшинство предложения",
+   "events": []
+  },
+  "WLFI": {
+   "locked_share_pct": 72.4,
+   "fdv_ratio": 3.623687115692033,
+   "emission_pct_month": -1.42,
+   "pressure": "высокое: в обращении меньшинство предложения",
+   "events": []
+  },
+  "CLO": {
+   "locked_share_pct": 60.1,
+   "fdv_ratio": 2.5066146847658963,
+   "emission_pct_month": -1.49,
+   "pressure": "высокое: в обращении меньшинство предложения",
+   "events": []
+  },
+  "EIGEN": {
+   "locked_share_pct": 42.9,
+   "fdv_ratio": 1.7518065321524294,
+   "emission_pct_month": 0.55,
+   "pressure": "среднее",
    "events": []
   },
   "ELSA": {
    "locked_share_pct": 67.6,
-   "fdv_ratio": 3.0827382877664418,
-   "emission_pct_month": 15.02,
+   "fdv_ratio": 3.082738350654774,
+   "emission_pct_month": 15.96,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
-  "PARTI": {
-   "locked_share_pct": 76.7,
-   "fdv_ratio": 4.291845160665522,
-   "emission_pct_month": 1.47,
+  "PRL": {
+   "locked_share_pct": 82.5,
+   "fdv_ratio": 5.714285714285714,
+   "emission_pct_month": 0.27,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "HEMI": {
    "locked_share_pct": 56.2,
-   "fdv_ratio": 2.2805245431314667,
-   "emission_pct_month": -1.66,
+   "fdv_ratio": 2.280524339296968,
+   "emission_pct_month": -1.65,
    "pressure": "среднее",
    "events": []
   },
-  "WLFI": {
-   "locked_share_pct": 72.4,
-   "fdv_ratio": 3.6236871187777684,
-   "emission_pct_month": -1.94,
+  "RAVE": {
+   "locked_share_pct": 70.5,
+   "fdv_ratio": 3.3907245116143256,
+   "emission_pct_month": -0.31,
    "pressure": "высокое: в обращении меньшинство предложения",
+   "events": []
+  },
+  "BABY": {
+   "locked_share_pct": 50.5,
+   "fdv_ratio": 2.0190562819380498,
+   "emission_pct_month": 1.23,
+   "pressure": "среднее",
    "events": []
   },
   "BILL": {
    "locked_share_pct": 75.7,
-   "fdv_ratio": 4.118616052473495,
-   "emission_pct_month": -0.18,
+   "fdv_ratio": 4.1186163141724785,
+   "emission_pct_month": -0.83,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "TA": {
    "locked_share_pct": 82.0,
-   "fdv_ratio": 5.555555647419853,
-   "emission_pct_month": 0.42,
+   "fdv_ratio": 5.555555689675075,
+   "emission_pct_month": 0.35,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "VELVET": {
    "locked_share_pct": 48.4,
-   "fdv_ratio": 1.9385089372063713,
-   "emission_pct_month": 24.69,
+   "fdv_ratio": 1.9385089302757472,
+   "emission_pct_month": 23.12,
    "pressure": "среднее",
    "events": []
   },
   "XPL": {
    "locked_share_pct": 47.8,
-   "fdv_ratio": 1.9169329144371932,
-   "emission_pct_month": 13.14,
+   "fdv_ratio": 1.9169329031606994,
+   "emission_pct_month": 12.45,
    "pressure": "среднее",
    "events": [
     {
@@ -1492,37 +1317,23 @@
      "note": "ежемесячный разлок экосистемы и инвесторов",
      "source": "tokenomist/defillama via klinescope 2026-12-14",
      "days_left": -2,
-     "usd": 5499852,
-     "volume_days": 4.5,
+     "usd": 5495395,
+     "volume_days": 4.7,
      "tier": "passed"
     }
    ]
   },
-  "STO": {
-   "locked_share_pct": 77.5,
-   "fdv_ratio": 4.437870270224506,
-   "emission_pct_month": null,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "DOS": {
-   "locked_share_pct": 80.0,
-   "fdv_ratio": 5.000000089059868,
-   "emission_pct_month": -0.0,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
   "0G": {
    "locked_share_pct": 55.4,
-   "fdv_ratio": 2.2441874480883692,
-   "emission_pct_month": -57.37,
+   "fdv_ratio": 2.244049358674865,
+   "emission_pct_month": -55.38,
    "pressure": "среднее",
    "events": []
   },
   "ZRO": {
    "locked_share_pct": 34.5,
-   "fdv_ratio": 1.525748114373602,
-   "emission_pct_month": 0.82,
+   "fdv_ratio": 1.5257481176706629,
+   "emission_pct_month": 0.12,
    "pressure": "умеренное",
    "events": [
     {
@@ -1532,212 +1343,177 @@
      "note": "ежемесячный разлок партнёрам и команде",
      "source": "tokenomist/defillama via search 2026-12-14",
      "days_left": -7,
-     "usd": 14317888,
-     "volume_days": 10.9,
+     "usd": 14513575,
+     "volume_days": 10.4,
      "tier": "passed"
     }
    ]
   },
-  "DEXE": {
-   "locked_share_pct": 63.5,
-   "fdv_ratio": 2.7368066330624568,
-   "emission_pct_month": -0.07,
+  "DOS": {
+   "locked_share_pct": 80.0,
+   "fdv_ratio": 4.999999911285622,
+   "emission_pct_month": 0.08,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "KITE": {
    "locked_share_pct": 70.1,
-   "fdv_ratio": 3.348909671337335,
-   "emission_pct_month": 67.04,
+   "fdv_ratio": 3.348909660718455,
+   "emission_pct_month": 65.45,
+   "pressure": "высокое: в обращении меньшинство предложения",
+   "events": []
+  },
+  "DEXE": {
+   "locked_share_pct": 63.5,
+   "fdv_ratio": 2.736806600821617,
+   "emission_pct_month": -0.52,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "M": {
    "locked_share_pct": 57.6,
-   "fdv_ratio": 2.3567371790486584,
-   "emission_pct_month": -1.32,
+   "fdv_ratio": 2.3566852865538253,
+   "emission_pct_month": -0.15,
    "pressure": "среднее",
-   "events": []
-  },
-  "BABY": {
-   "locked_share_pct": 50.5,
-   "fdv_ratio": 2.0190064056471653,
-   "emission_pct_month": 1.24,
-   "pressure": "среднее",
-   "events": []
-  },
-  "H": {
-   "locked_share_pct": 75.5,
-   "fdv_ratio": 4.0834114024637564,
-   "emission_pct_month": 36.15,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "MYX": {
-   "locked_share_pct": 76.5,
-   "fdv_ratio": 4.25146824869884,
-   "emission_pct_month": null,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "XAN": {
-   "locked_share_pct": 68.9,
-   "fdv_ratio": 3.2149694672176494,
-   "emission_pct_month": 5.67,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "US": {
-   "locked_share_pct": 70.9,
-   "fdv_ratio": 3.4335456578327954,
-   "emission_pct_month": null,
-   "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "BLESS": {
    "locked_share_pct": 81.6,
-   "fdv_ratio": 5.4298379719170615,
-   "emission_pct_month": 0.68,
+   "fdv_ratio": 5.429837968545853,
+   "emission_pct_month": -0.31,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "ORDER": {
    "locked_share_pct": 55.9,
-   "fdv_ratio": 2.2653197244582564,
-   "emission_pct_month": 2.03,
+   "fdv_ratio": 2.2653199803376127,
+   "emission_pct_month": 1.14,
    "pressure": "среднее",
    "events": []
   },
-  "OPN": {
-   "locked_share_pct": 80.7,
-   "fdv_ratio": 5.188747615597202,
-   "emission_pct_month": null,
+  "H": {
+   "locked_share_pct": 75.5,
+   "fdv_ratio": 4.0834109502109595,
+   "emission_pct_month": 35.7,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
-  "SPACE": {
-   "locked_share_pct": 66.6,
-   "fdv_ratio": 2.9941601844331744,
-   "emission_pct_month": 6.47,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "SAGA": {
-   "locked_share_pct": 62.3,
-   "fdv_ratio": 2.6520208297098655,
-   "emission_pct_month": null,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "ICNT": {
-   "locked_share_pct": 63.9,
-   "fdv_ratio": 2.766731422230498,
-   "emission_pct_month": -0.41,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "EVAA": {
-   "locked_share_pct": 63.6,
-   "fdv_ratio": 2.7469996678404973,
-   "emission_pct_month": -1.78,
+  "XAN": {
+   "locked_share_pct": 68.9,
+   "fdv_ratio": 3.2135425496198162,
+   "emission_pct_month": 6.28,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "NAORIS": {
    "locked_share_pct": 85.0,
-   "fdv_ratio": 6.674899085292669,
-   "emission_pct_month": 0.23,
+   "fdv_ratio": 6.674898915799265,
+   "emission_pct_month": 0.5,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
-  "STBL": {
-   "locked_share_pct": 95.0,
-   "fdv_ratio": 19.999999262948666,
-   "emission_pct_month": -0.62,
-   "pressure": "высокое: в обращении меньшинство предложения",
-   "events": []
-  },
-  "FIGHT": {
-   "locked_share_pct": 79.5,
-   "fdv_ratio": 4.878048829276307,
-   "emission_pct_month": -0.19,
+  "SPACE": {
+   "locked_share_pct": 66.6,
+   "fdv_ratio": 2.9941602656638224,
+   "emission_pct_month": 7.05,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "ARIA": {
    "locked_share_pct": 81.7,
-   "fdv_ratio": 5.464480946241747,
+   "fdv_ratio": 5.464480966527171,
    "emission_pct_month": -2.53,
+   "pressure": "высокое: в обращении меньшинство предложения",
+   "events": []
+  },
+  "EVAA": {
+   "locked_share_pct": 63.6,
+   "fdv_ratio": 2.746999820337976,
+   "emission_pct_month": -1.86,
+   "pressure": "высокое: в обращении меньшинство предложения",
+   "events": []
+  },
+  "FIGHT": {
+   "locked_share_pct": 79.5,
+   "fdv_ratio": 4.8780487829195005,
+   "emission_pct_month": 0.59,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "JCT": {
    "locked_share_pct": 77.0,
-   "fdv_ratio": 4.350214097396741,
-   "emission_pct_month": 2.93,
+   "fdv_ratio": 4.350213821089553,
+   "emission_pct_month": -0.08,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "FF": {
    "locked_share_pct": 62.5,
-   "fdv_ratio": 2.6672593971682117,
-   "emission_pct_month": -0.8,
+   "fdv_ratio": 2.667259389745072,
+   "emission_pct_month": -0.86,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "RE": {
    "locked_share_pct": 84.0,
-   "fdv_ratio": 6.265664297702586,
-   "emission_pct_month": -0.11,
+   "fdv_ratio": 6.265664084780741,
+   "emission_pct_month": -0.01,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "ONDO": {
    "locked_share_pct": 51.3,
-   "fdv_ratio": 2.053670355915356,
-   "emission_pct_month": -0.33,
+   "fdv_ratio": 2.0536703562083654,
+   "emission_pct_month": -0.67,
    "pressure": "среднее",
    "events": []
   },
   "TRUTH": {
    "locked_share_pct": 79.1,
-   "fdv_ratio": 4.7954611050041756,
-   "emission_pct_month": 1.46,
+   "fdv_ratio": 4.795460786297451,
+   "emission_pct_month": 2.82,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "ZAMA": {
    "locked_share_pct": 78.2,
-   "fdv_ratio": 4.588512270121604,
-   "emission_pct_month": 4.15,
+   "fdv_ratio": 4.588248872957659,
+   "emission_pct_month": 4.52,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
-  "BTW": {
-   "locked_share_pct": 92.8,
-   "fdv_ratio": 13.91537254673051,
-   "emission_pct_month": -1.35,
+  "ICNT": {
+   "locked_share_pct": 63.9,
+   "fdv_ratio": 2.7667314035466024,
+   "emission_pct_month": 0.79,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "AKE": {
    "locked_share_pct": 77.2,
-   "fdv_ratio": 4.3866866162487,
-   "emission_pct_month": 0.27,
+   "fdv_ratio": 4.386686459853147,
+   "emission_pct_month": -0.35,
+   "pressure": "высокое: в обращении меньшинство предложения",
+   "events": []
+  },
+  "BTW": {
+   "locked_share_pct": 92.8,
+   "fdv_ratio": 13.915372549324143,
+   "emission_pct_month": -6.12,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "O": {
    "locked_share_pct": 84.0,
-   "fdv_ratio": 6.250000042931994,
-   "emission_pct_month": 5.11,
+   "fdv_ratio": 6.2499998902937035,
+   "emission_pct_month": 5.74,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   },
   "DATA": {
    "locked_share_pct": 65.0,
-   "fdv_ratio": 2.8550429905438803,
-   "emission_pct_month": 0.75,
+   "fdv_ratio": 2.8549901142650485,
+   "emission_pct_month": 2.21,
    "pressure": "высокое: в обращении меньшинство предложения",
    "events": []
   }
