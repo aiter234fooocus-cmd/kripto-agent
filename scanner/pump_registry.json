@@ -1,1 +1,13 @@
-{}
+{
+ "ME": {
+  "created": "2026-12-27T23:29:09.858251+00:00",
+  "price": 0.02903509066765233,
+  "btc": 49072.80143202733,
+  "score": 52.5,
+  "missing_from_scan": false,
+  "last_price": 0.02903509066765233,
+  "ret_pct": 0.0,
+  "excess_vs_btc_pct": 0.0,
+  "age_days": 0.0
+ }
+}
