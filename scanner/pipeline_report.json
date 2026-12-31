@@ -1,16 +1,16 @@
 {
- "ts": "2026-12-31T16:59:35.599762+00:00",
+ "ts": "2026-12-31T22:32:48.260339+00:00",
  "steps": [
   {
    "step": "scanner",
-   "ok": false,
-   "seconds": 18.9,
-   "tail": "ABORT scan quality: Binance venue only 0, keeping previous snapshot"
+   "ok": true,
+   "seconds": 212.9,
+   "tail": "}"
   },
   {
    "step": "unlock_calendar",
    "ok": true,
-   "seconds": 0.1,
+   "seconds": 0.0,
    "tail": "}"
   },
   {
@@ -46,14 +46,14 @@
   {
    "step": "exchange_flow",
    "ok": true,
-   "seconds": 0.5,
+   "seconds": 0.6,
    "tail": "}"
   },
   {
    "step": "publish_local",
    "ok": true,
    "seconds": 0.1,
-   "tail": "index.html updated: 480 coins, scan 2026-12-31T09:01:41.342800+00:00, 1547985 bytes"
+   "tail": "index.html updated: 480 coins, scan 2026-12-31T22:36:21.040869+00:00, 1547779 bytes"
   }
  ]
 }
