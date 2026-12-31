@@ -1,11 +1,11 @@
 {
- "ts": "2026-12-31T08:57:41.194259+00:00",
+ "ts": "2026-12-31T16:59:35.599762+00:00",
  "steps": [
   {
    "step": "scanner",
-   "ok": true,
-   "seconds": 240.3,
-   "tail": "}"
+   "ok": false,
+   "seconds": 18.9,
+   "tail": "ABORT scan quality: Binance venue only 0, keeping previous snapshot"
   },
   {
    "step": "unlock_calendar",
@@ -16,13 +16,13 @@
   {
    "step": "ticket_outcomes",
    "ok": true,
-   "seconds": 0.1,
+   "seconds": 0.0,
    "tail": "}"
   },
   {
    "step": "pump_journal",
    "ok": true,
-   "seconds": 0.1,
+   "seconds": 0.0,
    "tail": "}"
   },
   {
@@ -46,7 +46,7 @@
   {
    "step": "exchange_flow",
    "ok": true,
-   "seconds": 0.6,
+   "seconds": 0.5,
    "tail": "}"
   },
   {
